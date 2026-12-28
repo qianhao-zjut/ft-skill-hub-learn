@@ -1,0 +1,97 @@
+# 数据目录
+
+来源登记见 [sources.md](sources.md)。本目录保存可复算的表格与脚本，任何结论性数字都应能从这里重跑出来。
+
+## 一、主表（可直接用于复核）
+
+| 文件 | 行数 | 字段与含义 |
+| --- | ---: | --- |
+| `company-panel.csv` | 500 | 逐公司：`symbol`、`security`、`cik`、`sector`、`sector_code`、`gics_sub_industry`、`weight`（SPY 权重%）、`mcap`、`mcap_source`（`futu_snapshot` / `stockanalysis_reit`）、`last_price`、`pe_futu`、`pb_ratio`、`net_income_ttm`、`revenue_ttm`、`ttm_end`、`ttm_gap`、`ni_25q3`、`ni_26q3`、`rev_25q3`、`rev_26q3` |
+| `sector-snapshot.csv` | 11 | 板块：`companies`、`weight_index`（SPY 权重/100）、`mcap_bn`、`weight_mcap`、`pe_ttm`、`pe_median`、`ni_ttm_bn`、`rev_ttm_bn`、`ni_yoy_q3`、`rev_yoy_q3`、`loss_makers`、`ni_coverage`、`rev_coverage`、`ni_coverage_mcap` |
+| `sector-quarterly.csv` | 88 | 板块 × 8 季度（2024Q4–2026Q3）：`companies`、`companies_ni`、`revenue_bn`、`net_income_bn`、`operating_income_bn`、`loss_makers`、`ni_yoy`（配对同比）、`rev_yoy`、`ni_qoq` |
+| `company-quarterly.csv` | 4,000 | 逐公司逐季：`symbol`、`cik`、`sector`、`quarter`、`revenue`、`net_income`、`operating_income` |
+| `subindustry-snapshot.csv` | 128 | GICS 子行业：公司数、市值、指数权重、TTM 净利、PE、净利同比 |
+| `sector-contribution.csv` | 500 | 板块内逐公司对 2026Q3 同比增量的贡献（`delta_bn`、`share_of_sector_delta`） |
+| `sector-pe-history.csv` | 330 | 2019Q4–2026Q4 板块 PE 重建序列：固定当期权重 + 前复权价回滚；`weight_covered` <0.85 的季度不可用 |
+| `sector-pe-percentile.csv` | 8 | 板块当前 PE 与 7 年分位（P25/中位/P75/极值/有效季度）；能源、公用事业、房地产不发布 |
+| `reit-valuation.csv` | 29 | 房地产板块的替代估值：`mcap`、`net_income_ttm`、`cfo_ttm`（TTM 经营性现金流）、`pe`、`p_cfo`、`cfo_covered`；覆盖 20/29 家、74% 市值 |
+| `utilities-quarterly.csv` | 150 | 公用事业 30 家 × 5 季（2025Q3–2026Q3）的 `revenue`、`net_income` 与 `ni_src`/`rev_src`；用 YTD 差分补单季，2026Q1 达 30/30 覆盖 |
+
+## 二、原始数据（`raw/`）
+
+| 文件/目录 | 内容 |
+| --- | --- |
+| `constituents.csv` | 503 只证券 + GICS 板块/子行业 + CIK + 纳入日期 |
+| `spy_holdings.csv` | SPY 2026-12-23 官方持仓（505 行、权重 100.27%） |
+| `futu_snapshot.csv` | 富途快照：503 只证券的市值、PE、PB、TTM 净利 |
+| `reit_mcap.csv` | 24 只 REIT 市值补齐 |
+| `prices_quarter_end.csv` | 503 只 × 33 个季末收盘价（含 `trade_date` 实际交易日） |
+| `index_etf_returns.csv` | S&P 500 与 12 个 ETF 的区间涨跌 |
+| `sec_frames_quarterly.csv` | SEC frames 原始季度数据，50.6 万行（32 季度 × 8 标签） |
+| `sec_quarterly.csv` | companyconcept 抽取的逐公司季度值（含 `derived` 说明来源） |
+| `frames/` · `sec/` | 原始 JSON 缓存（gzip），可离线复算 |
+| `hyperscaler_capex.csv` | 五家云厂商季度资本开支（XBRL 累计数差分） |
+
+## 三、复现步骤
+
+按顺序执行（约 15 分钟，SEC 全量首次拉取约 40 分钟）：
+
+```bash
+cd data/scripts
+python3 pull_constituents.py   # 成分 + SPY 权重
+python3 pull_snapshot.py       # 富途快照（需 OpenD 在 127.0.0.1:11111）
+python3 pull_reit.py           # REIT 市值补齐
+python3 pull_frames.py         # SEC frames（主财务口径，约 8 分钟）
+python3 pull_sec.py            # companyconcept 补缺（首次约 40 分钟，有缓存后续秒级）
+python3 pull_prices.py         # 33 个季末价格
+python3 pull_index.py          # 指数与 ETF 涨跌
+python3 pull_shares.py         # 统计局披露股本（dei，仅做历史 PE 时需要）
+python3 build_tables.py        # 生成全部主表
+python3 build_pe_history.py    # 历史 PE 序列与分位
+python3 build_reit_valuation.py # REIT 的 P/CFO（PE 对 REIT 无意义）
+python3 build_utilities_quarterly.py # 公用事业单季（YTD 差分）
+```
+
+依赖：`pandas`、`numpy`、`requests`、`lxml`、`html5lib`，以及富途 OpenD（`/Users/admin/.claude/skills/futuapi/scripts`）。
+
+## 四、已知的坑（重跑时必看）
+
+1. **SEC 的 `frames` 接口必须带 `CY` 前缀**：`.../USD/CY2026Q3.json`。写成 `2026Q3` 会静默返回 404，第一次拉取时我把 256 个文件全部缓存成了空结果，排查了一轮。
+2. **不要用 `python3` 直接跑后台任务**：本机 `nohup python3` 会落到 Python 3.14（无 pandas），要用 `/opt/anaconda3/bin/python3`。前台调用则正常。
+3. **富途不返回美国 REIT 的市值与 PE**，24 只全部为空，必须走 `pull_reit.py` 补齐，否则房地产板块权重会少 1.3pp。
+4. **富途一次的 snapshot 上限约 100 只**，超过要分批；批量请求之间留 0.4 秒，否则触发限流。
+5. **`frames` 的季度标签按财季起始月份归集**：博通 5–8 月的财季落在 `CY2026Q2`，好市多 8–11 月落在 `CY2026Q4` 区间。不要自己按月份重切，否则同比会错位。
+6. **多类别股票必须按 CIK 去重**：GOOGL/GOOG、FOX/FOXA、NWS/NWSA 三家如果不去重，通信服务板块的净利会虚增约一倍（我第一次跑出来 2026Q2 是 2,744 亿，正确值是 1,619 亿）。
+7. **维基百科用 `requests` 直接抓会 403**，要用 `curl` 带浏览器 UA；`pandas.read_html` 需要 `html5lib` + `lxml`。
+8. **S&P 官方权重接口 403**，只能拿 SPY 持仓做代理，并在报告里声明这与指数的差异。
+9. **`prices_quarter_end.csv` 里同一 (symbol, quarter) 会有多行**（两次拉取重叠、末尾季度有 9-16 与 9-30 两版），必须按 `trade_date` 取最晚一条；直接 `drop_duplicates` 会拿到旧价（NVDA 会取到 2018 年的 13 美元）。
+10. **申报股本不能乘复权价**：`dei:EntityCommonStockSharesOutstanding` 是拆股前口径，与 2026 年的复权价相乘会把英伟达市值高估 61%。历史 PE 一律走固定权重 + 复权价回滚（`build_pe_history.py`）。
+11. **REIT 不能用 PE**：折旧被当作费用扣掉，而 REIT 的资产在升值，PE 会系统性地把收租型公司算成"极贵"（医疗 REIT 101 倍、Realty Income 40 倍）。必须用 FFO 或 P/CFO；FFO 的 Q4 折旧在 XBRL 里常缺失（覆盖率 1/29），所以本仓库用 P/CFO（`build_reit_valuation.py`，覆盖 74% 市值）。
+12. **单季数据要从累计数差分**：REIT 与公用事业大量只报 YTD（年初至今）数，`10-Q` 里没有 3 个月的单季值。差分要按"同一会计年度起点"依次相减（6M−Q1、9M−6M、年报−9M），否则 Q2/Q3 会整季丢失。
+13. **差分也补不出源数据里不存在的季度**：公用事业 30 家里有 20 家的 companyconcept 只更新到 2026-03-31（NEE、SO、DUK 实测如此），所以 2026Q2 只能覆盖 15/30、Q3 只有 10/30。**这是数据可得性缺口，不是脚本 bug**——报告里必须写明，并且不要用 10 家样本的 +36.1% 代表板块（这 10 家恰好是 VST/XEL/NRG 这类高弹性公司）。用 2026Q1 的 +23.7%（30/30）作为板块增速。
+14. **`subindustry-snapshot.csv` 的 `weight_index` 列在公用事业板块明显偏小**（Electric Utilities 0.174 = 0.17%，实际应按 53.8% × 2.14% = 1.15%）。该板块的指数权重请用"子行业市值 ÷ 板块市值 × 板块权重"推算，或直接查 `sector-snapshot.csv`。
+
+## 五、校验记录
+
+| 校验项 | 结果 |
+| --- | --- |
+| 富途 PE_TTM vs 自算市值/TTM 净利（390 家） | 中位偏差 **2.21%**，90 分位 9.11%；市值 >1,000 亿美元的 101 家样本中位偏差 **1.49%**。注意：TTM 有 97/500 家用富途兜底，这部分比对是循环引用，独立验证只覆盖 SEC 四季口径的 403 家 |
+| TTM 来源构成 | SEC 四季度加总 **403 家（80.6%）**；富途快照兜底 **97 家（19.4%）**。SEC 口径里 341 家的 2025Q4 由「年报 − 9M」差出（10-K 不报单季） |
+| 富途 TTM 净利 vs SEC 四季度加总 | 大市值公司一致；差异集中在财年错位公司（由 `ttm_gap` 列标记） |
+| 英伟达 2026Q3 | 本仓库营收 1,158.4 亿 / 净利 653 亿 vs 公司公告 1,158 亿 / 653 亿，一致 |
+| 苹果、微软、亚马逊、摩根大通 | 单季净利与公司公告逐家核对，差异 <0.5% |
+| 板块权重合计 | 100.27%（含 0.26% 现金），与 SPY 持仓文件合计一致 |
+| 2026Q3 净利覆盖率 | 全样本 466/500 家有单季数据（93.2%），板块级 33%–100%，见 `methodology.md` 第 6 节 |
+
+## 校验脚本
+
+| 脚本 | 用途 |
+| --- | --- |
+| `scripts/check_links.py` | 断链检查（当前应为 md 38 个、broken links 0） |
+| `scripts/verify/verify_*.py` | 逐篇对账，每个脚本对应一篇行业报告，索引见 `scripts/verify/README.md` |
+
+⚠️ `verify/*.py` 里的 `expected` 是写报告当时的期望值，个别已过期（如 `verify_en2.py` 的单季值）。**以报告与 CSV 为准**，FAIL 时先判断是脚本过期还是报告写错。
+
+## 交接
+
+状态、口径要点、数据缺口与下一轮建议顺序见根目录 **[STATUS.md](../STATUS.md)**。

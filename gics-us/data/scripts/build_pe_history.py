@@ -1,0 +1,113 @@
+"""重建板块 PE_TTM 历史序列（固定当期权重法），并计算历史分位。
+
+方法：
+  1. 权重取当期（2026-12-24）板块内各公司市值占比，**固定不变**；
+  2. 用前复权收盘价的比值 r_i,t = P_i,t / P_i,cur 把市值回滚到历史，
+     复权价格天然处理拆股与分红，不依赖 SEC 申报股本（申报股本与复权价不可直接相乘）；
+  3. PE_t = Σ(i∈S_t) w̃_i × r_i,t × Mcap_cur / Σ(i∈S_t) NI_ttm_i,t，
+     S_t = 该季度既有价格又有四季净利的公司，w̃ 在 S_t 内重新归一。
+
+代价：忽略成分与权重的历史变化（等权重估），换来"同口径可比"。
+末端 PE 与当期快照一致是构造使然，不作为校验；校验看历史段的合理性。
+"""
+import os
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "raw")
+
+QS = []
+for y in range(2018, 2027):
+    for q in (1, 2, 3, 4):
+        if y == 2018 and q < 4:
+            continue
+        if y == 2026 and q > 3:
+            continue
+        QS.append(f"{y}Q{q}")
+QIDX = {q: i for i, q in enumerate(QS)}
+
+
+def load_ni() -> pd.DataFrame:
+    fr = pd.read_csv(os.path.join(RAW, "sec_frames_quarterly.csv"))
+    fr = fr[fr.concept == "net_income"][["cik", "quarter", "val"]].assign(prio=0)
+    cc = pd.read_csv(os.path.join(RAW, "sec_quarterly.csv"))
+    cc = cc[cc.concept == "net_income"][["cik", "quarter", "val"]].assign(prio=1)
+    df = pd.concat([fr, cc], ignore_index=True).dropna(subset=["val"])
+    df = df.sort_values("prio").drop_duplicates(["cik", "quarter"], keep="first")
+    return df.pivot(index="cik", columns="quarter", values="val")
+
+
+def main() -> None:
+    panel = pd.read_csv(os.path.join(ROOT, "company-panel.csv"))
+    panel = panel[panel.mcap.notna() & panel.net_income_ttm.notna()]
+    ni = load_ni()
+    ni.columns = [str(c) for c in ni.columns]
+
+    px = pd.read_csv(os.path.join(RAW, "prices_quarter_end.csv"))
+    px["quarter"] = px["date"].astype(str).str[:7].map(lambda s: f"{s[:4]}Q{(int(s[5:7]) - 1) // 3 + 1}")
+    px = px.sort_values("trade_date").drop_duplicates(["symbol", "quarter"], keep="last")
+    close = px.pivot(index="symbol", columns="quarter", values="close")
+
+    rows = []
+    for sector, sub in panel.groupby("sector"):
+        mcap_cur = sub.mcap.sum()
+        for q in QS + ["2026Q4"]:
+            if q not in close.columns:
+                continue
+            # 2026Q4 无财报：价格用 12-24 收盘，盈利仍用截至 2026Q3 的 TTM
+            iq = "2026Q3" if q == "2026Q4" else q
+            acc_m, acc_n, used, wsum = 0.0, 0.0, 0, 0.0
+            for _, r in sub.iterrows():
+                if r.symbol not in close.index or q not in close.columns:
+                    continue
+                p_t = close.at[r.symbol, q]
+                p_c = close.at[r.symbol, "2026Q4"] if "2026Q4" in close.columns else np.nan
+                if pd.isna(p_t) or pd.isna(p_c) or p_c <= 0:
+                    continue
+                i = QIDX[iq]
+                cand = [x for x in QS[max(0, i - 4):i + 1] if x in ni.columns]
+                if r.cik not in ni.index or len(cand) < 4:
+                    continue
+                vals = ni.loc[r.cik, cand].dropna().tail(4)
+                if len(vals) < 4:
+                    continue
+                w = r.mcap / mcap_cur
+                acc_m += w * (p_t / p_c) * mcap_cur
+                acc_n += vals.sum()
+                wsum += w
+                used += 1
+            if used == 0 or wsum == 0 or acc_n <= 0:
+                continue
+            rows.append({"sector": sector, "quarter": q, "mcap_bn": acc_m / 1e9 / wsum,
+                         "ni_ttm_bn": acc_n / 1e9, "companies": used,
+                         "weight_covered": round(wsum, 4), "pe_ttm": (acc_m / wsum) / acc_n})
+    g = pd.DataFrame(rows)
+    g.to_csv(os.path.join(ROOT, "sector-pe-history.csv"), index=False)
+
+    print("=== 历史段合理性检查：关键板块 PE 序列 ===")
+    piv = g.pivot_table(index="quarter", columns="sector", values="pe_ttm")
+    show = [c for c in piv.columns if c.split()[-1] in ("信息技术", "金融", "医疗保健", "能源")]
+    print(piv[show].round(1).to_string())
+
+    pct = []
+    for sector, sub in g.groupby("sector"):
+        sub = sub[(sub.weight_covered >= 0.85) & (sub.pe_ttm < 200)]
+        c = sub[sub.quarter == "2026Q4"]
+        if sub.empty or c.empty:
+            continue
+        pe = float(c.pe_ttm.iloc[0])
+        pct.append({"sector": sector, "pe_current": round(pe, 2), "quarters": len(sub),
+                    "pct_rank": round(float((sub.pe_ttm <= pe).mean() * 100), 1),
+                    "p25": round(sub.pe_ttm.quantile(.25), 1), "median": round(sub.pe_ttm.median(), 1),
+                    "p75": round(sub.pe_ttm.quantile(.75), 1), "max": round(sub.pe_ttm.max(), 1),
+                    "min": round(sub.pe_ttm.min(), 1)})
+    out = pd.DataFrame(pct).sort_values("pct_rank", ascending=False)
+    out.to_csv(os.path.join(ROOT, "sector-pe-percentile.csv"), index=False)
+    print("\n=== 历史分位（2019Q4–2026Q3，固定当期权重） ===")
+    print(out.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

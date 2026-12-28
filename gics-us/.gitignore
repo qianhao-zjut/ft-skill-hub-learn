@@ -1,0 +1,7 @@
+# 原始数据缓存：体积大且可用 scripts/ 重跑重建，不提交
+data/raw/
+
+# 临时与本地产物
+*.log
+__pycache__/
+.DS_Store
