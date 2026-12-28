@@ -1,0 +1,11 @@
+output=data/us_ai_chip_daily_qfq_202405_202605.parquet
+start=2024-05-01
+end=2026-05-31
+rehab=forward
+ktype=1d
+symbols=50
+rows=25831
+failures=3
+failure=US.ABLZF ABB LTD Do not support OTC market data ABLZF
+failure=US.SIEGY SIEMENS AG Do not support OTC market data SIEGY
+failure=US.SSNLF Samsung Electronics Co., Ltd. Do not support OTC market data SSNLF
