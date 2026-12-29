@@ -91,15 +91,22 @@ def main() -> None:
     show = [c for c in piv.columns if c.split()[-1] in ("信息技术", "金融", "医疗保健", "能源")]
     print(piv[show].round(1).to_string())
 
+    # 覆盖率门槛：默认 0.85；对"成分固定、覆盖率长期稳定"的板块放宽到 0.65，
+    # 前提是覆盖率的季度标准差 <= 0.03（成分不变 → PE 序列可比，只是绝对水平是子集口径）。
+    # 能源实测 0.690–0.722、std 0.010，符合；其余板块仍走 0.85。
+    MIN_COV = {"10 能源": 0.65}
     pct = []
     for sector, sub in g.groupby("sector"):
-        sub = sub[(sub.weight_covered >= 0.85) & (sub.pe_ttm < 200)]
+        thr = MIN_COV.get(sector, 0.85)
+        if sub.weight_covered.std() > 0.03:
+            thr = max(thr, 0.85)
+        sub = sub[(sub.weight_covered >= thr) & (sub.pe_ttm > 0) & (sub.pe_ttm < 200)]
         c = sub[sub.quarter == "2026Q4"]
         if sub.empty or c.empty:
             continue
         pe = float(c.pe_ttm.iloc[0])
         pct.append({"sector": sector, "pe_current": round(pe, 2), "quarters": len(sub),
-                    "pct_rank": round(float((sub.pe_ttm <= pe).mean() * 100), 1),
+                    "min_cov_thr": thr, "pct_rank": round(float((sub.pe_ttm <= pe).mean() * 100), 1),
                     "p25": round(sub.pe_ttm.quantile(.25), 1), "median": round(sub.pe_ttm.median(), 1),
                     "p75": round(sub.pe_ttm.quantile(.75), 1), "max": round(sub.pe_ttm.max(), 1),
                     "min": round(sub.pe_ttm.min(), 1)})
