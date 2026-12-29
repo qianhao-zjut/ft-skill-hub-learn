@@ -162,3 +162,21 @@ python3 data/scripts/verify/verify_ebitda.py    # 12 项断言（含覆盖率）
 **覆盖率的现实**：500 家里 D&A TTM 只有 **179** 家、EBITDA **145** 家、capex **16** 家——D&A 在 10-Q 里经常不单列季度值。
 所以 ①只有覆盖率 ≥50% 市值且公司数 ≥3 的 **20 个**子行业能引用 EBITDA；②覆盖率 <20% 的 **37 个**子行业禁止给 EBITDA/EV/EBITDA；③capex 列不用于结论。
 `Telecom Tower REITs` 的 EBITDA 利润率 599% 是口径错误（营业利润含处置收益），禁止引用。
+
+## REIT 的 CFO / FFO（第 29 轮补齐）
+
+```bash
+python3 data/scripts/patch_cfo_from_10q.py          # 自动找出 sector=60 且缺 CFO 的公司，补 10-Q 的 YTD 事实
+python3 data/scripts/build_reit_valuation.py        # 重建 reit-valuation.csv（P/CFO + FFO 近似）
+```
+
+`patch_cfo_from_10q.py` 把 10-Q 主文档里**无维度的累计（YTD）现金流事实**写回
+`data/raw/cfo/{cik}_{tag}.json.gz`，`quarterize()` 会自动差分（Q2 = 6M − Q1、Q3 = 9M − 6M），所以不需要改建表脚本。
+**只写申报原文存在的数，不插补。**
+
+结果：CFO 覆盖 **20/29 → 29/29（74% → 100% 市值）**，板块 P/CFO **21.24 → 21.19**；
+工业 REIT 首次有值 **23.2**、数据中心 **25.4**（EQIX 25.5 / DLR 24.9）、写字楼 **8.4**。
+
+`reit-valuation.csv` 另加两列：`ffo_proxy`（= 净利 + D&A，**未扣处置收益**）与 `p_ffo_proxy`。
+覆盖只有 **16/29 家（68% 市值）**，板块 P/FFO 19.72 vs P/CFO 22.39——**只用它校准量级，不能替代 P/CFO**：
+Simon 的 P/FFO 11.9 远低于 P/CFO 19.6，正是因为 `净利 + D&A` 把处置收益也算进了 FFO。

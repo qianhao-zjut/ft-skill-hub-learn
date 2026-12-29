@@ -1,6 +1,6 @@
 # 研究进度（STATUS）
 
-> 更新：2026-12-29（第 28 轮结束：EBITDA 表）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
+> 更新：2026-12-29（第 29 轮结束：REIT CFO/FFO 补齐）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
 
 ## 1. 当前状态一句话
 
@@ -41,7 +41,7 @@
 | --- | --- | ---: |
 | 原始数据 | `data/raw/`（含 `sec/`、`frames/`、`dei/`、`cfo/` 等缓存） | 7 类 |
 | 衍生表 | `data/`（`company-panel`、`sector-snapshot`、`sector-quarterly`、`company-quarterly`、`subindustry-snapshot`、`sector-contribution`、`sector-pe-history`、`sector-pe-percentile`、`reit-valuation`、`utilities-quarterly`） | 10 张 |
-| 采集与构建脚本 | `data/scripts/*.py` | 17 个（新增 `pull_10q_inline.py`、`build_oneoffs.py`、`build_ebitda.py`） |
+| 采集与构建脚本 | `data/scripts/*.py` | 18 个（新增 `pull_10q_inline.py`、`build_oneoffs.py`、`build_ebitda.py`、`patch_cfo_from_10q.py`） |
 | **逐篇对账脚本** | `data/scripts/verify/*.py` | 24 个（23 篇行业 + 1 篇综述） |
 | **断链检查** | `data/scripts/check_links.py` | 1 个 |
 
@@ -102,6 +102,16 @@
 **可用的三个新结论**：①中游储运 TTM EBITDA 293 亿美元、利润率 28.8%、D&A/EBITDA 24.8%——**中游 PE 20 倍不贵的机械原因**；②房地产板块 D&A/EBITDA 35.0%、零售 REIT 36.1%——**PE 35.99 与 P/CFO 21.24 的差距来自折旧**；③航空 EBITDA 利润率只有 11.1%（D&A/EBITDA 38.3%），是重资产折旧最狠的行业之一。
 
 **下一步**：capex 与制药/半导体/电力/互动媒体四类仍缺，需要走 `pull_10q_inline.py` 的 10-Q 解析（这些公司的 D&A 常写在附注而不在现金流量表主表）。
+
+## 3.8 第 29 轮：REIT 的 CFO 补到 29/29（2026-12-29）
+
+**做了什么**：`patch_cfo_from_10q.py` 把 10-Q 主文档里无维度的**累计现金流事实**写回 `data/raw/cfo/{cik}_{tag}.json.gz`，`build_reit_valuation.py` 的 `quarterize()` 自动差分，无需改建表脚本。9 家补了 14 条 YTD 事实。
+
+**结果**：CFO 覆盖 **20/29 → 29/29（74% → 100% 市值）**、板块 P/CFO **21.24 → 21.19**；**工业 REIT 首次有值 23.2**（PLD，PE 29.7）、**数据中心 25.4**（EQIX 25.5 / DLR 24.9）、写字楼 **8.4**（BXP，板块最低）。
+
+**FFO 近似**：`reit-valuation.csv` 新增 `ffo_proxy`（净利 + D&A，未扣处置收益），覆盖 16/29、68% 市值，板块 P/FFO **19.72** vs P/CFO 22.39（P/CFO 高 14%，与 Simon 公司披露的 16.6 vs 19.6 高 18% 互相印证）。**注意 Simon 的 P/FFO 11.9 是假值**——净利含大额处置收益而近似公式没扣掉，这正是 FFO 定义要减处置收益的原因。真 FFO 仍需逐家处置收益，目前只有 SPG 一笔在台账里。
+
+**一个新读数**：写字楼 BXP 的 P/CFO **8.4** 是 29 家里最低（除 VICI/HST 两家酒店）。结合它 PE 21.3 看，这是典型的"净利被折旧压、现金流很稳"——但写字楼的基本面（出租率）不能只看现金流，报告里已注明。
 
 ## 4. 复现与校验（下次开工先跑这两条）
 
@@ -170,7 +180,7 @@ python3 data/scripts/verify/verify_cm.py      # 资本市场
 | ~~1~~ | ~~补 Q3 单季数据~~ | — | **已完成（第 26 轮）**：公用事业 30/30、房地产 29/29、Citigroup/Dow/URI/WMB 同批补齐 |
 | ~~1~~ | ~~把"一次性项目 / 收购 IPR&D"落成表~~ | — | **已完成（第 27 轮）**：`data/one-off-items.csv` 36 条 + `build_oneoffs.py` + `verify_oneoff.py`；医疗剔除后同比由 ≈+30% 更正为 **+20.1%** |
 | ~~2~~ | ~~补采 EBITDA + 分部资本开支~~ | — | **部分完成（第 28 轮）**：EBITDA 145/500 家，20 个子行业可引用（中游 74%）；capex 只有 16 家，仍缺 |
-| **3** | **REIT 逐家 FFO** | 9 家 | 现在用 P/CFO（覆盖 20/29、74% 市值）代替；拿不到 FFO，工业与数据中心两格永远是空的 |
+| ~~3~~ | ~~REIT 逐家 FFO~~ | — | **部分完成（第 29 轮）**：CFO 已补到 29/29（P/CFO 21.19），工业 23.2 / 数据中心 25.4 两格填上；FFO 近似只到 16/29，真 FFO 仍缺处置收益 |
 | **4** | **按当时成分重建历史 PE 序列** | 数据 | 现有分位是"今天这 500 家"回滚出来的，幸存者偏差未收窄（历史 PE 系统性偏低） |
 | **5** | 第二轮下钻：`40201040` 特殊金融、`40201050` 商业与住宅按揭金融、`301010` 必需消费零售（WMT/COST 41.84 倍那格） | 2–5 家/格 | 金融还有两格没写；301010 已被反复引用但没单独成篇 |
 

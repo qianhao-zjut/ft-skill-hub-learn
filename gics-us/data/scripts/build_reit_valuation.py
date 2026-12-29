@@ -114,6 +114,15 @@ for _, r in reit.iterrows():
 out = pd.DataFrame(rows)
 out["pe"] = out.mcap / out.net_income_ttm
 out["p_cfo"] = out.mcap / out.cfo_ttm
+
+# FFO 近似（第 29 轮）：FFO ≈ 净利 + D&A，未扣处置收益。D&A 只在 company-ebitda.csv 有 TTM 时可用，
+# 覆盖率远低于 CFO（实测 16/29），列出来是为了校准 P/CFO 与 P/FFO 的差，不用于替代 P/CFO。
+eb = os.path.join(ROOT, "data", "company-ebitda.csv")
+if os.path.exists(eb):
+    e = pd.read_csv(eb)[["symbol", "da_ttm"]]
+    out = out.merge(e, on="symbol", how="left")
+    out["ffo_proxy"] = out.net_income_ttm + out.da_ttm
+    out["p_ffo_proxy"] = out.mcap / out.ffo_proxy
 out = out.sort_values("mcap", ascending=False)
 out.to_csv(os.path.join(ROOT, "data", "reit-valuation.csv"), index=False)
 
@@ -125,3 +134,10 @@ print(out.assign(mcap=lambda d: (d.mcap / 1e9).round(0), ni=lambda d: (d.net_inc
       [["symbol", "gics_sub_industry", "mcap", "ni", "cfo", "pe", "pf"]].to_string(index=False))
 if len(ok):
     print(f"\n板块整体：P/CFO {ok.mcap.sum()/ok.cfo_ttm.sum():.2f}；对照 PE {ok.mcap.sum()/ok.net_income_ttm.sum():.2f}")
+    ff = out[out.ffo_proxy.notna() & (out.ffo_proxy > 0)]
+    if len(ff):
+        print(f"FFO 近似（净利+D&A，未扣处置收益）：{len(ff)}/{len(out)} 家、{ff.mcap.sum()/out.mcap.sum()*100:.0f}% 市值；"
+              f"板块 P/FFO {ff.mcap.sum()/ff.ffo_proxy.sum():.2f} vs P/CFO {ff.mcap.sum()/ff.cfo_ttm.sum():.2f}")
+        print(ff.assign(cfo=lambda d: (d.cfo_ttm/1e9).round(1), ffo=lambda d: (d.ffo_proxy/1e9).round(1),
+                        pcfo=lambda d: d.p_cfo.round(1), pffo=lambda d: d.p_ffo_proxy.round(1))
+                [["symbol", "gics_sub_industry", "cfo", "ffo", "pcfo", "pffo"]].to_string(index=False))
