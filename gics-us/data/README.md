@@ -106,3 +106,25 @@ python3 data/scripts/synthesis_volatility.py 352010
 ```
 
 它是 [跨板块综述](../cross-sector-cash-flow-certainty.md) 第 2 节的复现工具，只读 CSV、不联网。
+
+## 10-Q inline XBRL 补数（第 25 轮新增）
+
+`pull_10q_inline.py` 直接从 10-Q 主文档的 inline XBRL 取单季值，补 SEC 聚合接口（companyfacts / companyconcept / frames）的缺口：
+
+```bash
+python3 data/scripts/pull_10q_inline.py --missing                 # 自动找出全部缺口并补
+python3 data/scripts/pull_10q_inline.py --missing --sector 公用事业
+python3 data/scripts/pull_10q_inline.py --cik 1326160 --quarters 2026Q2,2026Q3   # 单家
+python3 data/scripts/pull_10q_inline.py --missing --dry-run       # 只看不写
+```
+
+写入 `raw/sec_quarterly.csv`（`derived=inline_10q`），再由 `build_tables.py` 自然并入 `company-quarterly.csv`。**不做插补**。
+
+三条选择规则（踩过的坑，改脚本前先读）：
+
+1. **只取无维度 + 三个月 + 期末等于季末**的 fact；带维度的（分部）一律跳过。
+2. **净利按 `NetIncomeLoss > ProfitLoss` 回退**：AEP、Exelon 等公司的合并净利只用 `ProfitLoss` 标记，`NetIncomeLoss` 只出现在分部表里。
+3. **营收取绝对额最大的候选**（并列时按标签优先级）：REIT 的 `RevenueFromContractWithCustomerExcludingAssessedTax` 常是小额分项（VMRK 实测 1.95 百万 vs 真实 1,195 百万）。
+4. **`sign="-"` 照抄**：同一份 10-Q 里可能并列报两个实体（REIT 与其运营合伙），负号是真值（VMRK 2026Q3 净亏 7.35 亿美元，其 TTM 因此为 −1.5 亿）。
+
+效果：公用事业 2026Q2 15/30 → **30/30**、Q3 10/30 → **30/30**；房地产 Q2/Q3 → **29/29**。

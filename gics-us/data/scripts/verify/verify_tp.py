@@ -109,11 +109,11 @@ checks = {
     "FISV Q3 营收同比%": (round((rev.loc["FISV", "2026Q3"] / rev.loc["FISV", "2025Q3"] - 1) * 100, 1), -1.3),
     # 板块
     "金融板块 PE(快照)": (round(fin.mcap.sum() / fin.net_income_ttm.sum(), 2), 16.16),
-    "金融分位%": (round(float(pc[pc.sector.str.startswith("40")].pct_rank.iloc[0]), 1), 76.7),
-    "金融 PE(分位表口径)": (round(float(pc[pc.sector.str.startswith("40")].pe_current.iloc[0]), 2), 16.56),
+    "金融分位%": (round(float(pc[pc.sector.str.startswith("40")].pct_rank.iloc[0]), 1), 73.3),
+    "金融 PE(分位表口径)": (round(float(pc[pc.sector.str.startswith("40")].pe_current.iloc[0]), 2), 16.01),
     "金融中位 PE": (round(float(pc[pc.sector.str.startswith("40")]["median"].iloc[0]), 1), 14.9),
-    "金融 Q3 净利(亿)": (round(sq[(sq.sector_code == "40") & (sq.quarter == "2026Q3")].net_income_bn.iloc[0] * 10, 0), 1277),
-    "402020 占板块 Q3%": (round(ni["2026Q3"].sum() * 1e8 / (sq[(sq.sector_code == "40") & (sq.quarter == "2026Q3")].net_income_bn.iloc[0] * 1e9) * 100, 1), 5.9),
+    "金融 Q3 净利(亿)": (round(sq[(sq.sector_code == "40") & (sq.quarter == "2026Q3")].net_income_bn.iloc[0] * 10, 0), 1330),
+    "402020 占板块 Q3%": (round(ni["2026Q3"].sum() * 1e8 / (sq[(sq.sector_code == "40") & (sq.quarter == "2026Q3")].net_income_bn.iloc[0] * 1e9) * 100, 1), 5.6),
     # A 股
     "A股 多元金融 家数": (int(dfin.n), 26),
     "A股 多元金融 市值(亿)": (round(dfin.mcap / 1e8, 0), 4280),

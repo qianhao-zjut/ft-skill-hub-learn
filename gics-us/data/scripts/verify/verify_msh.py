@@ -53,7 +53,7 @@ checks = {
     "PB": (round(r.pb_ratio, 2), 1.64),
     "占金融市值%": (round(g.mcap.sum() / fin.mcap.sum() * 100, 1), 14.7),
     "占金融净利%": (round(g.net_income_ttm.sum() / fin.net_income_ttm.sum() * 100, 1), 14.7),
-    "占板块Q3净利%": (round(q.loc["2026Q3", "net_income"] / tot3 * 100, 1), 17.3),
+    "占板块Q3净利%": (round(q.loc["2026Q3", "net_income"] / tot3 * 100, 1), 16.6),
     # 营业利润口径
     "TTM营业利润(亿)": (round(op_ttm, 1), 472.3),
     "P/营业利润": (round(mcap / op_ttm, 2), 26.44),
@@ -102,9 +102,9 @@ checks = {
     "CSV Q3营收(亿)": (round(q.loc["2026Q3", "revenue"] / 1e8, 0), 743),
     # 板块 / 分位
     "金融板块PE": (round(fin.mcap.sum() / fin.net_income_ttm.sum(), 2), 16.16),
-    "金融分位%": (round(float(pc[pc.sector.str.startswith("40")].pct_rank.iloc[0]), 1), 76.7),
+    "金融分位%": (round(float(pc[pc.sector.str.startswith("40")].pct_rank.iloc[0]), 1), 73.3),
     "贡献表 delta(亿)": (round(brk_row.delta_bn * 10, 1), -86.8),
-    "贡献表 占板块降幅%": (round(brk_row.share_of_sector_delta * 100, 1), 74.4),
+    "贡献表 占板块降幅%": (round(brk_row.share_of_sector_delta * 100, 1), 85.3),
     # A 股
     "A股 保险Ⅱ 家数": (int(dins.n), 5),
     "A股 保险Ⅱ 市值(万亿)": (round(dins.mcap / 1e12, 2), 2.77),

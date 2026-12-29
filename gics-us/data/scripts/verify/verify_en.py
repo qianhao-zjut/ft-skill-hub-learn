@@ -15,7 +15,7 @@ checks = {
     "板块 TTM(亿)": (round(en.net_income_ttm.sum() / 1e8, 0), 1798),
     "炼化 PE": (round(ref.mcap.sum() / ref.net_income_ttm.sum(), 2), 7.48),
     "炼化占市值%": (round(ref.mcap.sum() / en.mcap.sum() * 100, 1), 12.8),
-    "炼化占增量%": (round((rd["2026Q3"].sum() - rd["2025Q3"].sum()) / tot * 100, 0), 46),
+    "炼化占增量%": (round((rd["2026Q3"].sum() - rd["2025Q3"].sum()) / tot * 100, 0), 45),
     "一体化 PE": (round(inte.mcap.sum() / inte.net_income_ttm.sum(), 2), 14.89),
     "板块家数": (len(en), 22),
     "亏损家数": (int((en.net_income_ttm < 0).sum()), 0),

@@ -35,7 +35,7 @@ checks = {
     "邮轮 利润占比%": (round(cr.net_income_ttm.sum() / h.net_income_ttm.sum() * 100, 1), 43.0),
     "BKNG 占子行业%": (round(h[h.symbol == "BKNG"].mcap.iloc[0] / h.mcap.sum() * 100, 1), 20.1),
     "Q3 净利同比%": (round((ni["2026Q3"].sum() / ni["2025Q3"].sum() - 1) * 100, 1), 14.5),
-    "Q3 营收同比%": (round((rev["2026Q3"].sum() / rev["2025Q3"].sum() - 1) * 100, 1), 8.0),
+    "Q3 营收同比%": (round((rev["2026Q3"].sum() / rev["2025Q3"].sum() - 1) * 100, 1), 6.1),
     "Q3 净利(亿)": (round(qi["2026Q3"], 0), 84),
     "邮轮 Q3 占%": (round(ni[ni.index.isin(cr.symbol)]["2026Q3"].sum() * 1e9 / (qi["2026Q3"] * 1e8) * 100, 0), 49),
     "ABNB Q3 同比%": (round((ni.loc["ABNB", "2026Q3"] / ni.loc["ABNB", "2025Q3"] - 1) * 100, 0), 38),

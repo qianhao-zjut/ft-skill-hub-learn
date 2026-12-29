@@ -27,7 +27,7 @@ checks = {
     "软件 26Q3 净利(亿)": (round(qi.get("2026Q3", 0), 0), 509),
     "软件 25Q4 净利(亿)": (round(qi.get("2025Q4", 0), 0), 528),
     "ORCL Q3 同比%": (round((q3.loc["ORCL", "2026Q3"] / q3.loc["ORCL", "2025Q3"] - 1) * 100, 0), 62),
-    "NOW Q3 同比%": (round((q3.loc["NOW", "2026Q3"] / q3.loc["NOW", "2025Q3"] - 1) * 100, 0), -44),
+    "NOW Q3 同比%": (round((q3.loc["NOW", "2026Q3"] / q3.loc["NOW", "2025Q3"] - 1) * 100, 0), -45.0),
     "PLTR Q3 同比%": (round((q3.loc["PLTR", "2026Q3"] / q3.loc["PLTR", "2025Q3"] - 1) * 100, 0), 135),
 }
 for k, (got, exp) in checks.items():

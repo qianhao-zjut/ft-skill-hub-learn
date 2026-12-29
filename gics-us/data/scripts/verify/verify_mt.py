@@ -10,8 +10,8 @@ pv = q.pivot_table(index="symbol", columns="quarter", values="net_income") / 1e9
 tot = pv["2026Q3"].sum() - pv["2025Q3"].sum()
 chem = pv.loc[[s for s in ["LYB", "DOW", "ALB"] if s in pv.index]]
 checks = {
-    "板块 PE": (round(mt.mcap.sum() / mt.net_income_ttm.sum(), 2), 25.57),
-    "板块 TTM(亿)": (round(mt.net_income_ttm.sum() / 1e8, 0), 429),
+    "板块 PE": (round(mt.mcap.sum() / mt.net_income_ttm.sum(), 2), 24.67),
+    "板块 TTM(亿)": (round(mt.net_income_ttm.sum() / 1e8, 0), 445),
     "PE 中位": (round(mt.pe_futu.median(), 1), 19.1),
     "金属三段 PE": (round(mm.mcap.sum() / mm.net_income_ttm.sum(), 2), 14.94),
     "金属三段占板块%": (round(mm.mcap.sum() / mt.mcap.sum() * 100, 1), 25.5),

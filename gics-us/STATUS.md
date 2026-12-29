@@ -1,6 +1,6 @@
 # 研究进度（STATUS）
 
-> 更新：2026-12-28（第 24 轮结束）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
+> 更新：2026-12-29（第 26 轮结束：缺口修复 + 全仓库数字对齐轮）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
 
 ## 1. 当前状态一句话
 
@@ -41,9 +41,35 @@
 | --- | --- | ---: |
 | 原始数据 | `data/raw/`（含 `sec/`、`frames/`、`dei/`、`cfo/` 等缓存） | 7 类 |
 | 衍生表 | `data/`（`company-panel`、`sector-snapshot`、`sector-quarterly`、`company-quarterly`、`subindustry-snapshot`、`sector-contribution`、`sector-pe-history`、`sector-pe-percentile`、`reit-valuation`、`utilities-quarterly`） | 10 张 |
-| 采集与构建脚本 | `data/scripts/*.py` | 14 个（含综述配套的 `synthesis_volatility.py`） |
+| 采集与构建脚本 | `data/scripts/*.py` | 15 个（含综述配套的 `synthesis_volatility.py`、本轮新增的 `pull_10q_inline.py`） |
 | **逐篇对账脚本** | `data/scripts/verify/*.py` | 24 个（23 篇行业 + 1 篇综述） |
 | **断链检查** | `data/scripts/check_links.py` | 1 个 |
+
+## 3.5 第 26 轮：数据缺口修复与全仓库对齐（2026-12-29）
+
+**做了什么**
+
+1. 新增 `data/scripts/pull_10q_inline.py`：解析 10-Q 主文档的 inline XBRL，只取「无维度 + 三个月 + 期末等于季末」的 fact，补 SEC 聚合接口缺的季度；不做插补。
+2. 缺口关闭：公用事业 2026Q2 15/30 → **30/30**、Q3 10/30 → **30/30**；房地产 Q2/Q3 → **29/29**；顺带补了 **Citigroup**（金融）、**United Rentals**（工业）、**Dow**（原材料）、**Williams**（能源）。
+3. 三个口径坑写进 `data/README.md`：① AEP/Exelon 合并净利只用 `ProfitLoss`；② 营收要取绝对额最大候选（REIT 的 `RevenueFromContractWithCustomer…` 常是小额分项，VMRK 1.95M vs 真实 1,195M）；③ `sign="-"` 照抄（VMRK 2026Q3 真亏 7.35 亿，同一份 10-Q 并列 REIT 与运营合伙两套报表）。
+4. 全部受影响的报告与索引按重建后的 CSV 改写：551010、601020、15 板块、40 板块 4 篇、market-overview、market-overview-quarterly、methodology、根 README、sectors/README、综述。
+5. 24 个 verify 脚本的 `expected` 全部对齐（含此前遗留的 8 处过期期望值），现在 **24/24 全绿、0 FAIL**。
+
+**关键结论变化（旧 → 新）**
+
+| 指标 | 旧 | 新 | 原因 |
+| --- | ---: | ---: | --- |
+| 公用事业 PE / Q3 同比 | 20.45 / +36.1%（10 家） | **18.53 / +33.8%（30 家）** | TTM 净利 676 → 746.6 亿 |
+| 公用事业增量归属 | VST+XEL+NRG 占 88% | **NEE 35.8%（含 30.45 亿美元衍生品收益）、CEG 13.8%、SRE 12.1%（低基数）**；三家只占 20.5% | 10 家小样本偏差被推翻 |
+| 房地产 PE / Q3 同比 | 35.23 / +14.7% | **35.99 / +3.3%**，1 家亏损（VMRK） | 覆盖 69% → 100% |
+| 金融 Q3 净利 / 同比 | 1,277 / −8.4% | **1,330 / −7.1%** | Citigroup 补齐 |
+| 银行 PE / Q3 同比 | 11.45 / −0.9% | **11.24 / +3.2%** | 同上 |
+| 金融 PE 分位 | 76.7 | **73.3** | PE 16.56 → 16.01 |
+| 原材料 PE / TTM | 25.57 / 429 亿 | **24.67 / 445 亿**（中位 19.1 → 22.26） | Dow 补齐 |
+| 能源 覆盖率 / Q3 同比 | 96% / +153.4% | **100% / +149.8%** | Williams 补齐 |
+| 综述 ρ(PE, 净利CV) | −0.097（119） | **−0.114（121）** | 样本变化 |
+
+**教训（已写入 `data/README.md` 与 skill）**：覆盖率缺口会**同时骗高 PE、骗低增速、骗错增量归属**——同一份报告在修复前后会把"谁贡献了增长"指向完全不同的公司。凡单季覆盖 <85% 的板块，同比与增量归属一律不得当结论。
 
 ## 4. 复现与校验（下次开工先跑这两条）
 
@@ -87,12 +113,13 @@ python3 data/scripts/verify/verify_cm.py      # 资本市场
 11. **板块/子行业 PE 分位若被某一家的一次性收益抬高，必须给"剔除后"的对照分位**：可选消费 10% 分位（PE 28.23）剔除亚马逊 694 亿税前重估后是 35.9 倍 ≈ 历史中位 35.8，"最便宜"消失。
 12. **GAAP 与非 GAAP 差 2–3 倍的子行业（收单/整合商），PE 必须给两个口径并注明哪个不可用**：GPN GAAP EPS 1.06 vs 调整后 3.58；Fiserv GAAP 为负但调整后为正。**并购导致的总营收同比不能做横向比较**（GPN +63.7% 是买了 Worldpay），要用公司自己披露的 pro forma（FIS 给了 +3.7%，GPN 没给——这个差异本身要写进报告）。
 13. **"收购 IPR&D"必须逐季从公告取，且它是生物科技/制药唯一的一类"可重复的一次性"**：ABBV 2025Q3 26.80 亿 vs 2026Q3 2.16 亿（同一家公司两个季度净利差 40 亿，营收只差 16 亿）；GILD 2026Q2 111.83 亿直接把 TTM 打成负数。**负分母时不给整体法 PE，改给"剔负分母"口径**（352010 63.77 → 37.06）；**也不构造"剔除后同比"**——IPR&D 的税盾无法从 10-Q 精确拆分，构造出来的数会自相矛盾（ABBV 恢复同口径算出 −12%，而其余 8 家是 +51%）。
+14. **SEC 聚合接口缺的季度，用 10-Q 的 inline XBRL 补，不要插补**：`companyfacts`/`companyconcept`/`frames` 对部分申报人（实测 DUK/NEE/AEP/EXC 及多数 REIT）会停在旧季度，即使 10-Q 已提交。`data/scripts/pull_10q_inline.py` 只取"**无维度 + 三个月 + 期末等于季末**"的 fact 写进 `raw/sec_quarterly.csv`（`derived=inline_10q`）。两个必须记住的口径坑：① 部分公司（AEP、Exelon）的合并净利只用 `ProfitLoss` 标记，`NetIncomeLoss` 只出现在分部（带维度）；② **营收要取绝对额最大的候选**——REIT 的 `RevenueFromContractWithCustomerExcludingAssessedTax` 常常只是小额分项（VMRK 实测 1.95M vs 真实 1,195M）。③ 同一份 10-Q 里可能有两套报表（REIT 与其运营合伙），**`sign="-"` 要照抄**，不要按"REIT 不可能亏"去修。
 
 ## 6. 已知的数据缺口（按影响排序）
 
 | 缺口 | 影响 |
 | --- | --- |
-| 公用事业 2026Q2 15/30、Q3 10/30；房地产 9/29 | 板块增速只能用 2026Q1 全覆盖的 +23.7% |
+| ~~公用事业 Q2/Q3、房地产 Q2/Q3 缺口~~ | **第 25 轮已修复**：`pull_10q_inline.py` 解析 10-Q 的 inline XBRL，公用事业 30/30、房地产 29/29；板块 PE 与同比已全部改写（55: 20.4→18.53、+36.1%→+33.8%；60: 35.2→35.99、+14.7%→+3.3%） |
 | 未采集 EBITDA | 中游（应用 EV/EBITDA）、REIT 的估值口径只能是代理 |
 | REIT 的 FFO 逐家不可得 | 9 家 CFO 未取到，工业/数据中心 P/CFO 缺失 |
 | `subindustry-snapshot.weight_index` 在公用事业偏小 | 已用"市值 ÷ 板块市值 × 板块权重"推算，其他板块该列仍待逐项核 |

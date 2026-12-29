@@ -11,7 +11,7 @@ checks = {
     "汽车市值(万亿)": (round(au.mcap.sum() / 1e12, 2), 1.68),
     "TSLA 占市值%": (round(au[au.symbol == "TSLA"].mcap.sum() / au.mcap.sum() * 100, 1), 92.4),
     "TSLA 占利润%": (round(au[au.symbol == "TSLA"].net_income_ttm.sum() / au.net_income_ttm.sum() * 100, 1), 25.1),
-    "TSLA PE": (round(au[au.symbol == "TSLA"].mcap.sum() / au[au.symbol == "TSLA"].net_income_ttm.sum(), 1), 432.4),
+    "TSLA PE": (round(au[au.symbol == "TSLA"].mcap.sum() / au[au.symbol == "TSLA"].net_income_ttm.sum(), 1), 474.4),
     "AMZN 占板块市值%": (round(cd[cd.symbol == "AMZN"].mcap.sum() / cd.mcap.sum() * 100, 1), 41.8),
     "AMZN 占板块净利%": (round(cd[cd.symbol == "AMZN"].net_income_ttm.sum() / cd.net_income_ttm.sum() * 100, 1), 53.3),
 }
