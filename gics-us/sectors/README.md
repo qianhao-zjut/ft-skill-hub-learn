@@ -4,7 +4,7 @@
 
 | 板块 | 指数权重 | PE_TTM | 净利同比 | 覆盖 | 板块页 | 下钻报告 |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [45 信息技术](45-information-technology/README.md) | **35.31%** | 25.5 | **+84.8%** | 97% | 76 家、22.95 万亿美元 | ✅ [453010 半导体](45-information-technology/453010-semiconductors.md) · [45301010 设备与材料](45-information-technology/45301010-semiconductor-materials-and-equipment.md) |
+| [45 信息技术](45-information-technology/README.md) | **35.31%** | 25.4 | **+84.8%** | 97% | 76 家、22.95 万亿美元 | ✅ [453010 半导体](45-information-technology/453010-semiconductors.md) · [45301010 设备与材料](45-information-technology/45301010-semiconductor-materials-and-equipment.md) · [452010 通信设备](45-information-technology/452010-communications-equipment.md) |
 | [40 金融](40-financials/README.md) | 12.27% | 16.1 | **−7.1%** | 99% | 77 家、8.47 万亿 | ✅ [401010 多元化银行](40-financials/401010-banks.md) · [40201060 交易与支付](40-financials/40201060-transaction-payment-processing.md) · [40201030 多行业控股](40-financials/40201030-multi-sector-holdings.md) · [40203040 交易所与数据](40-financials/40203040-financial-exchanges-and-data.md) |
 | [35 医疗保健](35-health-care/README.md) | 10.25% | 35.7 | +30.1% | 98% | 60 家、6.87 万亿 | ✅ [351020 医疗服务](35-health-care/351020-health-care-providers.md) · [352010 生物科技](35-health-care/352010-biotechnology.md) |
 | [25 可选消费](25-consumer-discretionary/README.md) | 9.78% | 28.1 | +9.4% | 96% | 48 家、7.09 万亿 | ✅ [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) · [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) |
@@ -22,6 +22,7 @@
 
 | 报告 | 板块 | 核心结论 |
 | --- | --- | --- |
+| [452010 通信设备](45-information-technology/452010-communications-equipment.md) | 45 信息技术 | 「78.07 倍全板块最贵」是假的：Arista 两个 Q4 的数据 bug（−20.51/−25.56 亿是 9 个月累计取负）+ Lumentum 77.57 亿转股清偿损失；修正后 **41.9**（剔 LITE 41.91 / 加回损失 42.2 两路径收敛）、中位 40.85；Cisco 35.5（AI 订单 93 亿 / 4.5 倍）、Arista 62.9（FY27 指引 185 亿 +38–40%）、Motorola 45.8；根因是 DEF 14A 被当季度数据（811 行 / 184 家，待系统修） |
 | [45301010 半导体材料与设备](45-information-technology/45301010-semiconductor-materials-and-equipment.md) | 45 信息技术 | 设备 26.95 比芯片 19.77 贵 36%，原因是分母（NVDA 占芯片净利 54.2%、PE 15.2）不是溢价；三家 AMAT/LRCX/KLAC 占 91.8% 市值/92.2% 净利、加权 26.83；Q3 营收 +47.5%、净利 +53.7%，LRCX 营业利润率首破 40%、AMAT 单季营收创历史新高；Qnity 40.4 倍不可用（carve-out）、AMAT Q4 约 3.9 亿费用待核；错位财年（AMAT 10 月 / LRCX·KLAC 6 月）；代码是 45301010 不是 45301020 |
 | [453010 半导体与半导体生产设备](45-information-technology/453010-semiconductors.md) | 45 信息技术 | 20 家、8.95 万亿美元、PE 20.2（剔 NVDA+MU 后 52.0）；单季净利 +149.5% 而股价三个月 −25.8%，市场在为 2027 年 capex 减速定价；美光 6.9 倍与 AMD 104 倍同属一个子行业 |
 | [401010 多元化银行 + 板块拆解](40-financials/401010-banks.md) | 40 金融 | 板块 14 个子行业 PE 跨度 9.63–35.68；−7.1% 同比主要是伯克希尔投资收益回落与 Fiserv 64.5 亿减值；银行 PE 11.24、PB 1.29 vs A 股 42 家 7.85、PB 0.56 全部破净 |

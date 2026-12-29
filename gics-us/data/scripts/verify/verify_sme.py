@@ -40,7 +40,7 @@ checks = {
     "其余两家 PE": (round(rest.mcap.sum() / rest.net_income_ttm.sum(), 2), 28.40),
     "芯片 15 家 PE": (round(semi.mcap.sum() / semi.net_income_ttm.sum(), 2), 19.77),
     "设备/芯片溢价%": (round((sub.mcap.sum() / sub.net_income_ttm.sum()) / (semi.mcap.sum() / semi.net_income_ttm.sum()) * 100 - 100, 1), 36.3),
-    "板块45 PE": (round(float(r45.pe_ttm), 2), 25.54),
+    "板块45 PE": (round(float(r45.pe_ttm), 2), 25.44),
     "板块45 分位": (round(float(pr.pct_rank), 1), 33.3),
     "NVDA 占芯片净利%": (round(nvda / semi.net_income_ttm.sum() * 100, 1), 54.2),
     "Q3'26 营收(亿)": (round(rev["2026Q3"], 1), 256.3),
