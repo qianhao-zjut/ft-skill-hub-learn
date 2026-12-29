@@ -95,3 +95,14 @@ python3 build_utilities_quarterly.py # 公用事业单季（YTD 差分）
 ## 交接
 
 状态、口径要点、数据缺口与下一轮建议顺序见根目录 **[STATUS.md](../STATUS.md)**。
+
+## 配套体检脚本
+
+`python3 data/scripts/synthesis_volatility.py` 打印全样本 PE 与 8 季净利/收入/营业利润的变异系数（CV）、板块内部的 Spearman 相关、以及按波动三分位的中位 PE；加参数可体检单个子行业：
+
+```bash
+python3 data/scripts/synthesis_volatility.py 40201060
+python3 data/scripts/synthesis_volatility.py 352010
+```
+
+它是 [跨板块综述](../cross-sector-cash-flow-certainty.md) 第 2 节的复现工具，只读 CSV、不联网。

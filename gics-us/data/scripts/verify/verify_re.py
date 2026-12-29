@@ -20,7 +20,7 @@ checks = {
     "SPG P/CFO": (round(rr[rr.symbol == "SPG"].p_cfo.iloc[0], 1), 19.6),
     "O PE": (round(rr[rr.symbol == "O"].pe.iloc[0], 1), 40.3),
     "O P/CFO": (round(rr[rr.symbol == "O"].p_cfo.iloc[0], 1), 13.8),
-    "SPG P/FFO(年化)": (round(rr[rr.symbol == "SPG"].mcap.iloc[0] / (1.277 * 4), 1), 16.6),
+    "SPG P/FFO(年化)": (round(rr[rr.symbol == "SPG"].mcap.iloc[0] / 1e9 / (1.277 * 4), 1), 16.6),
 }
 for k, (got, exp) in checks.items():
     ok_ = abs(float(got) - float(exp)) <= max(0.11, abs(float(exp)) * 0.02)

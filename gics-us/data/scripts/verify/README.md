@@ -28,6 +28,11 @@ python3 data/scripts/verify/verify_hw.py   # 452020 技术硬件
 | `verify_hd.py` | 252010 家庭耐用品 |
 | `verify_ht.py` | 253010 酒店邮轮 |
 | `verify_cm.py` | 402030 资本市场 |
+| `verify_br.py` | 255030 综合零售 |
+| `verify_tp.py` | 40201060 交易与支付处理 |
+| `verify_bio.py` | 352010 生物科技 |
+| `verify_msh.py` | 40201030 多行业控股（伯克希尔） |
+| `verify_synth.py` | 跨板块综述「现金流确定性」 |
 
 ## 重要提醒
 
