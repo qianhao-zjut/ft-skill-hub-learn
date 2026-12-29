@@ -1,0 +1,37 @@
+id,symbol,company,sector_code,quarter,category,item,pretax_usd_mn,tax_rate,aftertax_usd_mn,basis,amount_basis,gaap_line,source_type,source_date,source_url,confidence,effect,used_in
+1,GOOGL,Alphabet,50,2026Q2,投资重估,其他收益中权益证券（Anthropic/SpaceX 等）净收益 990.3 亿美元，税后 +771 亿,99030,0.221,77100,level,reported,"Other income (expense), net",8-K,2026-07-22,https://www.sec.gov/Archives/edgar/data/1652044/,已核实原文,抬高,market-overview-quarterly §4
+2,AMZN,Amazon,50,2026Q2,投资重估,非经营性其他收入 534 亿美元，主要来自 Anthropic 投资,53400,0.21,42000,level,computed,"Other income (expense), net",8-K,2026-07-30,https://www.aboutamazon.com/news/company-news/amazon-earnings-q2-2026-report,已核实原文,抬高,market-overview-quarterly §4
+3,T,AT&T,50,2026Q3,减值,AT&T 墨西哥持有待售业务非现金减值 26 亿美元,-2600,0.25,-1950,level,computed,Impairment,8-K,2026-10-21,https://investors.att.com/,已核实原文,压低,market-overview-quarterly §4
+4,T,AT&T,50,2026Q3,重组,遣散费约 8 亿美元,-800,0.25,-600,level,computed,SG&A,8-K,2026-10-21,https://investors.att.com/,已核实原文,压低,market-overview-quarterly §4
+5,T,AT&T,50,2025Q3,处置,DIRECTV 出售收益（基数效应，税后未拆分）,9700,,,level,undisclosed,Gain on sale,8-K,2025-10-23,https://investors.att.com/,待核,抬高,market-overview-quarterly §4
+6,CHTR,Charter,50,2026Q3,减值,特许经营权（franchise）减值 63.26 亿美元,-6326,0.25,-4745,level,computed,Impairment of franchise rights,8-K,2026-11-06,https://ir.charter.com/,已核实原文,压低,market-overview-quarterly §4
+7,CHTR,Charter,50,2026Q3,处置,债务清偿收益 14 亿美元（部分抵消减值）,1400,0.25,1050,level,computed,Gain on extinguishment of debt,8-K,2026-11-06,https://ir.charter.com/,已核实原文,抬高,market-overview-quarterly §4
+8,SATS,EchoStar,50,2026Q2,处置,频谱交易收益（公司未拆分，当季净利 84.6 亿的主要来源）,,,,level,undisclosed,Gain on sale of spectrum,公司季报,2026-08-01,https://ir.echostar.com/,待核,抬高,market-overview-quarterly §4
+9,META,Meta,50,2025Q3,税项,一次性税项压低当季净利至 27.1 亿（金额未拆分）,,,,level,undisclosed,Provision for income taxes,10-Q,2025-10-30,https://investor.atmeta.com/,待核,压低,market-overview-quarterly §4
+10,CVS,CVS Health,35,2025Q3,减值,Health Care Delivery 报告单元商誉减值 57.25 亿美元（税前）,-5725,0.0,-5725,level,reported,Goodwill impairment,8-K,2025-10-29,https://www.sec.gov/Archives/edgar/data/64803/,已核实原文,压低,sectors/35-health-care/351020
+11,CVS,CVS Health,35,2025Q3,处置,Omnicare 去合并收益（部分抵消减值）,483,0.0,483,level,reported,Gain on deconsolidation,8-K,2025-10-29,https://www.sec.gov/Archives/edgar/data/64803/,已核实原文,抬高,sectors/35-health-care/351020
+12,CNC,Centene,35,2025Q3,减值,商誉减值驱动当季净亏 66.31 亿（减值金额未在新闻稿拆分）,,,-6631,level,undisclosed,Goodwill impairment,10-Q,2025-10-29,https://investors.centene.com/,待核,压低,sectors/35-health-care/351020
+13,JNJ,Johnson & Johnson,35,2026Q3,诉讼,talc 诉讼拟议和解一次性费用：净利 2.10 亿 vs 调整后 63.39 亿,,,-6129,level,reported,Litigation expense,8-K,2026-10-13,https://www.investor.jnj.com/,已核实原文,压低,sectors/35-health-care/351020
+14,GILD,Gilead,35,2026Q2,收购IPR&D,收购在研管线（IPR&D）费用 111.83 亿美元,-11183,0.19,-9060,level,reported,Acquired IPR&D,10-Q,2026-08-05,https://investors.gilead.com/,已核实原文,压低,sectors/35-health-care/352010
+15,GILD,Gilead,35,2026Q2,减值,无形资产减值 17.5 亿美元（与 IPR&D 合计形成当季净亏 105.0 亿）,-1750,0.19,-1420,level,reported,Impairment,10-Q,2026-08-05,https://investors.gilead.com/,已核实原文,压低,sectors/35-health-care/352010
+16,MRK,Merck,35,2026Q1,其他,连续两季亏损之一（−42.4 亿），含收购与诉讼计提、未拆分,,,-4240,level,undisclosed,—,10-Q,2026-05-05,https://www.merck.com/,待核,压低,sectors/35-health-care/352020
+17,MRK,Merck,35,2026Q2,其他,连续两季亏损之二（−13.3 亿），含收购与诉讼计提、未拆分,,,-1330,level,undisclosed,—,10-Q,2026-08-05,https://www.merck.com/,待核,压低,sectors/35-health-care/352020
+18,ABBV,AbbVie,35,2025Q3,收购IPR&D,IPR&D 与收购相关费用压低当季净利至 1.9 亿（未逐项核实）,,,,level,undisclosed,Acquired IPR&D,10-Q,2025-10-31,https://investors.abbvie.com/,待核,压低,sectors/35-health-care/352010
+19,LLY,Eli Lilly,35,2026Q3,收购IPR&D,收购 IPR&D 费用 45.7 亿美元,-4570,0.21,-3610,level,computed,Acquired IPR&D,10-Q,2026-10-30,https://investor.lilly.com/,已核实原文,压低,sectors/35-health-care/352020
+20,FI,Fiserv,40,2026Q3,减值,商誉减值 64.52 亿美元（税后 64.02 亿）,-6452,0.008,-6402,level,reported,Goodwill impairment,8-K,2026-11-03,https://investors.fiserv.com/,已核实原文,压低,sectors/40-financials/401010
+21,FI,Fiserv,40,2026Q3,减值,租赁办公场所减值与其他费用 0.85 亿,-85,,-85,level,reported,SG&A,8-K,2026-11-03,https://investors.fiserv.com/,已核实原文,压低,sectors/40-financials/401010
+22,BRK.B,Berkshire Hathaway,40,2026Q3,投资重估,投资收益 94.07 亿 vs 上年 173.11 亿（同比差额）,,,-7904,delta,reported,Investment gains (losses),10-Q,2026-11-09,https://www.berkshirehathaway.com/qtrly/3rdqtr26.pdf,已核实原文,压低,sectors/40-financials/40201030
+23,APO,Apollo,40,2026Q3,投资重估,Athene 投资组合未实现市值损失：GAAP −10.57 亿 vs 调整后 +12.93 亿,,,-2350,level,computed,Investment income (loss),8-K,2026-11-06,https://ir.apollo.com/,公司口径推算,压低,sectors/40-financials/402030
+24,ALL,Allstate,40,2026Q3,巨灾,车险赔付率上升与巨灾（同比差额）,-1670,0.21,-1319,delta,computed,Claims and claims expense,8-K,2026-11-05,https://www.allstateinvestors.com/,已核实原文,压低,sectors/40-financials/403010
+25,FIS,FIS Global,40,2026Q1,处置,卖出所持 Worldpay 45% 股权：TTM 净利 34.6 亿里约 21 亿来自这笔,,,2100,level,undisclosed,Gain on sale of equity method investment,10-Q,2026-05-06,https://www.investor.fisglobal.com/,待核,抬高,sectors/40-financials/40201060
+26,NEE,NextEra Energy,55,2026Q3,衍生品,利率合约收益 30.45 亿美元（其中 30.05 亿未实现），计入利息费用行,3045,0.26,2253,level,computed,Interest expense (gains on interest rate contracts),10-Q,2026-11-05,https://www.investor.nexteraenergy.com/,已核实原文,抬高,sectors/55-utilities/551010
+27,SRE,Sempra,55,2026Q3,监管,加州 CPUC 监管不允许成本（disallowance）1.49 亿美元（税后）,,,-149,level,reported,Regulatory disallowance,8-K,2026-11-04,https://www.sempra.com/,已核实原文,压低,sectors/55-utilities/551010
+28,SRE,Sempra,55,2025Q3,其他,上年同期 GAAP 净利仅 0.77 亿（含一次性费用，未拆分）,,,,level,undisclosed,—,8-K,2025-11-05,https://www.sempra.com/,待核,压低,sectors/55-utilities/551010
+29,EIX,Edison International,55,2026Q3,诉讼,加州野火赔偿与和解（金额未取得）,,,,level,undisclosed,—,10-Q,2026-10-29,https://www.edisoninvestor.com/,待核,压低,sectors/55-utilities/551010
+30,VMRK,Vivmark Residential,60,2026Q3,减值,单季净亏 7.35 亿美元（原因未核实，疑处置或减值）,,,-735,level,reported,—,10-Q,2026-11-05,https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=906107,待核,压低,sectors/60-real-estate/601020
+31,SPG,Simon Property,60,2026Q3,处置,TTM 净利含大额处置收益（未拆分，导致 PE 与 P/CFO 排序反向）,,,,level,undisclosed,Gain on sale of assets,10-Q,2026-11-05,https://investors.simon.com/,待核,抬高,sectors/60-real-estate/601020
+32,LNG,Cheniere,10,2026Q1,衍生品,长期 LNG 合约衍生品公允价值变动（非经营）,-3500,,-3500,level,reported,Derivative gain (loss),10-Q,2026-05-07,https://www.cheniere.com/,已核实原文,压低,sectors/10-energy/101010
+33,LNG,Cheniere,10,2026Q2,衍生品,长期 LNG 合约衍生品公允价值变动（非经营）,3070,,3070,level,reported,Derivative gain (loss),10-Q,2026-08-06,https://www.cheniere.com/,已核实原文,抬高,sectors/10-energy/101010
+34,LNG,Cheniere,10,2025Q4,衍生品,长期 LNG 合约衍生品公允价值变动（非经营）,3770,,3770,level,reported,Derivative gain (loss),10-K,2026-02-25,https://www.cheniere.com/,已核实原文,抬高,sectors/10-energy/101010
+35,CVX,Chevron,10,2026Q2,并表,赫斯（Hess）并表：结构性台阶（产量 +20%），不是损益一次性,,,,level,undisclosed,—,8-K,2026-08-01,https://www.chevron.com/investors,待核,中性,sectors/10-energy/101020
+36,BA,Boeing,20,2025Q4,其他,2025Q4 一次性收益让 PE 显示 16.7 倍（PE 不可用）,,,,level,undisclosed,—,10-K,2026-01-28,https://investors.boeing.com/,待核,抬高,sectors/20-industrials

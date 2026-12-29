@@ -1,6 +1,6 @@
 # 研究进度（STATUS）
 
-> 更新：2026-12-29（第 26 轮结束：缺口修复 + 全仓库数字对齐轮）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
+> 更新：2026-12-29（第 27 轮结束：一次性项目落表）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
 
 ## 1. 当前状态一句话
 
@@ -41,7 +41,7 @@
 | --- | --- | ---: |
 | 原始数据 | `data/raw/`（含 `sec/`、`frames/`、`dei/`、`cfo/` 等缓存） | 7 类 |
 | 衍生表 | `data/`（`company-panel`、`sector-snapshot`、`sector-quarterly`、`company-quarterly`、`subindustry-snapshot`、`sector-contribution`、`sector-pe-history`、`sector-pe-percentile`、`reit-valuation`、`utilities-quarterly`） | 10 张 |
-| 采集与构建脚本 | `data/scripts/*.py` | 15 个（含综述配套的 `synthesis_volatility.py`、本轮新增的 `pull_10q_inline.py`） |
+| 采集与构建脚本 | `data/scripts/*.py` | 16 个（新增 `pull_10q_inline.py`、`build_oneoffs.py`） |
 | **逐篇对账脚本** | `data/scripts/verify/*.py` | 24 个（23 篇行业 + 1 篇综述） |
 | **断链检查** | `data/scripts/check_links.py` | 1 个 |
 
@@ -70,6 +70,26 @@
 | 综述 ρ(PE, 净利CV) | −0.097（119） | **−0.114（121）** | 样本变化 |
 
 **教训（已写入 `data/README.md` 与 skill）**：覆盖率缺口会**同时骗高 PE、骗低增速、骗错增量归属**——同一份报告在修复前后会把"谁贡献了增长"指向完全不同的公司。凡单季覆盖 <85% 的板块，同比与增量归属一律不得当结论。
+
+## 3.6 第 27 轮：一次性项目台账（2026-12-29）
+
+**做了什么**
+
+1. 新建 `data/one-off-items.csv`：**36 条**一次性项目（27 条有金额、9 条仅定性），覆盖 7 个板块、12 个类别；每条带税前/税率/税后、`basis`（level/delta）、口径（reported/computed/undisclosed）、GAAP 行、来源 URL 与置信度。
+2. `data/scripts/build_oneoffs.py`：派生 `one-off-summary.csv`（剔除后同比）与 `one-off-by-sector-quarter.csv`（占板块净利比）；**只把 level 行进分子**，delta 行只作说明。
+3. `data/scripts/verify/verify_oneoff.py`：22 项断言（税率自洽、符号、类别闭集、剔除后同比、占比）。
+4. 文档：`market-overview-quarterly.md` §4 改为表驱动（5 条明细 + 11 板块剔除后同比）、`market-overview.md` 读表要点 5 更正、`methodology.md` 新增 §7.5、`data/README.md` 与 `verify/README.md` 补说明。
+
+**落表直接纠正了四个数字**
+
+| 板块 | 报告同比 | 旧文说法 | 表算结果 |
+| --- | ---: | ---: | ---: |
+| 35 医疗保健 | +30.1% | "≈+30%，全是低基数" | **+20.1%**（当期 JNJ −61.29 亿、LLY −36.10 亿；上年 CVS −57.25 亿、CNC −66.31 亿） |
+| 50 通信服务 | +14.1% | "≈+25%" | **+26.0%** |
+| 55 公用事业 | +33.8% | "+22.1%" | **+22.9%**（此前漏了加回 SRE 的 1.49 亿监管不允许成本） |
+| 60 房地产 | +3.3% | 未量化 | **+13.7%**（加回 VMRK 单季净亏 7.35 亿，原因待核） |
+
+**教训**："剔除后"这三个字以前每篇手写，四个数字里三个不准（差 1–10pp）。**任何要写"剔除后"的结论，先查台账有没有这一行；没有就先登记一条再写**。医疗那笔尤其重要——原话把 +30.1% 读成"全是低基数"，实际上剔完仍有 +20.1%，这是 97 分位估值的支撑，方向被读反了一半。
 
 ## 4. 复现与校验（下次开工先跑这两条）
 
@@ -136,7 +156,7 @@ python3 data/scripts/verify/verify_cm.py      # 资本市场
 | 优先级 | 主题 | 规模 | 为什么值得写 |
 | ---: | --- | --- | --- |
 | ~~1~~ | ~~补 Q3 单季数据~~ | — | **已完成（第 26 轮）**：公用事业 30/30、房地产 29/29、Citigroup/Dow/URI/WMB 同批补齐 |
-| **1** | **把"一次性项目 / 收购 IPR&D"落成表** | 数据 | 综述第 4 节的四类判据仍靠人工；落表后可自动打"PE 不可用"标签，也是所有"剔除后"结论的底座 |
+| ~~1~~ | ~~把"一次性项目 / 收购 IPR&D"落成表~~ | — | **已完成（第 27 轮）**：`data/one-off-items.csv` 36 条 + `build_oneoffs.py` + `verify_oneoff.py`；医疗剔除后同比由 ≈+30% 更正为 **+20.1%** |
 | **2** | **补采 EBITDA + 分部资本开支** | 数据 | 中游、REIT 只能用代理；伯克希尔的"扣证券"口径无法扩展到同业 |
 | **3** | **REIT 逐家 FFO** | 9 家 | 现在用 P/CFO（覆盖 20/29、74% 市值）代替；拿不到 FFO，工业与数据中心两格永远是空的 |
 | **4** | **按当时成分重建历史 PE 序列** | 数据 | 现有分位是"今天这 500 家"回滚出来的，幸存者偏差未收窄（历史 PE 系统性偏低） |

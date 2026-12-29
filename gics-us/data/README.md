@@ -128,3 +128,18 @@ python3 data/scripts/pull_10q_inline.py --missing --dry-run       # 只看不写
 4. **`sign="-"` 照抄**：同一份 10-Q 里可能并列报两个实体（REIT 与其运营合伙），负号是真值（VMRK 2026Q3 净亏 7.35 亿美元，其 TTM 因此为 −1.5 亿）。
 
 效果：公用事业 2026Q2 15/30 → **30/30**、Q3 10/30 → **30/30**；房地产 Q2/Q3 → **29/29**。
+
+## 一次性项目台账（第 27 轮新增）
+
+| 文件 | 内容 |
+| --- | --- |
+| `one-off-items.csv` | **唯一台账**：36 条（27 条有金额、9 条仅定性），字段含类别/税前/税率/税后/`basis`/口径/GAAP 行/来源 URL/置信度 |
+| `one-off-summary.csv` | 派生表：2026Q3 vs 2025Q3 的**剔除后同比**（含未量化行数） |
+| `one-off-by-sector-quarter.csv` | 派生表：板块 × 季度的一次性项目合计与**占板块净利比** |
+
+```bash
+python3 data/scripts/build_oneoffs.py        # 重建两张派生表并打印
+python3 data/scripts/verify/verify_oneoff.py # 22 项断言（税率自洽、符号、剔除后同比、占比）
+```
+
+**规则**：`basis=level` 才进剔除后同比；`delta`（同比差额）只作说明。任何一侧有 `undisclosed` 行时，结果是边界值，报告必须写出未量化项。
