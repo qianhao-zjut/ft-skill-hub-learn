@@ -11,9 +11,14 @@
 末端 PE 与当期快照一致是构造使然，不作为校验；校验看历史段的合理性。
 """
 import os
+import sys
 
 import numpy as np
 import pandas as pd
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+COHORT = "--cohort" in sys.argv
+SUFFIX = "-cohort" if COHORT else ""
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "raw")
@@ -42,6 +47,14 @@ def load_ni() -> pd.DataFrame:
 def main() -> None:
     panel = pd.read_csv(os.path.join(ROOT, "company-panel.csv"))
     panel = panel[panel.mcap.notna() & panel.net_income_ttm.notna()]
+    if COHORT:
+        # 只用 2019-12-31 之前就在指数里的公司（"2019 批次"），消除"今天才进指数的高成长公司被回滚到 2019"的前视偏差。
+        # 注意：这不消除"被剔除"侧的偏差，所以 cohort 序列是「无前视但偏幸存」的口径。
+        coh = pd.read_csv(os.path.join(ROOT, "index-cohorts.csv"))
+        keep = set(coh[coh.cohort_2019].symbol)
+        before = len(panel)
+        panel = panel[panel.symbol.isin(keep)]
+        print(f"[cohort] 只保留 2019 批次：{before} → {len(panel)} 家")
     ni = load_ni()
     ni.columns = [str(c) for c in ni.columns]
 
@@ -84,9 +97,9 @@ def main() -> None:
                          "ni_ttm_bn": acc_n / 1e9, "companies": used,
                          "weight_covered": round(wsum, 4), "pe_ttm": (acc_m / wsum) / acc_n})
     g = pd.DataFrame(rows)
-    g.to_csv(os.path.join(ROOT, "sector-pe-history.csv"), index=False)
+    g.to_csv(os.path.join(ROOT, f"sector-pe-history{SUFFIX}.csv"), index=False)
 
-    print("=== 历史段合理性检查：关键板块 PE 序列 ===")
+    print(f"=== 历史段合理性检查：关键板块 PE 序列（{'2019 批次' if COHORT else '全样本'}）===")
     piv = g.pivot_table(index="quarter", columns="sector", values="pe_ttm")
     show = [c for c in piv.columns if c.split()[-1] in ("信息技术", "金融", "医疗保健", "能源")]
     print(piv[show].round(1).to_string())
@@ -111,7 +124,7 @@ def main() -> None:
                     "p75": round(sub.pe_ttm.quantile(.75), 1), "max": round(sub.pe_ttm.max(), 1),
                     "min": round(sub.pe_ttm.min(), 1)})
     out = pd.DataFrame(pct).sort_values("pct_rank", ascending=False)
-    out.to_csv(os.path.join(ROOT, "sector-pe-percentile.csv"), index=False)
+    out.to_csv(os.path.join(ROOT, f"sector-pe-percentile{SUFFIX}.csv"), index=False)
     print("\n=== 历史分位（2019Q4–2026Q3，固定当期权重） ===")
     print(out.to_string(index=False))
 

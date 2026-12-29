@@ -1,0 +1,504 @@
+symbol,security,sector,gics_sub_industry,cik,date_added,cohort_2019,mcap,net_income_ttm,weight
+LNG,Cheniere Energy,Energy,Oil & Gas Storage & Transportation,3570,2026-12-21,False,64242551344.4,4502000000.0,0.099421
+ROIV,Roivant Sciences,Health Care,Biotechnology,1635088,2026-12-21,False,31605370885.2,-344353000.0,0.036966
+RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,1805284,2026-12-04,False,44384702276.6,1304000000.0,0.02363
+SN,SharkNinja,Consumer Discretionary,Household Appliances,1957132,2026-12-02,False,34654365440.93,844877000.0,0.032
+OKTA,"Okta, Inc.",Information Technology,Application Software,1660134,2026-11-04,False,40324122244.98,374000000.0,0.060765
+TWLO,Twilio,Information Technology,Systems Software,1447669,2026-10-06,False,27267231119.04,1272817000.0,0.042424
+VYLR,Vylor,Consumer Staples,Agricultural Products & Services,2128626,2026-10-01,False,45163069070.4,683000000.0,0.070609
+BE,Bloom Energy,Industrials,Electrical Components & Equipment,1664703,2026-09-21,False,62803393877.38,498563000.0,0.101171
+P,Everpure,Information Technology,"Technology Hardware, Storage & Peripherals",1474432,2026-09-21,False,47077008830.06,298874000.0,0.072808
+ILMN,"Illumina, Inc.",Health Care,Life Sciences Tools & Services,1110803,2026-09-21,False,35191800000.0,895000000.0,0.055095
+RDDT,Reddit,Communication Services,Interactive Media & Services,1713445,2026-08-18,False,22257914372.37,991975000.0,0.026546
+FERG,Ferguson Enterprises,Industrials,Trading Companies & Distributors,2011641,2026-08-05,False,46841660337.78,2316000000.0,0.073465
+HONA,Honeywell Aerospace,Industrials,Aerospace & Defense,2089271,2026-06-29,False,55163539464.0,2460000000.0,0.086429
+FLEX,Flex Ltd.,Information Technology,Electronic Manufacturing Services,866374,2026-06-22,False,31518701189.24,1037000000.0,0.04947
+MRVL,Marvell Technology,Information Technology,Semiconductors,1835632,2026-06-22,False,141047702000.0,1431700000.0,0.22732
+FDXF,FedEx Freight,Industrials,Cargo Ground Transportation,2082247,2026-06-01,False,18651282720.84,654903145.08,0.023376
+VEEV,Veeva Systems,Health Care,Health Care Technology,1393052,2026-05-07,False,44934940140.66,1083078000.0,0.064013
+CASY,Casey's,Consumer Staples,Food Retail,726958,2026-04-09,False,28911055156.5,787050000.0,0.046262
+COHR,Coherent Corp.,Information Technology,Electronic Components,820318,2026-03-23,False,50697161400.6,945324000.0,0.081103
+ECHO,EchoStar,Communication Services,Wireless Telecommunication Services,1415404,2026-03-23,False,29938742367.95,-1683460000.0,0.022449
+LITE,Lumentum,Information Technology,Communications Equipment,1633978,2026-03-23,False,57352331000.0,-6579000000.0,0.091869
+VRT,Vertiv,Industrials,Electrical Components & Equipment,1674101,2026-03-23,False,71447961116.55,2098000000.0,0.113275
+CIEN,Ciena,Information Technology,Communications Equipment,936395,2026-02-09,False,37897161932.0,848611000.0,0.061081
+CVNA,Carvana,Consumer Discretionary,Automotive Retail,1690820,2025-12-22,False,58286863534.25,1706000000.0,0.092653
+FIX,Comfort Systems USA,Industrials,Construction & Engineering,1035983,2025-12-22,False,41679757012.32,1631830000.0,0.066354
+CRH,CRH plc,Materials,Construction Materials,849395,2025-12-22,False,58872921463.5,3580000000.0,0.091603
+ARES,Ares Management,Financials,Asset Management & Custody Banks,1176948,2025-12-11,False,30117452873.71,331553000.0,0.046063
+SNDK,Sandisk,Information Technology,"Technology Hardware, Storage & Peripherals",2023554,2025-11-28,False,99557022903.2,19422000000.0,0.156364
+Q,Qnity Electronics,Information Technology,Semiconductor Materials & Equipment,2058873,2025-11-03,False,22507698032.85,631000000.0,0.036062
+APP,AppLovin,Communication Services,Advertising,1751008,2025-09-22,False,167532969300.0,5013558000.0,0.209423
+EME,Emcor,Industrials,Construction & Engineering,105634,2025-09-22,False,30213523140.36,1543715000.0,0.047645
+HOOD,Robinhood Markets,Financials,Investment Banking & Brokerage,1783879,2025-09-22,False,69013651469.28,1984000000.0,0.094351
+IBKR,Interactive Brokers,Financials,Investment Banking & Brokerage,1381197,2025-08-28,False,37548711823.13,5043000000.0,0.058552
+XYZ,"Block, Inc.",Financials,Transaction & Payment Processing Services,1512673,2025-07-23,False,44946210700.0,461149000.0,0.063292
+DDOG,Datadog,Information Technology,Application Software,1561550,2025-07-09,False,71064004132.35,261974000.0,0.103584
+COIN,Coinbase,Financials,Financial Exchanges & Data,1679788,2025-05-19,False,26931734878.96,-661948000.0,0.034476
+DASH,DoorDash,Consumer Discretionary,Specialized Consumer Services,1792789,2025-03-24,False,77316124115.94,1063000000.0,0.104077
+EXE,Expand Energy,Energy,Oil & Gas Exploration & Production,895126,2025-03-24,False,19894665956.72,2753000000.0,0.030838
+TKO,TKO Group Holdings,Communication Services,Movies & Entertainment,1973266,2025-03-24,False,16447554448.55,287243000.0,0.020873
+WSM,"Williams-Sonoma, Inc.",Consumer Discretionary,Homefurnishing Retail,719955,2025-03-24,False,20730260661.4,1220200000.0,0.032957
+APO,Apollo Global Management,Financials,Asset Management & Custody Banks,1858681,2024-12-23,False,68909386878.64,-1015000000.0,0.085983
+LII,Lennox International,Industrials,Building Products,1069202,2024-12-23,False,12198042325.98,749900000.0,0.017252
+WDAY,"Workday, Inc.",Information Technology,Application Software,1327811,2024-12-23,False,39755520000.0,1236000000.0,0.050185
+TPL,Texas Pacific Land Corporation,Energy,Oil & Gas Exploration & Production,1811074,2024-11-26,False,19255662253.11,587546000.0,0.025444
+DELL,Dell Technologies,Information Technology,"Technology Hardware, Storage & Peripherals",1571996,2024-09-23,False,235066331802.5,15503000000.0,0.166509
+ERIE,Erie Indemnity,Financials,Insurance Brokers,922621,2024-09-23,False,13283718066.72,576137000.0,0.010052
+PLTR,Palantir Technologies,Information Technology,Application Software,1321655,2024-09-23,False,501560994187.84,3669105000.0,0.754192
+SW,Smurfit Westrock,Materials,Paper & Plastic Packaging Products & Materials,2005951,2024-07-08,False,20545721649.92,473000000.0,0.031738
+CRWD,CrowdStrike,Information Technology,Systems Software,1535527,2024-06-24,False,267584080712.44,97964000.0,0.414988
+GDDY,GoDaddy,Information Technology,Internet Services & Infrastructure,1609711,2024-06-24,False,12753247557.16,961600000.0,0.019622
+KKR,KKR & Co.,Financials,Asset Management & Custody Banks,1404912,2024-06-24,False,84021701312.12,3413224000.0,0.100505
+VST,Vistra Corp.,Utilities,Electric Utilities,1692819,2024-05-08,False,50481565149.42,2707000000.0,0.074237
+GEV,GE Vernova,Industrials,Heavy Electrical Equipment,1996810,2024-04-02,False,215378315686.84,10368000000.0,0.339261
+SOLV,Solventum,Health Care,Health Care Technology,1964738,2024-04-01,False,15315580197.05,156000000.0,0.020206
+DECK,Deckers Brands,Consumer Discretionary,Footwear,910521,2024-03-18,False,10193866607.19,1059823000.0,0.015952
+SMCI,Supermicro,Information Technology,"Technology Hardware, Storage & Peripherals",1375365,2024-03-18,False,18309438419.68,3655920000.0,0.024721
+JBL,Jabil,Information Technology,Electronic Manufacturing Services,898293,2023-12-18,False,30889009749.7,790000000.0,0.04904
+UBER,Uber,Industrials,Passenger Ground Transportation,1543151,2023-12-18,False,125923853976.9,3465000000.0,0.196753
+HUBB,Hubbell Incorporated,Industrials,Industrial Machinery & Supplies & Components,48898,2023-10-18,False,23502080268.7,908900000.0,0.036962
+LULU,Lululemon Athletica,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",1397187,2023-10-18,False,10379512459.68,1302592000.0,0.015298
+VLTO,Veralto,Industrials,Environmental & Facilities Services,1967680,2023-10-02,False,28605635593.6,1002000000.0,0.044621
+ABNB,Airbnb,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1559720,2023-09-18,False,108472040410.14,3207277000.0,0.122629
+BX,Blackstone Inc.,Financials,Asset Management & Custody Banks,1393818,2023-09-18,False,91459255615.13,3556491000.0,0.134101
+PANW,Palo Alto Networks,Information Technology,Systems Software,1327567,2023-06-20,False,411279950000.0,454600000.0,0.639656
+AXON,Axon Enterprise,Industrials,Aerospace & Defense,1069183,2023-05-04,False,35873552617.36,258490000.0,0.054191
+FICO,Fair Isaac,Information Technology,Application Software,814547,2023-03-20,False,13580524672.93,834967000.0,0.021218
+BG,Bunge Global,Consumer Staples,Agricultural Products & Services,1996862,2023-03-15,False,16872019138.83,1159000000.0,0.021667
+PODD,Insulet Corporation,Health Care,Health Care Equipment,1145197,2023-03-15,False,9982493087.7,428800000.0,0.015501
+GEHC,GE HealthCare,Health Care,Health Care Equipment,1932393,2023-01-04,False,36003735482.53,2154000000.0,0.056188
+STLD,Steel Dynamics,Materials,Steel,1022671,2022-12-22,False,31680367404.12,1959556000.0,0.046766
+FSLR,First Solar,Information Technology,Semiconductors,1274494,2022-12-19,False,16098526796.78,1861134000.0,0.025529
+ACGL,Arch Capital Group,Financials,Property & Casualty Insurance,947484,2022-11-01,False,33633277715.52,4377000000.0,0.052196
+TRGP,Targa Resources,Energy,Oil & Gas Storage & Transportation,1389170,2022-10-12,False,67882276319.28,2447400000.0,0.104988
+EQT,EQT Corporation,Energy,Oil & Gas Exploration & Production,33213,2022-10-03,False,30495534615.0,2654444000.0,0.047605
+PCG,PG&E Corporation,Utilities,Multi-Utilities,1004980,2022-10-03,False,33058469842.03,3272000000.0,0.051391
+CSGP,CoStar Group,Real Estate,Real Estate Services,1057352,2022-09-19,False,12939168468.48,178500000.0,0.019795
+INVH,Invitation Homes,Real Estate,Single-Family Residential REITs,1687229,2022-09-19,False,16361551912.0,682396000.0,0.022889
+KDP,Keurig Dr Pepper,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,1418135,2022-06-21,False,47696617717.97,1647000000.0,0.073971
+ON,ON Semiconductor,Information Technology,Semiconductors,1097864,2022-06-21,False,26856736896.11,689100000.0,0.042463
+VICI,Vici Properties,Real Estate,Hotel & Resort REITs,1705696,2022-06-08,False,26525151719.0,2346212000.0,0.041181
+CPT,Camden Property Trust,Real Estate,Multi-Family Residential REITs,906345,2022-04-04,False,10345906739.0,1117666000.0,0.015886
+NDSN,Nordson Corporation,Industrials,Industrial Machinery & Supplies & Components,72331,2022-02-15,False,18096791006.6,584008000.0,0.027149
+CEG,Constellation Energy,Utilities,Electric Utilities,1868275,2022-02-02,False,98680684690.12,4370000000.0,0.144895
+FDS,FactSet,Financials,Financial Exchanges & Data,1013237,2021-12-20,False,10944348306.84,564934000.0,0.016953
+BRO,Brown & Brown,Financials,Insurance Brokers,79282,2021-09-20,False,24611533711.8,1218000000.0,0.032788
+MRNA,Moderna,Health Care,Biotechnology,1682852,2021-07-21,False,101503217788.5,-2789000000.0,0.149242
+CRL,Charles River Laboratories,Health Care,Life Sciences Tools & Services,1100682,2021-05-14,False,17263705010.76,40187000.0,0.026598
+PTC,PTC Inc.,Information Technology,Application Software,857005,2021-04-20,False,21471518600.84,1033284000.0,0.033574
+GNRC,Generac,Industrials,Heavy Electrical Equipment,1474735,2021-03-22,False,14130810638.1,303104000.0,0.020718
+NXPI,NXP Semiconductors,Information Technology,Semiconductors,1413447,2021-03-22,False,67429215349.76,3228000000.0,0.107032
+MPWR,Monolithic Power Systems,Information Technology,Semiconductors,1280452,2021-02-12,False,69995247360.0,893247000.0,0.111197
+TRMB,Trimble Inc.,Information Technology,Application Software,864749,2021-01-21,False,13362574528.29,-157100000.0,0.020346
+TSLA,"Tesla, Inc.",Consumer Discretionary,Automobile Manufacturers,1318605,2020-12-21,False,1555489306909.92,3279000000.0,1.748671
+TER,Teradyne,Information Technology,Semiconductor Materials & Equipment,97210,2020-09-21,False,34402088882.85,1373068000.0,0.055602
+TDY,Teledyne Technologies,Information Technology,Electronic Equipment & Instruments,1094285,2020-06-22,False,30717799243.25,1026900000.0,0.048539
+TYL,Tyler Technologies,Information Technology,Application Software,860731,2020-06-22,False,16271585197.0,335297000.0,0.023554
+WST,West Pharmaceutical Services,Health Care,Health Care Supplies,105770,2020-05-22,False,26719186968.16,638900000.0,0.04172
+DXCM,Dexcom,Health Care,Health Care Equipment,1093557,2020-05-12,False,30440254253.64,991000000.0,0.047269
+DPZ,Domino's,Consumer Discretionary,Restaurants,1286681,2020-05-12,False,12454775762.16,567059000.0,0.019367
+CARR,Carrier Global,Industrials,Building Products,1783180,2020-04-03,False,41709807301.88,-1801000000.0,0.065077
+OTIS,Otis Worldwide,Industrials,Industrial Machinery & Supplies & Components,1781335,2020-04-03,False,27159887997.42,1556000000.0,0.042592
+IR,Ingersoll Rand,Industrials,Industrial Machinery & Supplies & Components,1699150,2020-03-03,False,32799129238.98,1384900000.0,0.046058
+LYV,Live Nation Entertainment,Communication Services,Movies & Entertainment,1335258,2019-12-23,True,46550067242.5,151077000.0,0.04892
+STE,Steris,Health Care,Health Care Equipment,1757898,2019-12-23,True,24509811848.0,826900000.0,0.038215
+ZBRA,Zebra Technologies,Information Technology,Electronic Equipment & Instruments,877212,2019-12-23,True,15346743007.68,602000000.0,0.023965
+ODFL,Old Dominion,Industrials,Cargo Ground Transportation,878927,2019-12-09,True,35480068369.2,1162078000.0,0.050182
+WRB,W. R. Berkley Corporation,Financials,Property & Casualty Insurance,11544,2019-12-05,True,27811670991.36,1862590000.0,0.02636
+NOW,ServiceNow,Information Technology,Systems Software,1373715,2019-11-21,True,83303218420.0,1445000000.0,0.127493
+LVS,Las Vegas Sands,Consumer Discretionary,Casinos & Gaming,1300514,2019-10-03,True,21988644127.03,1612000000.0,0.013892
+NVR,"NVR, Inc.",Consumer Discretionary,Homebuilding,906163,2019-09-26,True,12851147931.48,1047237000.0,0.018928
+CDW,CDW Corporation,Information Technology,Technology Distributors,1402057,2019-09-23,True,23471641283.38,1099100000.0,0.036114
+IEX,IDEX Corporation,Industrials,Industrial Machinery & Supplies & Components,832101,2019-08-09,True,16998447207.42,535800000.0,0.026583
+LDOS,Leidos,Industrials,Diversified Support Services,1336920,2019-08-09,True,17034119542.11,1419000000.0,0.026753
+TROW,T. Rowe Price,Financials,Asset Management & Custody Banks,1113169,2019-07-29,True,20291562366.48,2187800000.0,0.031353
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,1283699,2019-07-15,True,183137634800.19,11301000000.0,0.127087
+AMCR,Amcor,Materials,Paper & Plastic Packaging Products & Materials,1748790,2019-06-07,True,19136488109.1,1086000000.0,0.029708
+DD,DuPont,Industrials,Industrial Conglomerates,1666700,2019-06-03,True,20127686172.06,301000000.0,0.031511
+DOW,Dow Inc.,Materials,Commodity Chemicals,1751788,2019-04-01,True,18864362496.42,708000000.0,0.029162
+FOXA,Fox Corporation (Class A),Communication Services,Broadcasting,1754301,2019-03-19,True,42098856879.87,1988000000.0,0.039806
+FOX,Fox Corporation (Class B),Communication Services,Broadcasting,1754301,2019-03-19,True,,,
+WAB,Wabtec,Industrials,Construction Machinery & Heavy Transportation Equipment,943452,2019-02-27,True,48801967338.72,1368000000.0,0.076429
+ATO,Atmos Energy,Utilities,Gas Utilities,731802,2019-02-15,True,29349501142.5,1426500000.0,0.044001
+FANG,Diamondback Energy,Energy,Oil & Gas Exploration & Production,1539838,2018-12-03,True,51562635782.95,1935000000.0,0.055378
+JKHY,Jack Henry & Associates,Financials,Transaction & Payment Processing Services,779152,2018-11-13,True,11055451624.4,519201000.0,0.017078
+KEYS,Keysight Technologies,Information Technology,Electronic Equipment & Instruments,1601046,2018-11-06,True,52407972928.3,1513000000.0,0.083872
+FTNT,Fortinet,Information Technology,Systems Software,1262039,2018-10-11,True,148514227045.74,2282342685.0,0.193389
+ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,84839,2018-10-01,True,18486010977.6,526116000.0,0.017756
+ANET,Arista Networks,Information Technology,Communications Equipment,1596532,2018-08-28,True,296318383650.9,1240603511.0,0.382447
+CPRT,Copart,Industrials,Diversified Support Services,900075,2018-07-02,True,29779039701.6,1407548000.0,0.044866
+CPAY,Corpay,Financials,Transaction & Payment Processing Services,1175454,2018-06-20,True,30121134742.95,1241453000.0,0.046888
+BR,Broadridge Financial Solutions,Industrials,Data Processing & Outsourced Services,1383312,2018-06-18,True,22428966598.8,1053800000.0,0.035048
+EVRG,Evergy,Utilities,Electric Utilities,1711269,2018-06-05,True,19843107115.34,1063700000.0,0.030918
+MSCI,MSCI,Financials,Financial Exchanges & Data,1408198,2018-04-04,True,46764575000.0,1383705000.0,0.072375
+TTWO,Take-Two Interactive,Communication Services,Interactive Home Entertainment,946581,2018-03-19,True,39548849340.0,-240500000.0,0.058443
+HII,Huntington Ingalls Industries,Industrials,Aerospace & Defense,1501585,2018-01-03,True,12695844410.8,733000000.0,0.019639
+NCLH,Norwegian Cruise Line Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1513761,2017-10-13,True,8473631960.25,832892000.0,0.013478
+CDNS,Cadence Design Systems,Information Technology,Application Software,813672,2017-09-18,True,76721855980.0,1380619000.0,0.120302
+SBAC,SBA Communications,Real Estate,Telecom Tower REITs,1034054,2017-09-01,True,20109697842.0,985203000.0,0.031053
+IQV,IQVIA,Health Care,Life Sciences Tools & Services,1478242,2017-08-29,True,45595216000.0,1394000000.0,0.070599
+AOS,A. O. Smith,Industrials,Building Products,91142,2017-07-26,True,8280036847.84,494600000.0,0.010412
+MGM,MGM Resorts,Consumer Discretionary,Casinos & Gaming,789570,2017-07-26,True,8415130793.22,694073000.0,0.009109
+PKG,Packaging Corporation of America,Materials,Paper & Plastic Packaging Products & Materials,75677,2017-07-26,True,20749255600.29,727100000.0,0.032155
+RMD,ResMed,Health Care,Health Care Equipment,943819,2017-07-26,True,34209206237.91,1592877000.0,0.053502
+BKR,Baker Hughes,Energy,Oil & Gas Equipment & Services,1701605,2017-07-07,True,48482091051.86,2898000000.0,0.075591
+ALGN,Align Technology,Health Care,Health Care Supplies,1097149,2017-06-19,True,10377808813.19,491518000.0,0.015218
+EG,Everest Group,Financials,Reinsurance,1095073,2017-06-19,True,14937588137.0,1891000000.0,0.021558
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1585689,2017-06-19,True,79496355954.4,1700000000.0,0.123202
+IT,Gartner,Information Technology,IT Consulting & Other Services,749251,2017-04-05,True,11055006762.75,954182000.0,0.016831
+AMD,Advanced Micro Devices,Information Technology,Semiconductors,2488,2017-03-20,True,789045976456.1,7619000000.0,1.258148
+RJF,Raymond James Financial,Financials,Investment Banking & Brokerage,720005,2017-03-20,True,29601932828.16,2368000000.0,0.041677
+SRE,Sempra,Utilities,Multi-Utilities,1032208,2017-03-17,True,51897848349.94,3069000000.0,0.081061
+SNPS,Synopsys,Information Technology,Application Software,883241,2017-03-16,True,81011634646.26,789895000.0,0.127278
+REG,Regency Centers,Real Estate,Retail REITs,910606,2017-03-02,True,13724271177.0,525330000.0,0.018974
+CBOE,Cboe Global Markets,Financials,Financial Exchanges & Data,1374310,2017-03-01,True,38953779841.95,1480500000.0,0.061102
+INCY,Incyte,Health Care,Biotechnology,879169,2017-02-28,True,23428506630.48,403461000.0,0.030621
+IDXX,Idexx Laboratories,Health Care,Health Care Equipment,874716,2017-01-05,True,57682576057.1,1182191000.0,0.089597
+MAA,Mid-America Apartment Communities,Real Estate,Multi-Family Residential REITs,912595,2016-12-02,True,14687306775.0,387678000.0,0.022283
+D,Dominion Energy,Utilities,Multi-Utilities,715957,2016-11-30,True,58913335904.44,2688000000.0,0.092213
+HWM,Howmet Aerospace,Industrials,Aerospace & Defense,4281,2016-10-21,True,99351496821.6,2053000000.0,0.15515
+COO,Cooper Companies (The),Health Care,Health Care Supplies,711404,2016-09-23,True,11059616734.65,596600000.0,0.017692
+CHTR,Charter Communications,Communication Services,Cable & Satellite,1091667,2016-09-08,True,21113370332.34,1390000000.0,0.032261
+MTD,Mettler Toledo,Health Care,Life Sciences Tools & Services,1037646,2016-09-06,True,33664908270.6,934071000.0,0.052338
+ALB,Albemarle Corporation,Materials,Specialty Chemicals,915913,2016-07-01,True,9760594610.79,681626000.0,0.015337
+LNT,Alliant Energy,Utilities,Electric Utilities,352541,2016-07-01,True,18495079404.12,934000000.0,0.028532
+FTV,Fortive,Industrials,Industrial Machinery & Supplies & Components,1659166,2016-07-01,True,19361771862.8,651900000.0,0.030287
+TDG,TransDigm Group,Industrials,Aerospace & Defense,1260221,2016-06-03,True,70873438180.44,2107000000.0,0.111019
+AJG,Arthur J. Gallagher & Co.,Financials,Insurance Brokers,354190,2016-05-31,True,73502188000.0,1699000000.0,0.113996
+DLR,Digital Realty,Real Estate,Data Center REITs,1297996,2016-05-18,True,67235863491.0,931132000.0,0.09825
+GPN,Global Payments,Financials,Transaction & Payment Processing Services,1123360,2016-04-25,True,23904552717.3,-1288495000.0,0.031286
+ULTA,Ulta Beauty,Consumer Discretionary,Other Specialty Retail,1403568,2016-04-18,True,25714844778.52,1230350000.0,0.041247
+CNC,Centene Corporation,Health Care,Managed Health Care,1071739,2016-03-30,True,31857625800.0,1460000000.0,0.049697
+UDR,"UDR, Inc.",Real Estate,Multi-Family Residential REITs,74208,2016-03-07,True,13118384287.0,697862000.0,0.017247
+AWK,American Water Works,Utilities,Water Utilities,1410636,2016-03-04,True,30620305815.19,1136000000.0,0.047619
+FRT,Federal Realty Investment Trust,Real Estate,Retail REITs,34903,2016-02-01,True,9554895557.0,440714000.0,0.013629
+CFG,Citizens Financial Group,Financials,Regional Banks,759944,2016-01-29,True,23441386021.68,2268000000.0,0.036463
+EXR,Extra Space Storage,Real Estate,Self-Storage REITs,1289490,2016-01-19,True,34706079071.0,1039602000.0,0.051796
+WTW,Willis Towers Watson,Financials,Insurance Brokers,1140536,2016-01-05,True,32800391560.08,1564000000.0,0.050783
+CHD,Church & Dwight,Consumer Staples,Household Products,313927,2015-12-29,True,26140549759.0,774800000.0,0.041083
+SYF,Synchrony Financial,Financials,Consumer Finance,1601712,2015-11-18,True,19964165189.94,3333000000.0,0.031104
+HPE,Hewlett Packard Enterprise,Information Technology,"Technology Hardware, Storage & Peripherals",1645590,2015-11-02,True,66887332743.72,4433000000.0,0.104292
+VRSK,Verisk Analytics,Industrials,Research & Consulting Services,1442145,2015-10-08,True,27639308542.65,879200000.0,0.04288
+NWS,News Corp (Class B),Communication Services,Publishing,1564708,2015-09-18,True,,,
+UAL,United Airlines Holdings,Industrials,Passenger Airlines,100517,2015-09-03,True,35182811868.75,3577000000.0,0.054957
+PYPL,PayPal,Financials,Transaction & Payment Processing Services,1633917,2015-07-20,True,47488734896.66,4727000000.0,0.073729
+KHC,Kraft Heinz,Consumer Staples,Packaged Foods & Meats,1637459,2015-07-06,True,29086677203.22,-3467000000.0,0.032552
+JBHT,J.B. Hunt,Industrials,Cargo Ground Transportation,728535,2015-07-01,True,20910823719.04,676074000.0,0.026026
+O,Realty Income,Real Estate,Retail REITs,726728,2015-04-07,True,57153973840.0,1419673000.0,0.088421
+EQIX,Equinix,Real Estate,Data Center REITs,1101239,2015-03-20,True,106210505681.0,1648000000.0,0.165354
+HSIC,Henry Schein,Health Care,Health Care Distributors,1000228,2015-03-17,True,9564900039.26,442000000.0,0.012853
+SWKS,Skyworks Solutions,Information Technology,Semiconductors,4127,2015-03-12,True,18421996392.8,172100000.0,0.028102
+HCA,HCA Healthcare,Health Care,Health Care Facilities,860730,2015-01-27,True,107677816975.0,6776000000.0,0.113833
+RCL,Royal Caribbean Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",884887,2014-12-05,True,82766203032.0,4551000000.0,0.120582
+URI,United Rentals,Industrials,Trading Companies & Distributors,1067701,2014-09-20,True,70542187874.28,2857000000.0,0.110228
+UHS,Universal Health Services,Health Care,Health Care Facilities,352915,2014-09-20,True,11418001771.85,1461754000.0,0.0155
+MLM,Martin Marietta Materials,Materials,Construction Materials,916076,2014-07-02,True,40255196064.55,2299000000.0,0.053426
+AVGO,Broadcom,Information Technology,Semiconductors,1730168,2014-05-08,True,1905840479589.14,33887000000.0,3.001271
+GOOG,Alphabet Inc. (Class C),Communication Services,Interactive Media & Services,1652044,2014-04-03,True,,,
+ESS,Essex Property Trust,Real Estate,Multi-Family Residential REITs,920522,2014-04-02,True,18765703020.0,455596000.0,0.028202
+TSCO,Tractor Supply,Consumer Discretionary,Other Specialty Retail,916365,2014-01-24,True,18943496895.7,1845997000.0,0.028784
+META,Meta Platforms,Communication Services,Interactive Media & Services,1326801,2013-12-23,True,1883668616923.17,75249000000.0,2.543942
+ALLE,Allegion,Industrials,Building Products,1579241,2013-12-02,True,15410584912.32,732000000.0,0.024003
+AME,Ametek,Industrials,Electrical Components & Equipment,1037868,2013-09-23,True,55368830617.1,1631154000.0,0.086975
+VRTX,Vertex Pharmaceuticals,Health Care,Biotechnology,875320,2013-09-23,True,133211229296.34,3975900000.0,0.208329
+DAL,Delta Air Lines,Industrials,Passenger Airlines,27904,2013-09-11,True,55429118015.0,3290000000.0,0.078316
+NWSA,News Corp (Class A),Communication Services,Publishing,1564708,2013-08-01,True,14391994987.54,790000000.0,0.015026
+ZTS,Zoetis,Health Care,Pharmaceuticals,1555280,2013-06-21,True,34272766999.45,2507000000.0,0.052998
+GM,General Motors,Consumer Discretionary,Automobile Manufacturers,1467858,2013-06-06,True,77328175606.41,4040000000.0,0.120241
+REGN,Regeneron Pharmaceuticals,Health Care,Biotechnology,872589,2013-05-01,True,108569562499.09,4817400000.0,0.16173
+ABBV,AbbVie,Health Care,Biotechnology,1551152,2012-12-31,True,517239883461.72,10342000000.0,0.808477
+APTV,Aptiv,Consumer Discretionary,Automotive Parts & Equipment,1521332,2012-12-24,True,7607322180.92,769000000.0,0.011993
+GRMN,Garmin,Consumer Discretionary,Consumer Electronics,1121788,2012-12-12,True,55054973591.58,2017340000.0,0.073165
+HUM,Humana,Health Care,Managed Health Care,49071,2012-12-10,True,52258125107.5,1246000000.0,0.081967
+DG,Dollar General,Consumer Staples,Consumer Staples Merchandise Retail,29534,2012-12-03,True,30467421348.49,1748693000.0,0.048925
+MDLZ,Mondelez International,Consumer Staples,Packaged Foods & Meats,1103982,2012-10-02,True,80874414034.31,4078000000.0,0.125991
+PNR,Pentair,Industrials,Industrial Machinery & Supplies & Components,77360,2012-10-01,True,10628212180.74,612200000.0,0.016335
+LYB,LyondellBasell,Materials,Specialty Chemicals,1489393,2012-09-05,True,15234418836.48,552000000.0,0.019133
+STX,Seagate Technology,Information Technology,"Technology Hardware, Storage & Peripherals",1137789,2012-07-02,True,137973113342.27,4396000000.0,0.218908
+LRCX,Lam Research,Information Technology,Semiconductor Materials & Equipment,707549,2012-06-29,True,223664067550.0,8449874000.0,0.356249
+MNST,Monster Beverage,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,865752,2012-06-28,True,87148430767.44,2246907000.0,0.099981
+KMI,Kinder Morgan,Energy,Oil & Gas Storage & Transportation,1506307,2012-05-25,True,75875980699.74,3603000000.0,0.103735
+PSX,Phillips 66,Energy,Oil & Gas Refining & Marketing,1534701,2012-05-01,True,98614193837.22,12576000000.0,0.154486
+CCI,Crown Castle,Real Estate,Telecom Tower REITs,1051470,2012-03-14,True,39097466457.0,822000000.0,0.060591
+DLTR,Dollar Tree,Consumer Staples,Consumer Staples Merchandise Retail,935703,2011-12-19,True,27387803901.96,1599900000.0,0.043698
+XYL,Xylem Inc.,Industrials,Industrial Machinery & Supplies & Components,1524472,2011-11-01,True,22591750657.92,1082000000.0,0.035126
+TEL,TE Connectivity,Information Technology,Electronic Manufacturing Services,1385157,2011-10-17,True,63176131574.92,3253000000.0,0.098388
+ACN,Accenture,Information Technology,IT Consulting & Other Services,1467373,2011-07-06,True,134552960000.0,8367056000.0,0.208063
+FCX,Freeport-McMoRan,Materials,Copper,831259,2011-07-01,True,73440026220.12,3951000000.0,0.116287
+MPC,Marathon Petroleum,Energy,Oil & Gas Refining & Marketing,1510295,2011-07-01,True,99693433999.2,14631000000.0,0.156222
+CMG,Chipotle Mexican Grill,Consumer Discretionary,Restaurants,1058090,2011-04-28,True,47019120750.0,1377416000.0,0.073528
+BLK,BlackRock,Financials,Asset Management & Custody Banks,2012383,2011-04-04,True,176356179484.63,6912000000.0,0.255239
+EW,Edwards Lifesciences,Health Care,Health Care Equipment,1099800,2011-04-01,True,61019000000.0,1021300000.0,0.095675
+FFIV,"F5, Inc.",Information Technology,Communications Equipment,1048695,2010-12-20,True,25626934109.0,722149000.0,0.039845
+NFLX,Netflix,Communication Services,Movies & Entertainment,1065280,2010-12-20,True,269333915977.77,14766452000.0,0.418287
+TT,Trane Technologies,Industrials,Building Products,1466258,2010-11-17,True,86973684250.21,3150100000.0,0.13686
+JCI,Johnson Controls,Industrials,Building Products,833444,2010-08-27,True,85450436414.32,2853000000.0,0.134706
+CB,Chubb Limited,Financials,Property & Casualty Insurance,896159,2010-07-15,True,138687116001.56,11228000000.0,0.197174
+OKE,Oneok,Energy,Oil & Gas Storage & Transportation,1039684,2010-03-15,True,59829746471.3,4067000000.0,0.092478
+BRK.B,Berkshire Hathaway,Financials,Multi-Sector Holdings,1067983,2010-02-16,True,1248877598136.96,77084000000.0,1.702265
+NRG,NRG Energy,Utilities,Independent Power Producers & Energy Traders,1013871,2010-01-29,True,22986829096.0,1258000000.0,0.035942
+ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,882835,2009-12-23,True,44777340643.77,2590200000.0,0.069498
+ROST,Ross Stores,Consumer Discretionary,Apparel Retail,745732,2009-12-21,True,61617424725.42,2659063000.0,0.098591
+V,Visa Inc.,Financials,Transaction & Payment Processing Services,1403161,2009-12-21,True,829671396838.04,23504000000.0,1.195762
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1075531,2009-11-06,True,113786292321.0,1419566000.0,0.176927
+ES,Eversource Energy,Utilities,Electric Utilities,72741,2009-07-24,True,26484001953.74,1381604000.0,0.041047
+PWR,Quanta Services,Industrials,Construction & Engineering,1050915,2009-07-01,True,100629731288.25,1695854000.0,0.157593
+WDC,Western Digital,Information Technology,"Technology Hardware, Storage & Peripherals",106040,2009-07-01,True,134670282488.13,10021000000.0,0.213532
+ORLY,O'Reilly Automotive,Consumer Discretionary,Automotive Retail,898173,2009-03-27,True,71919709888.11,2710099000.0,0.111853
+HRL,Hormel Foods,Consumer Staples,Packaged Foods & Meats,48465,2009-03-04,True,10308619497.76,506000000.0,0.008515
+VTR,Ventas,Real Estate,Health Care REITs,740260,2009-03-04,True,49569316059.0,267257000.0,0.076333
+WELL,Welltower,Real Estate,Health Care REITs,766704,2009-01-30,True,195734447547.03,1912308000.0,0.30331
+IRM,Iron Mountain,Real Estate,Other Specialized REITs,1020569,2009-01-06,True,34417672310.0,470220000.0,0.054009
+RSG,Republic Services,Industrials,Environmental & Facilities Services,1060391,2008-12-05,True,75684675391.32,2227574000.0,0.075756
+WYNN,Wynn Resorts,Consumer Discretionary,Casinos & Gaming,1174922,2008-11-14,True,8293348781.57,377865000.0,0.008876
+SJM,J.M. Smucker Company (The),Consumer Staples,Packaged Foods & Meats,91419,2008-11-06,True,13896189035.43,236900000.0,0.0215
+WEC,WEC Energy Group,Utilities,Electric Utilities,783325,2008-10-31,True,38775035895.94,1767600000.0,0.060363
+NDAQ,"Nasdaq, Inc.",Financials,Financial Exchanges & Data,1120193,2008-10-22,True,63881762267.61,2084000000.0,0.07879
+APH,Amphenol,Information Technology,Electronic Components,820313,2008-09-30,True,193762925422.36,5931700000.0,0.304204
+LHX,L3Harris,Industrials,Aerospace & Defense,202058,2008-09-22,True,51158651391.75,2044000000.0,0.080168
+FAST,Fastenal,Industrials,Trading Companies & Distributors,815556,2008-09-15,True,60153017015.84,1418200000.0,0.093769
+CRM,Salesforce,Information Technology,Application Software,1108524,2008-09-15,True,124709320000.0,9610000000.0,0.199136
+CF,CF Industries,Materials,Fertilizers & Agricultural Chemicals,1324404,2008-08-27,True,16196665345.92,2525000000.0,0.025224
+IVZ,Invesco,Financials,Asset Management & Custody Banks,914208,2008-08-21,True,12438668945.4,1270000000.0,0.019361
+DVA,DaVita,Health Care,Health Care Services,927066,2008-07-31,True,10389193000.0,1251988000.0,0.008678
+MA,Mastercard,Financials,Transaction & Payment Processing Services,1141391,2008-07-18,True,597182514385.86,16825000000.0,0.851861
+ISRG,Intuitive Surgical,Health Care,Health Care Equipment,1035267,2008-06-02,True,151927008725.04,2957200000.0,0.237756
+DOC,Healthpeak Properties,Real Estate,Health Care REITs,765880,2008-03-31,True,14473523354.48,377682000.0,0.022571
+PM,Philip Morris International,Consumer Staples,Tobacco,1413329,2008-03-31,True,287369338318.73,10709000000.0,0.44693
+AMT,American Tower,Real Estate,Telecom Tower REITs,1053507,2007-11-19,True,94742256651.0,3459400000.0,0.146779
+J,Jacobs Solutions,Industrials,Construction & Engineering,52988,2007-10-26,True,17118161909.88,382001000.0,0.026713
+EXPD,Expeditors International,Industrials,Air Freight & Logistics,746515,2007-10-10,True,26197845846.79,1041055000.0,0.040986
+EXPE,Expedia Group,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1324424,2007-10-02,True,27969306827.52,2114000000.0,0.041448
+ICE,Intercontinental Exchange,Financials,Financial Exchanges & Data,1571949,2007-09-26,True,101645167974.56,4162000000.0,0.158484
+MCHP,Microchip Technology,Information Technology,Semiconductors,827054,2007-09-07,True,36626250097.1,838100000.0,0.057085
+AKAM,Akamai Technologies,Information Technology,Internet Services & Infrastructure,1086222,2007-07-12,True,17104137863.25,387899000.0,0.026654
+AIZ,Assurant,Financials,Multi-line Insurance,1267238,2007-04-10,True,14985506963.91,1073100000.0,0.023441
+HST,Host Hotels & Resorts,Real Estate,Hotel & Resort REITs,1070750,2007-03-20,True,16662344966.0,936000000.0,0.025915
+CHRW,C.H. Robinson,Industrials,Air Freight & Logistics,1043277,2007-03-02,True,17088728320.44,668809000.0,0.02686
+RL,Ralph Lauren Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",1037038,2007-02-02,True,22507112821.38,1072000000.0,0.02221
+CTSH,Cognizant,Information Technology,IT Consulting & Other Services,1058290,2006-11-17,True,27107924972.0,2573000000.0,0.041999
+CBRE,CBRE Group,Real Estate,Real Estate Services,1138118,2006-11-10,True,40289836309.2,1381000000.0,0.061564
+FIS,Fidelity National Information Services,Financials,Transaction & Payment Processing Services,1136893,2006-11-10,True,12891910802.44,3464000000.0,0.020061
+CME,CME Group,Financials,Financial Exchanges & Data,1156375,2006-08-11,True,115240393292.64,4415900000.0,0.179997
+KIM,Kimco Realty,Real Estate,Retail REITs,879101,2006-04-04,True,16682788822.0,718088000.0,0.026021
+GOOGL,Alphabet Inc. (Class A),Communication Services,Interactive Media & Services,1652044,2006-04-03,True,3601035540000.0,235694000000.0,2.680857
+BXP,"BXP, Inc.",Real Estate,Office REITs,1037540,2006-04-03,True,11335830352.0,532972000.0,0.015886
+VRSN,Verisign,Information Technology,Internet Services & Infrastructure,1014473,2006-02-01,True,30710589000.0,849800000.0,0.042943
+EL,Estée Lauder Companies (The),Consumer Staples,Personal Care Products,1001250,2006-01-05,True,37707730972.2,368000000.0,0.040827
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,1018724,2005-11-18,True,2965070654888.26,134779000000.0,4.229776
+LEN,Lennar,Consumer Discretionary,Homebuilding,920760,2005-10-04,True,15025779095.24,1047414000.0,0.019132
+AMP,Ameriprise Financial,Financials,Asset Management & Custody Banks,820027,2005-10-03,True,42102311215.62,4162000000.0,0.065357
+PSA,Public Storage,Real Estate,Self-Storage REITs,1393311,2005-08-19,True,63538674019.0,1900234000.0,0.086189
+TSN,Tyson Foods,Consumer Staples,Packaged Foods & Meats,100493,2005-08-10,True,21986764434.56,473000000.0,0.028088
+STZ,Constellation Brands,Consumer Staples,Distillers & Vintners,16918,2005-07-01,True,22657430815.8,1924200000.0,0.031535
+DHI,D. R. Horton,Consumer Discretionary,Homebuilding,882184,2005-06-22,True,35148156142.14,2937400000.0,0.051001
+LH,Labcorp,Health Care,Health Care Services,920148,2004-11-01,True,30959124000.0,1004500000.0,0.048508
+TPR,"Tapestry, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",1116132,2004-09-01,True,25521597335.52,1613200000.0,0.037956
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,97745,2004-08-03,True,269835591188.36,7089000000.0,0.419548
+GILD,Gilead Sciences,Health Care,Biotechnology,882095,2004-07-01,True,202584505824.62,-3863000000.0,0.315887
+VTRS,Viatris,Health Care,Pharmaceuticals,1792044,2004-04-23,True,22447583593.82,-169900000.0,0.035276
+MTB,M&T Bank,Financials,Regional Banks,36270,2004-02-23,True,27549451546.31,3016000000.0,0.043127
+BIIB,Biogen,Health Care,Biotechnology,875045,2003-11-13,True,45000910487.89,347600000.0,0.069902
+PLD,Prologis,Real Estate,Industrial REITs,1045609,2003-07-17,True,129040565489.0,4343485000.0,0.196933
+GEN,Gen Digital,Information Technology,Systems Software,849399,2003-03-25,True,19471320945.6,1206000000.0,0.027315
+MKC,McCormick & Company,Consumer Staples,Packaged Foods & Meats,63754,2003-03-20,True,12939310795.11,2280100000.0,0.019097
+STT,State Street Corporation,Financials,Asset Management & Custody Banks,93751,2003-03-14,True,43211434789.26,3685159408.0,0.067415
+VLO,Valero Energy,Energy,Oil & Gas Refining & Marketing,1035002,2002-12-20,True,101937825888.0,12945000000.0,0.161139
+DGX,Quest Diagnostics,Health Care,Health Care Services,1022079,2002-12-12,True,29838272788.33,1129000000.0,0.046757
+CMCSA,Comcast,Communication Services,Cable & Satellite,1166691,2002-11-19,True,97155533325.6,11316000000.0,0.150994
+TRV,Travelers Companies (The),Financials,Property & Casualty Insurance,86312,2002-08-21,True,80505786991.56,8332000000.0,0.123523
+ELV,Elevance Health,Health Care,Managed Health Care,1156039,2002-07-25,True,83728139439.23,5139000000.0,0.130324
+EBAY,eBay Inc.,Consumer Discretionary,Broadline Retail,1065088,2002-07-22,True,43259060000.0,2099000000.0,0.061098
+GS,Goldman Sachs,Financials,Investment Banking & Brokerage,886982,2002-07-22,True,236282726047.77,22169000000.0,0.370113
+PFG,Principal Financial Group,Financials,Life & Health Insurance,1126328,2002-07-22,True,21127210937.16,2047300000.0,0.030015
+PRU,Prudential Financial,Financials,Life & Health Insurance,1137774,2002-07-22,True,38175900000.0,3875000000.0,0.059544
+UPS,United Parcel Service,Industrials,Air Freight & Logistics,1090727,2002-07-22,True,98029668798.36,4422000000.0,0.134777
+SPG,Simon Property Group,Real Estate,Retail REITs,1063761,2002-06-26,True,84578878889.0,5247841000.0,0.112806
+WAT,Waters Corporation,Health Care,Life Sciences Tools & Services,1000697,2002-01-02,True,47778612400.08,98629000.0,0.074578
+VMRK,Vivmark Residential,Real Estate,Multi-Family Residential REITs,906107,2001-12-03,True,53244156012.4,-148844000.0,0.076585
+NVDA,Nvidia,Information Technology,Semiconductors,1045810,2001-11-30,True,3403920000000.0,226256000000.0,5.338634
+PPL,PPL Corporation,Utilities,Electric Utilities,922224,2001-10-01,True,25186942224.5,1315000000.0,0.039445
+COR,Cencora,Health Care,Health Care Distributors,1140859,2001-08-30,True,69161165388.56,3483899000.0,0.10835
+ZBH,Zimmer Biomet,Health Care,Health Care Equipment,1136869,2001-08-07,True,20180142077.44,767300000.0,0.031566
+FISV,Fiserv,Financials,Transaction & Payment Processing Services,798354,2001-04-02,True,26948217018.0,-3932000000.0,0.042143
+TXN,Texas Instruments,Information Technology,Semiconductors,97476,2001-03-12,True,268365204106.04,7113000000.0,0.42204
+CTAS,Cintas,Industrials,Diversified Support Services,723254,2001-03-01,True,90691900480.0,2101261000.0,0.120933
+SYK,Stryker Corporation,Health Care,Health Care Equipment,310764,2000-12-12,True,113818996375.92,3623000000.0,0.16101
+MET,MetLife,Financials,Life & Health Insurance,1099219,2000-12-11,True,57929796741.74,4921000000.0,0.075813
+INTU,Intuit,Information Technology,Application Software,896878,2000-12-05,True,74933320108.78,4815000000.0,0.117286
+EOG,EOG Resources,Energy,Oil & Gas Exploration & Production,821189,2000-11-02,True,76590489569.28,8186000000.0,0.119394
+NI,NiSource,Utilities,Multi-Utilities,1111711,2000-11-02,True,20937536223.3,939900000.0,0.032572
+DVN,Devon Energy,Energy,Oil & Gas Exploration & Production,1090012,2000-08-30,True,49680146772.9,3601000000.0,0.076849
+SBUX,Starbucks,Consumer Discretionary,Restaurants,829224,2000-06-07,True,121603066000.0,2526600000.0,0.189149
+A,Agilent Technologies,Health Care,Life Sciences Tools & Services,1090872,2000-06-05,True,52180069522.35,1457000000.0,0.081453
+ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,1024478,2000-03-12,True,44378724254.09,1409000000.0,0.069554
+USB,U.S. Bancorp,Financials,Diversified Banks,36104,1999-11-01,True,83457664667.0,8369000000.0,0.129906
+ADI,Analog Devices,Information Technology,Semiconductors,6281,1999-10-12,True,173435288719.16,4997425000.0,0.276429
+PNW,Pinnacle West Capital,Utilities,Multi-Utilities,764622,1999-10-04,True,12092244422.39,1069829000.0,0.0189
+QCOM,Qualcomm,Information Technology,Semiconductors,804328,1999-07-22,True,176400200000.0,13627000000.0,0.276378
+VMC,Vulcan Materials Company,Materials,Construction Materials,1396009,1999-06-30,True,36737307353.28,1103200000.0,0.057227
+BBY,Best Buy,Consumer Discretionary,Computer & Electronics Retail,764478,1999-06-29,True,19333491745.1,1485000000.0,0.028701
+NTAP,NetApp,Information Technology,"Technology Hardware, Storage & Peripherals",1002047,1999-06-25,True,40297335447.72,1566000000.0,0.062634
+AFL,Aflac,Financials,Life & Health Insurance,4977,1999-05-28,True,57522801078.0,3526000000.0,0.079823
+MCK,McKesson,Health Care,Health Care Distributors,927653,1999-01-13,True,126177969819.04,4700000000.0,0.197364
+CCL,Carnival Corporation,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",815097,1998-12-22,True,40730850000.0,2973000000.0,0.059805
+DHR,Danaher Corporation,Health Care,Life Sciences Tools & Services,313616,1998-11-18,True,168488594884.35,4331000000.0,0.23298
+PAYX,Paychex,Industrials,Human Resource & Employment Services,723531,1998-10-01,True,40206458143.56,1815100000.0,0.055846
+WM,Waste Management,Industrials,Environmental & Facilities Services,823768,1998-08-31,True,96036784912.32,3070000000.0,0.138989
+RF,Regions Financial Corporation,Financials,Regional Banks,1281761,1998-08-28,True,20839202197.0,2294000000.0,0.032505
+COF,Capital One,Financials,Consumer Finance,927628,1998-07-01,True,103391518337.64,10867000000.0,0.161665
+MCO,Moody's Corporation,Financials,Financial Exchanges & Data,1059556,1998-07-01,True,83711891811.0,2883000000.0,0.112433
+MAR,Marriott International,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",1048286,1998-05-29,True,103890148969.65,2653000000.0,0.132558
+BEN,Franklin Resources,Financials,Asset Management & Custody Banks,38777,1998-04-30,True,16045312682.51,1075300000.0,0.01457
+NTRS,Northern Trust,Financials,Asset Management & Custody Banks,73124,1998-01-30,True,28352181351.24,2426600000.0,0.044379
+OMC,Omnicom Group,Communication Services,Advertising,29989,1997-12-31,True,24897331455.0,704900000.0,0.038647
+CINF,Cincinnati Financial,Financials,Property & Casualty Insurance,20286,1997-12-18,True,27716288998.2,2664000000.0,0.043147
+TFC,Truist Financial,Financials,Diversified Banks,92230,1997-12-04,True,51355228454.2,5285000000.0,0.08002
+FE,FirstEnergy,Utilities,Electric Utilities,1031296,1997-11-28,True,26803432736.2,1201000000.0,0.037316
+YUM,Yum! Brands,Consumer Discretionary,Restaurants,1041061,1997-10-06,True,45035263337.16,3443000000.0,0.069941
+KLAC,KLA Corporation,Information Technology,Semiconductor Materials & Equipment,319201,1997-09-30,True,180590593491.0,5258319000.0,0.288142
+HBAN,Huntington Bancshares,Financials,Regional Banks,49196,1997-08-28,True,27389112741.09,2490000000.0,0.042381
+PGR,Progressive Corporation,Financials,Property & Casualty Insurance,80661,1997-08-04,True,133044558000.0,11622000000.0,0.20733
+APA,APA Corporation,Energy,Oil & Gas Exploration & Production,1841666,1997-07-28,True,14071534169.55,2170000000.0,0.021958
+EFX,Equifax,Industrials,Research & Consulting Services,33185,1997-06-19,True,20262693849.84,742900000.0,0.031541
+SCHW,Charles Schwab Corporation,Financials,Investment Banking & Brokerage,316709,1997-06-02,True,164902776135.7,1800852000.0,0.243545
+CAH,Cardinal Health,Health Care,Health Care Distributors,721371,1997-05-27,True,64452456246.75,1710000000.0,0.101135
+ADBE,Adobe Inc.,Information Technology,Application Software,796343,1997-05-05,True,81459560000.0,7317000000.0,0.125556
+AZO,AutoZone,Consumer Discretionary,Automotive Retail,866787,1997-01-02,True,48549580696.86,2318897000.0,0.075352
+AON,Aon plc,Financials,Insurance Brokers,315293,1996-04-23,True,69757279468.8,3932000000.0,0.107935
+FITB,Fifth Third Bancorp,Financials,Regional Banks,35527,1996-03-29,True,42715335311.55,2563000000.0,0.066869
+ALL,Allstate,Financials,Property & Casualty Insurance,899051,1995-07-13,True,65393478307.92,11522000000.0,0.101565
+DRI,Darden Restaurants,Consumer Discretionary,Restaurants,940944,1995-05-31,True,27704249828.64,1010800000.0,0.043463
+L,Loews Corporation,Financials,Multi-line Insurance,60086,1995-05-31,True,21508675462.8,1489000000.0,0.027275
+BNY,BNY Mellon,Financials,Asset Management & Custody Banks,1390777,1995-03-31,True,95578501519.6,6544000000.0,0.14956
+AMAT,Applied Materials,Information Technology,Semiconductor Materials & Equipment,6951,1995-03-16,True,234186194923.92,10088000000.0,0.377171
+GLW,Corning Inc.,Information Technology,Electronic Components,24741,1995-02-27,True,92264672463.66,2150000000.0,0.136039
+BSX,Boston Scientific,Health Care,Health Care Equipment,885725,1995-02-24,True,68197715095.1,3579000000.0,0.105893
+SKYD,Skydance,Communication Services,Movies & Entertainment,2041610,1994-09-30,True,44237830167.36,269000000.0,0.007277
+MU,Micron Technology,Information Technology,Semiconductors,723125,1994-09-27,True,859512682224.44,126940000000.0,1.372398
+LUV,Southwest Airlines,Industrials,Passenger Airlines,92380,1994-07-01,True,21371143887.0,1053000000.0,0.03316
+UNH,UnitedHealth Group,Health Care,Managed Health Care,731766,1994-07-01,True,313921521763.85,15884000000.0,0.488169
+MSFT,Microsoft,Information Technology,Systems Software,789019,1994-06-01,True,3465285163799.76,142631000000.0,5.376528
+KEY,KeyCorp,Financials,Regional Banks,91576,1994-03-01,True,19187152402.73,2120000000.0,0.025489
+CSCO,Cisco,Information Technology,Communications Equipment,858877,1993-12-01,True,525252371554.32,14959000000.0,0.811919
+COST,Costco,Consumer Staples,Consumer Staples Merchandise Retail,909832,1993-10-01,True,466765127357.16,8708000000.0,0.729582
+MS,Morgan Stanley,Financials,Investment Banking & Brokerage,895421,1993-07-29,True,263622978270.9,20454000000.0,0.31343
+LIN,Linde plc,Materials,Industrial Gases,1707925,1992-07-01,True,233329330676.75,7007000000.0,0.364495
+AMGN,Amgen,Health Care,Biotechnology,318154,1992-01-02,True,257711870295.6,9391000000.0,0.403205
+AEE,Ameren,Utilities,Multi-Utilities,1002910,1991-09-19,True,30388350887.43,1992000000.0,0.047407
+ADSK,Autodesk,Information Technology,Application Software,769397,1989-12-01,True,45483360000.0,1862000000.0,0.070957
+ORCL,Oracle Corporation,Information Technology,Application Software,1341439,1989-08-31,True,376859217880.0,19376000000.0,0.364071
+GL,Globe Life,Financials,Life & Health Insurance,320335,1989-04-30,True,10778829479.68,1185463000.0,0.016957
+ECL,Ecolab,Materials,Specialty Chemicals,31462,1989-01-31,True,86053125793.7,2082700000.0,0.120985
+NKE,"Nike, Inc.",Consumer Discretionary,"Apparel, Accessories & Luxury Goods",320187,1988-11-30,True,49445930917.41,2736000000.0,0.062485
+C,Citigroup,Financials,Diversified Banks,831001,1988-05-31,True,185747051122.18,17299000000.0,0.29028
+PNC,PNC Financial Services,Financials,Diversified Banks,713676,1988-04-30,True,80545935827.0,7701000000.0,0.125755
+HD,Home Depot (The),Consumer Discretionary,Home Improvement Retail,354950,1988-03-31,True,331686086902.8,14343000000.0,0.520178
+AVY,Avery Dennison,Materials,Paper & Plastic Packaging Products & Materials,8818,1987-12-31,True,13293033369.48,708300000.0,0.020511
+MRSH,Marsh McLennan,Financials,Insurance Brokers,62709,1987-08-31,True,101897965132.83,4041000000.0,0.158392
+SYY,Sysco,Consumer Staples,Food Distributors,96021,1986-12-31,True,38682636006.48,1806000000.0,0.060628
+MDT,Medtronic,Health Care,Health Care Equipment,1613103,1986-10-31,True,115600025691.0,1858004801.0,0.179624
+ITW,Illinois Tool Works,Industrials,Industrial Machinery & Supplies & Components,49826,1986-02-28,True,79891462000.0,3259000000.0,0.113422
+PH,Parker Hannifin,Industrials,Industrial Machinery & Supplies & Components,76334,1985-11-30,True,120510706981.5,3441000000.0,0.18947
+DOV,Dover Corporation,Industrials,Industrial Machinery & Supplies & Components,29905,1985-10-31,True,26094778112.53,1166085000.0,0.040884
+TJX,TJX Companies,Consumer Discretionary,Apparel Retail,109198,1985-09-30,True,152720499620.78,6167706000.0,0.240434
+CNP,CenterPoint Energy,Utilities,Multi-Utilities,1130310,1985-07-31,True,27072003109.04,1155000000.0,0.042151
+RVTY,Revvity,Health Care,Health Care Equipment,31791,1985-05-31,True,17700324922.35,253201000.0,0.027791
+APD,Air Products,Materials,Industrial Gases,2969,1985-04-30,True,65953112495.04,550000000.0,0.102614
+NUE,Nucor,Materials,Steel,73309,1985-04-30,True,62030606249.52,3596000000.0,0.096991
+BALL,Ball Corporation,Materials,"Metal, Glass & Plastic Containers",9389,1984-10-31,True,16861686090.76,655000000.0,0.026433
+HAS,Hasbro,Consumer Discretionary,Leisure Products,46080,1984-09-30,True,15039424195.17,955400000.0,0.023847
+PHM,PulteGroup,Consumer Discretionary,Homebuilding,822416,1984-04-30,True,20973003883.22,1796341000.0,0.032739
+LOW,Lowe's,Consumer Discretionary,Home Improvement Retail,60667,1984-02-29,True,123093912770.4,6700000000.0,0.19238
+T,AT&T,Communication Services,Integrated Telecommunication Services,732717,1983-11-30,True,164639410702.52,13135000000.0,0.256254
+VZ,Verizon,Communication Services,Integrated Telecommunication Services,732712,1983-11-30,True,212576448653.44,16854000000.0,0.331619
+AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",320193,1982-11-30,True,5023339351940.0,132175000000.0,7.82859
+BF.B,Brown–Forman,Consumer Staples,Distillers & Vintners,14693,1982-10-31,True,12733483353.75,718000000.0,0.007622
+SNA,Snap-on,Industrials,Industrial Machinery & Supplies & Components,91440,1982-09-30,True,18172584198.23,1011300000.0,0.028603
+SWK,Stanley Black & Decker,Industrials,Industrial Machinery & Supplies & Components,93556,1982-09-30,True,15192293410.42,841200000.0,0.023838
+WMT,Walmart,Consumer Staples,Consumer Staples Merchandise Retail,104169,1982-08-31,True,987512380979.58,20878000000.0,0.862152
+MAS,Masco,Industrials,Building Products,62996,1981-06-30,True,14962737774.86,926000000.0,0.023401
+GWW,W. W. Grainger,Industrials,Industrial Machinery & Supplies & Components,277135,1981-06-30,True,67092164347.68,2163000000.0,0.096654
+ADP,Automatic Data Processing,Industrials,Human Resource & Employment Services,8670,1981-03-31,True,125371648008.88,4525600000.0,0.194069
+FDX,FedEx,Industrials,Air Freight & Logistics,1048911,1980-12-31,True,72953098459.5,3222000000.0,0.106032
+PCAR,Paccar,Industrials,Construction Machinery & Heavy Transportation Equipment,75362,1980-12-31,True,56615118027.37,2761700000.0,0.088031
+AIG,American International Group,Financials,Multi-line Insurance,5272,1980-03-31,True,40142722323.54,3295000000.0,0.062379
+WY,Weyerhaeuser,Real Estate,Timber REITs,106535,1979-10-01,True,13945859840.0,453000000.0,0.021692
+TXT,Textron,Industrials,Aerospace & Defense,217346,1978-12-31,True,13960252269.39,973000000.0,0.022085
+INTC,Intel,Information Technology,Semiconductors,50863,1976-12-31,True,303327050000.0,-12032000000.0,0.455868
+TGT,Target Corporation,Consumer Staples,Consumer Staples Merchandise Retail,27419,1976-12-31,True,71510620855.05,4915000000.0,0.114741
+AXP,American Express,Financials,Consumer Finance,4962,1976-06-30,True,205631481839.88,12255000000.0,0.248932
+BAC,Bank of America,Financials,Diversified Banks,70858,1976-06-30,True,327414917334.7,32238000000.0,0.473375
+CI,Cigna,Health Care,Health Care Services,1739940,1976-06-30,True,69751762922.31,5990000000.0,0.108923
+DUK,Duke Energy,Utilities,Electric Utilities,1326160,1976-06-30,True,100691529474.58,5391000000.0,0.156583
+NEE,NextEra Energy,Utilities,Multi-Utilities,753308,1976-06-30,True,176068842813.55,11636000000.0,0.275604
+DIS,Walt Disney Company (The),Communication Services,Movies & Entertainment,1744489,1976-06-30,True,232753202858.36,9899000000.0,0.366563
+WFC,Wells Fargo,Financials,Diversified Banks,72971,1976-06-30,True,239667729309.28,22972000000.0,0.375014
+IFF,International Flavors & Fragrances,Materials,Specialty Chemicals,51253,1976-03-31,True,19733337801.33,204000000.0,0.030928
+JPM,JPMorgan Chase,Financials,Diversified Banks,19617,1975-06-30,True,827222362053.5,65931000000.0,1.2909
+WMB,Williams Companies,Energy,Oil & Gas Storage & Transportation,107263,1975-03-31,True,93527650221.96,3126000000.0,0.145207
+HPQ,HP Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",47217,1974-12-31,True,29178699885.18,2425000000.0,0.045426
+GPC,Genuine Parts Company,Consumer Discretionary,Distributors,40987,1973-12-31,True,16476208145.82,31042000.0,0.025723
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,200406,1973-06-30,True,620508294164.16,16095000000.0,0.970151
+BAX,Baxter International,Health Care,Health Care Equipment,10456,1972-09-30,True,13673512608.84,-723000000.0,0.021611
+BDX,Becton Dickinson,Health Care,Health Care Equipment,10795,1972-09-30,True,57691906927.6,1144000000.0,0.090042
+LLY,Lilly (Eli),Health Care,Pharmaceuticals,59478,1970-12-31,True,1269827050294.11,27580000000.0,1.672127
+MCD,McDonald's,Consumer Discretionary,Restaurants,63908,1970-06-30,True,202581395070.32,8995000000.0,0.316271
+NEM,Newmont,Materials,Gold,1164727,1969-06-30,True,112949907277.65,9240000000.0,0.17624
+CLX,Clorox,Consumer Staples,Household Products,21076,1969-03-31,True,12822240392.64,691000000.0,0.019891
+CMI,Cummins,Industrials,Construction Machinery & Heavy Transportation Equipment,26172,1965-03-31,True,62578798342.8,3376000000.0,0.097531
+EMR,Emerson Electric,Industrials,Electrical Components & Equipment,32604,1965-03-31,True,90256185196.84,2691000000.0,0.141886
+SHW,Sherwin-Williams,Materials,Specialty Chemicals,89800,1964-06-30,True,83789991011.76,2676100000.0,0.122995
+MMM,3M,Industrials,Industrial Conglomerates,66740,1957-03-04,True,96623263042.26,3536000000.0,0.150784
+ABT,Abbott Laboratories,Health Care,Health Care Equipment,1800,1957-03-04,True,187101651156.03,4701000000.0,0.290711
+MO,Altria,Consumer Staples,Tobacco,764180,1957-03-04,True,128783285959.3,8116000000.0,0.201055
+AEP,American Electric Power,Utilities,Electric Utilities,4904,1957-03-04,True,69007821800.9,3868300000.0,0.107481
+ADM,Archer Daniels Midland,Consumer Staples,Agricultural Products & Services,7084,1957-03-04,True,29454638792.88,2483000000.0,0.045933
+BA,Boeing,Industrials,Aerospace & Defense,12927,1957-03-04,True,128551229266.8,7656000000.0,0.200952
+BMY,Bristol Myers Squibb,Health Care,Pharmaceuticals,14272,1957-03-04,True,115552172026.43,9243000000.0,0.180405
+CAT,Caterpillar Inc.,Industrials,Construction Machinery & Heavy Transportation Equipment,18230,1957-03-04,True,269422297767.72,11726000000.0,0.42212
+CVX,Chevron Corporation,Energy,Integrated Oil & Gas,93410,1957-03-04,True,412207890204.78,26977000000.0,0.644681
+CMS,CMS Energy,Utilities,Multi-Utilities,811156,1957-03-04,True,22251737597.1,872000000.0,0.03462
+KO,Coca-Cola Company (The),Consumer Staples,Soft Drinks & Non-alcoholic Beverages,21344,1957-03-04,True,404679952653.45,14629000000.0,0.570148
+CL,Colgate-Palmolive,Consumer Staples,Household Products,21665,1957-03-04,True,76558794607.03,2053000000.0,0.119813
+COP,ConocoPhillips,Energy,Oil & Gas Exploration & Production,1163165,1957-03-04,True,161081328165.68,11557000000.0,0.25179
+ED,Consolidated Edison,Utilities,Multi-Utilities,1047862,1957-03-04,True,43833120331.35,274023000.0,0.06807
+CSX,CSX Corporation,Industrials,Rail Transportation,277948,1957-03-04,True,91266645377.1,3581000000.0,0.142361
+CVS,CVS Health,Health Care,Health Care Services,64803,1957-03-04,True,102908108940.84,11037000000.0,0.159665
+DE,Deere & Company,Industrials,Agricultural & Farm Machinery,315189,1957-03-04,True,172888167553.68,4860000000.0,0.251786
+DTE,DTE Energy,Utilities,Multi-Utilities,936340,1957-03-04,True,28682790930.99,1368000000.0,0.044685
+ETN,Eaton Corporation,Industrials,Electrical Components & Equipment,1551182,1957-03-04,True,130256280000.0,3897000000.0,0.205274
+EIX,Edison International,Utilities,Electric Utilities,827052,1957-03-04,True,24949603409.64,3637000000.0,0.039073
+ETR,Entergy,Utilities,Electric Utilities,65984,1957-03-04,True,50998488624.33,2517364000.0,0.079244
+EXC,Exelon,Utilities,Electric Utilities,1109357,1957-03-04,True,45587199018.3,2919000000.0,0.070969
+XOM,ExxonMobil,Energy,Integrated Oil & Gas,2115436,1957-03-04,True,653328266631.04,44568000000.0,1.021515
+F,Ford Motor Company,Consumer Discretionary,Automobile Manufacturers,37996,1957-03-04,True,50913522691.5,5726000000.0,0.077752
+GE,GE Aerospace,Industrials,Aerospace & Defense,40545,1957-03-04,True,372130693790.52,9103000000.0,0.578843
+GD,General Dynamics,Industrials,Aerospace & Defense,40533,1957-03-04,True,103041704715.88,4657000000.0,0.151259
+GIS,General Mills,Consumer Staples,Packaged Foods & Meats,40704,1957-03-04,True,16544151071.37,-894800000.0,0.025472
+HAL,Halliburton,Energy,Oil & Gas Equipment & Services,45012,1957-03-04,True,25649187865.42,2001000000.0,0.039788
+HIG,Hartford (The),Financials,Property & Casualty Insurance,874766,1957-03-04,True,34571203964.16,4608000000.0,0.053752
+HSY,Hershey Company (The),Consumer Staples,Packaged Foods & Meats,47111,1957-03-04,True,35119313173.86,1793601000.0,0.0394
+HON,Honeywell Technologies,Industrials,Industrial Conglomerates,773840,1957-03-04,True,74414225300.64,7052000000.0,0.115734
+IBM,IBM,Information Technology,IT Consulting & Other Services,51143,1957-03-04,True,268915222646.65,11171000000.0,0.416433
+IP,International Paper,Materials,Paper & Plastic Packaging Products & Materials,51434,1957-03-04,True,15941036454.0,-3462000000.0,0.024634
+KMB,Kimberly-Clark,Consumer Staples,Household Products,55785,1957-03-04,True,63423343701.9,3302000000.0,0.097876
+KR,Kroger,Consumer Staples,Food Retail,56873,1957-03-04,True,40318889205.36,1106000000.0,0.058996
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,936468,1957-03-04,True,144329389025.6,6513000000.0,0.19838
+MRK,Merck & Co.,Health Care,Pharmaceuticals,310158,1957-03-04,True,342324016235.68,2453000000.0,0.534743
+MSI,Motorola Solutions,Information Technology,Communications Equipment,68505,1957-03-04,True,94025411678.0,2084000000.0,0.146788
+NSC,Norfolk Southern,Industrials,Rail Transportation,702165,1957-03-04,True,74673817260.7,2684000000.0,0.116593
+NOC,Northrop Grumman,Industrials,Aerospace & Defense,1133421,1957-03-04,True,82715628075.36,4520000000.0,0.121552
+OXY,Occidental Petroleum,Energy,Oil & Gas Exploration & Production,797468,1957-03-04,True,52534469902.3,9018000000.0,0.059505
+PEP,PepsiCo,Consumer Staples,Soft Drinks & Non-alcoholic Beverages,77476,1957-03-04,True,193413843187.56,10959000000.0,0.299723
+PFE,Pfizer,Health Care,Pharmaceuticals,78003,1957-03-04,True,152243093208.43,4033000000.0,0.236972
+PPG,PPG Industries,Materials,Specialty Chemicals,79879,1957-03-04,True,25840882000.0,1570000000.0,0.040388
+PG,Procter & Gamble,Consumer Staples,Personal Care Products,80424,1957-03-04,True,409065546908.07,16026000000.0,0.638573
+PEG,Public Service Enterprise Group,Utilities,Electric Utilities,788784,1957-03-04,True,37677795216.86,1766000000.0,0.058982
+RTX,RTX Corporation,Industrials,Aerospace & Defense,101829,1957-03-04,True,285244743036.24,8403000000.0,0.444521
+SPGI,S&P Global,Financials,Financial Exchanges & Data,64040,1957-03-04,True,136296485000.0,4986000000.0,0.219107
+SLB,Schlumberger,Energy,Oil & Gas Equipment & Services,87347,1957-03-04,True,69417672699.39,3097000000.0,0.107698
+SO,Southern Company,Utilities,Electric Utilities,92122,1957-03-04,True,109882955917.02,4992000000.0,0.171128
+UNP,Union Pacific Corporation,Industrials,Rail Transportation,100885,1957-03-04,True,172392045681.6,7618000000.0,0.270082
+XEL,Xcel Energy,Utilities,Multi-Utilities,72903,1957-03-04,True,51491168218.56,2669000000.0,0.080178

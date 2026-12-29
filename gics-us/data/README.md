@@ -180,3 +180,20 @@ python3 data/scripts/build_reit_valuation.py        # 重建 reit-valuation.csv�
 `reit-valuation.csv` 另加两列：`ffo_proxy`（= 净利 + D&A，**未扣处置收益**）与 `p_ffo_proxy`。
 覆盖只有 **16/29 家（68% 市值）**，板块 P/FFO 19.72 vs P/CFO 22.39——**只用它校准量级，不能替代 P/CFO**：
 Simon 的 P/FFO 11.9 远低于 P/CFO 19.6，正是因为 `净利 + D&A` 把处置收益也算进了 FFO。
+
+## 指数成分与幸存者偏差（第 30 轮）
+
+| 文件 | 内容 |
+| --- | --- |
+| `index-cohorts.csv` | 503 行成分：`date_added`（维基 Date added）、`cohort_2019`、今日市值/TTM 净利 |
+| `sector-pe-history-cohort.csv` | 只用 2019 批次（398 家）回滚的历史 PE 序列 |
+| `sector-pe-percentile-cohort.csv` | 该口径的分位（与全样本并列进 `market-overview.md`） |
+
+```bash
+python3 data/scripts/build_index_cohorts.py         # 解析入指日 → index-cohorts.csv
+python3 data/scripts/build_pe_history.py --cohort   # 2019 批次口径（不覆盖全样本文件）
+python3 data/scripts/verify/verify_cohort.py        # 8 项断言（含两口径差 ≤9.5pp）
+```
+
+**两个口径偏的东西不一样**：全样本有前视偏差（102 家 2019 后才入指），批次口径偏幸存（被剔除者缺价格）。
+实测分位差 0–9pp，**全样本偏低**（新成员历史盈利薄，回滚会抬高历史 PE）；PE 水平差最大的可选消费 −22.2%（TSLA）。两列都要报，不能只用一列。
