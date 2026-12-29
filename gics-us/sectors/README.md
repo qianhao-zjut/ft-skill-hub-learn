@@ -10,7 +10,7 @@
 | [25 可选消费](25-consumer-discretionary/README.md) | 9.78% | 28.1 | +9.4% | 96% | 48 家、7.09 万亿 | ✅ [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) · [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) |
 | [50 通信服务](50-communication-services/README.md) | 9.57% | 17.9 | +14.1% | 100% | 19 家、7.11 万亿 | ✅ [502010 互动媒体与服务](50-communication-services/502010-interactive-media.md) |
 | [20 工业](20-industrials/README.md) | 8.41% | 26.9 | +7.0% | 100% | 83 家、5.53 万亿 | ✅ [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) |
-| [30 必需消费](30-consumer-staples/README.md) | 5.09% | 30.5 | +16.5% | 100% | 33 家、3.81 万亿 | ✅ [302010 饮料](30-consumer-staples/302010-beverages.md) |
+| [30 必需消费](30-consumer-staples/README.md) | 5.09% | 30.5 | +16.5% | 100% | 33 家、3.81 万亿 | ✅ [302010 饮料](30-consumer-staples/302010-beverages.md) · [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) |
 | [10 能源](10-energy/README.md) | 3.60% | 13.0 | **+149.8%** | 100% | 22 家、2.35 万亿 | ✅ [101020 石油天然气](10-energy/101020-oil-gas.md) |
 | [55 公用事业](55-utilities/README.md) | 2.14% | **18.5** | **+33.8%** | **100%** | 30 家、1.38 万亿 | ✅ [551010 电力公用事业](55-utilities/551010-electric-utilities.md) |
 | [60 房地产](60-real-estate/README.md) | 1.92% | **36.0** | **+3.3%** | **100%** | 29 家、1.28 万亿 | ✅ [601020 零售 REIT](60-real-estate/601020-retail-reits.md)（P/CFO 21.2） |
@@ -29,6 +29,7 @@
 | [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) | 25 可选消费 | 子行业 129 倍 PE 是特斯拉一个人造出来的（92.4% 市值、25.1% 利润）；通用 +151% 是 EV 减值 112 亿不重演 + IEEPA 关税退款 7 亿；中美利润方向相反（美国 +19.9% vs 中国 −23.1%、79 家亏损） |
 | [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) | 20 工业 | +140.5% 是波音从 −53.4 亿到 −1.2 亿的算术（上年 777X 计提 50 亿），交付量只从 160 增到 161 架；板块 +7% 被 Uber 49 亿递延税释放压低，剔除后 9%–18%；中国无 201010，改比 201060 机械（PE 25.6 vs 43.7、增速 +31% vs +6.8%） |
 | [101020 石油、天然气与消耗性燃料](10-energy/101020-oil-gas.md) | 10 能源 | 炼化三家占 13% 市值、45% 利润增量，PE 7.5 倍——柴油对布伦特价差从 21.05 涨到 72.27 美元/桶，纽约港柴油 crack 破 100；中游 PE 20.4 是最贵的一段；油服 +14.4% 说明高油价没变成资本开支；与 A 股 81 家（PE 14.1、+25.9%、含 27 家煤炭）对照 |
+| [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) | 30 必需消费 | 41.84 倍不是零售估值：WMT 47.60 + COST 47.98 占 91.8% 市值、78.2% 净利，其余三家 15.65、PE 中位 17.96；Q3 报告 −1.4%，剔除两边一次性后 **+5.7%**（WMT 20.81 亿投资收益消失、7 亿 PhonePe 费用基期、TGT 2.28 亿关税退款、COST 0.73 美元/股）；48 倍的机制是会员费（COST 续费率 90.0%、会员费 +6.2%）与广告（WMT 美国 +37%），不是商品毛利；五家全是零售财年，"2026Q3"实际是财政三季度 |
 | [302010 饮料](30-consumer-staples/302010-beverages.md) | 30 必需消费 | 板块 88 分位是"超大市值现象"：剔除 WMT/COST 后 24.66/83.3%，再剔 PG/KO/PM 后 23.19/57.1%，而 PE 中位只有 20.1；饮料 24.86 倍与 A 股 302010 的 24.3 倍几乎相同，但利润 +13.7% vs −8.3%；KO 27.7 vs PEP 17.9 的裂口是确定性溢价 |
 | [151040 金属与采矿](15-materials/151040-metals-mining.md) | 15 原材料 | 板块 +43.9% 的 62% 来自化工三家从亏损转正（LYB/DOW/ALB 贡献 25.1/40.7 亿）；金属三段 PE 仅 14.94，纽柯 +116%、STLD +90% 靠 50% 关税墙（HRC +27%），而中国 43 家钢厂 Q3 单季亏 51 亿由盈转亏；黄金两国 PE 都 12 倍 |
 | [601020 零售 REIT](60-real-estate/601020-retail-reits.md) | 60 房地产 | 板块 PE 35.2 无经济含义，改 P/CFO **21.2**；同子行业内 PE 与 P/CFO 排序相反（Realty Income 40.3 vs 13.8、Simon 16.1 vs 19.6）；Simon 入住率 96.5%、租金 +6.1%、租户销售 +14.8%，P/CFO 19.6 与公司 P/FFO 16.6 交叉验证；与 A 股 88 家开发商（−1,677 亿、61 家亏损）为两种资产 |

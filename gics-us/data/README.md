@@ -197,3 +197,17 @@ python3 data/scripts/verify/verify_cohort.py        # 8 项断言（含两口径
 
 **两个口径偏的东西不一样**：全样本有前视偏差（102 家 2019 后才入指），批次口径偏幸存（被剔除者缺价格）。
 实测分位差 0–9pp，**全样本偏低**（新成员历史盈利薄，回滚会抬高历史 PE）；PE 水平差最大的可选消费 −22.2%（TSLA）。两列都要报，不能只用一列。
+
+## 301010 必需消费综合零售（第 31 轮）
+
+| 文件 | 内容 |
+| --- | --- |
+| `staple-retail-quarterly.csv` | WMT/COST/TGT/DG/DLTR 五家单季加总：营收、净利、一次性项目（税后）、剔除后净利 |
+| `staple-retail-snapshot.csv` | 同比对照：报告 vs 剔除后（含基期一次性金额） |
+
+```bash
+python3 data/scripts/build_staple_retail.py      # 重建两张表
+python3 data/scripts/verify/verify_staple.py     # 21 项断言
+```
+
+**为什么单独一张表**：这五家全是零售财年（WMT/TGT/DG/DLTR 财年 1 月底、COST 8 月底），期末落在 10 月底–11 月中，仓库统一归到 2026Q3 —— **更新更及时，但不能与日历季公司直接比**。COST 的季末常跨出日历季窗口，`sec_frames` 取不到 2025Q2/2026Q2，因此它只出现在 Q1/Q3，加总口径已在表里标记。
