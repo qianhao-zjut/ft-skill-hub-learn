@@ -29,10 +29,10 @@ def share(code, q):
 
 
 checks = {
-    "登记行数": (len(oo), 43),
-    "有金额行数": (int(oo.aftertax_usd_mn.notna().sum()), 33),
-    "仅定性行数": (int(oo.aftertax_usd_mn.isna().sum()), 10),
-    "待核行数": (int((oo.confidence == "待核").sum()), 15),
+    "登记行数": (len(oo), 46),
+    "有金额行数": (int(oo.aftertax_usd_mn.notna().sum()), 35),
+    "仅定性行数": (int(oo.aftertax_usd_mn.isna().sum()), 11),
+    "待核行数": (int((oo.confidence == "待核").sum()), 16),
     "覆盖板块数": (int(oo.sector_code.nunique()), 8),
     "类别数": (int(oo.category.nunique()), 12),
     "id 唯一": (int(oo.id.is_unique), 1),
