@@ -53,6 +53,7 @@
 | [40201030 多行业控股（伯克希尔）](sectors/40-financials/40201030-multi-sector-holdings.md) | 1 家、1.25 万亿美元、PE 16.20；**PE 既高估又低估**：分母 38.7% 是投资收益（298.5 亿，含 Q3 未实现浮盈 77 亿），分子 55.4% 是现金+股票（6,924.6 亿）；**扣证券后实业 11.78 倍、再扣债 9.01 倍**；Q3 净利 −28.2% 中 −79.0 亿是投资收益、营业利润只 −5.8%；**保险承保 −42.9% 而浮存金升到 1,785 亿**；Abel 上任后回购加速（96 亿/季、9M 144 亿）；该子行业只有这一家，保险板块合计因此缺 GEICO |
 | [数据目录](data/README.md) | 10 张主表 + **一次性项目台账（36 条）**、7 类原始数据、16 个复现脚本、14 个已知的坑 |
 | [一次性项目台账](data/one-off-items.csv) | 36 条（27 条有金额）：类别/税前/税率/税后/level·delta/口径/GAAP 行/来源 URL/置信度；派生 `one-off-summary.csv`（剔除后同比） |
+| [EBITDA 表](data/ebitda-snapshot.csv) | 板块/子行业 EBITDA、利润率、D&A/EBITDA、capex 与**覆盖率**；145/500 家有 EBITDA，20 个子行业可引用 |
 | [来源登记](data/sources.md) | 81 条登记来源（6 个分节）：SEC XBRL、SIA、WSTS、TrendForce、SEMI、达拉斯联储、Reuters、公司 8-K/10-Q、富途 OpenD |
 
 ## 核心发现（2026-12-24 口径）

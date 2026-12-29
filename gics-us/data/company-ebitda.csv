@@ -1,0 +1,501 @@
+symbol,security,cik,sector_code,sector,gics_sub_industry,mcap,da_ttm,capex_ttm,operating_income_ttm,ebitda_ttm,revenue_ttm,da_ttm_src,ebitda_margin,capex_to_ebitda,da_to_ebitda
+AAPL,Apple Inc.,320193,45,45 信息技术,"Technology Hardware, Storage & Peripherals",5023339351940.0,,,158063000000.0,,478834000000.0,missing,,,
+MSFT,Microsoft,789019,45,45 信息技术,Systems Software,3465285163799.76,,,163191000000.0,,346445000000.0,missing,,,
+NVDA,Nvidia,1045810,45,45 信息技术,Semiconductors,3403920000000.0,,,239089000000.0,,361807000000.0,missing,,,
+AMZN,Amazon,1018724,25,25 可选消费,Broadline Retail,2965070654888.26,79353000000.0,215192000000.0,104366000000.0,183719000000.0,797455000000.0,q4_diff+3q,0.2304,1.1713,0.4319
+AVGO,Broadcom,1730168,45,45 信息技术,Semiconductors,1905840479589.14,,,54742000000.0,,106531000000.0,missing,,,
+GOOGL,Alphabet Inc. (Class A),1652044,50,50 通信服务,Interactive Media & Services,3601035540000.0,,,156976000000.0,,,missing,,,
+META,Meta Platforms,1326801,50,50 通信服务,Interactive Media & Services,1883668616923.17,,,79380000000.0,,241606000000.0,missing,,,
+TSLA,"Tesla, Inc.",1318605,25,25 可选消费,Automobile Manufacturers,1555489306909.92,,,3466000000.0,,103570000000.0,missing,,,
+BRK.B,Berkshire Hathaway,1067983,40,40 金融,Multi-Sector Holdings,1248877598136.96,14242000000.0,,,,270308000000.0,q4_diff+3q,,,
+LLY,Lilly (Eli),59478,35,35 医疗保健,Pharmaceuticals,1269827050294.11,,,,,86462000000.0,missing,,,
+MU,Micron Technology,723125,45,45 信息技术,Semiconductors,859512682224.44,,,99340000000.0,,133188000000.0,missing,,,
+JPM,JPMorgan Chase,19617,40,40 金融,Diversified Banks,827222362053.5,,,,,203153000000.0,missing,,,
+AMD,Advanced Micro Devices,2488,45,45 信息技术,Semiconductors,789045976456.1,,,8050000000.0,,45436000000.0,missing,,,
+V,Visa Inc.,1403161,40,40 金融,Transaction & Payment Processing Services,829671396838.04,,,28110000000.0,,45903000000.0,missing,,,
+XOM,ExxonMobil,2115436,10,10 能源,Integrated Oil & Gas,653328266631.04,,,,,,missing,,,
+JNJ,Johnson & Johnson,200406,35,35 医疗保健,Pharmaceuticals,620508294164.16,,,,,99335000000.0,missing,,,
+WMT,Walmart,104169,30,30 必需消费,Consumer Staples Merchandise Retail,987512380979.58,15504000000.0,,33354000000.0,48858000000.0,737454000000.0,q4_diff+3q,0.0663,,0.3173
+MA,Mastercard,1141391,40,40 金融,Transaction & Payment Processing Services,597182514385.86,1231000000.0,,21266000000.0,22497000000.0,36288000000.0,q4_diff+3q,0.62,,0.0547
+CSCO,Cisco,858877,45,45 信息技术,Communications Equipment,525252371554.32,,,17603000000.0,,66959000000.0,missing,,,
+ABBV,AbbVie,1551152,35,35 医疗保健,Biotechnology,517239883461.72,,,21233000000.0,,66014000000.0,missing,,,
+PLTR,Palantir Technologies,1321655,45,45 信息技术,Application Software,501560994187.84,,,3326241000.0,,7288260000.0,missing,,,
+COST,Costco,909832,30,30 必需消费,Consumer Staples Merchandise Retail,466765127357.16,,,,,,missing,,,
+CVX,Chevron Corporation,93410,10,10 能源,Integrated Oil & Gas,412207890204.78,24046000000.0,,,,225779000000.0,q4_diff+3q,,,
+PANW,Palo Alto Networks,1327567,45,45 信息技术,Systems Software,411279950000.0,,,482000000.0,,12451000000.0,missing,,,
+PG,Procter & Gamble,80424,30,30 必需消费,Personal Care Products,409065546908.07,,,19829000000.0,,87923000000.0,missing,,,
+GE,GE Aerospace,40545,20,20 工业,Aerospace & Defense,372130693790.52,898000000.0,,,,,q4_diff+3q,,,
+KO,Coca-Cola Company (The),21344,30,30 必需消费,Soft Drinks & Non-alcoholic Beverages,404679952653.45,1019000000.0,1945000000.0,15337000000.0,16356000000.0,51054000000.0,q4_diff+3q,0.3204,0.1189,0.0623
+MRK,Merck & Co.,310158,35,35 医疗保健,Pharmaceuticals,342324016235.68,,,,,67378000000.0,missing,,,
+HD,Home Depot (The),354950,25,25 可选消费,Home Improvement Retail,331686086902.8,3638000000.0,,21148000000.0,24786000000.0,171222000000.0,q4_diff+3q,0.1448,,0.1468
+UNH,UnitedHealth Group,731766,35,35 医疗保健,Managed Health Care,313921521763.85,4259000000.0,,23924000000.0,28183000000.0,449662000000.0,q4_diff+3q,0.0627,,0.1511
+BAC,Bank of America,70858,40,40 金融,Diversified Banks,327414917334.7,,,,,120155000000.0,missing,,,
+INTC,Intel,50863,45,45 信息技术,Semiconductors,303327050000.0,,,1762000000.0,,59892000000.0,missing,,,
+PM,Philip Morris International,1413329,30,30 必需消费,Tobacco,287369338318.73,2055000000.0,,16662000000.0,18717000000.0,43138000000.0,q4_diff+3q,0.4339,,0.1098
+RTX,RTX Corporation,101829,20,20 工业,Aerospace & Defense,285244743036.24,4377000000.0,,11299000000.0,15676000000.0,95987000000.0,q4_diff+3q,0.1633,,0.2792
+CAT,Caterpillar Inc.,18230,20,20 工业,Construction Machinery & Heavy Transportation Equipment,269422297767.72,2424000000.0,,14254000000.0,16678000000.0,77773000000.0,q4_diff+3q,0.2144,,0.1453
+TXN,Texas Instruments,97476,45,45 信息技术,Semiconductors,268365204106.04,,,8465000000.0,,20766000000.0,missing,,,
+TMO,Thermo Fisher Scientific,97745,35,35 医疗保健,Life Sciences Tools & Services,269835591188.36,,,8468000000.0,,47351000000.0,missing,,,
+NFLX,Netflix,1065280,50,50 通信服务,Movies & Entertainment,269333915977.77,392188000.0,932875000.0,15564870000.0,15957058000.0,49734633000.0,q4_diff+3q,0.3208,0.0585,0.0246
+IBM,IBM,51143,45,45 信息技术,IT Consulting & Other Services,268915222646.65,,,,,69868000000.0,missing,,,
+CRWD,CrowdStrike,1535527,45,45 信息技术,Systems Software,267584080712.44,,,-71488000.0,,5745320000.0,missing,,,
+AMGN,Amgen,318154,35,35 医疗保健,Biotechnology,257711870295.6,4899000000.0,,12610000000.0,17509000000.0,38903000000.0,q4_diff+3q,0.4501,,0.2798
+ANET,Arista Networks,1596532,45,45 信息技术,Communications Equipment,296318383650.9,,,5211100000.0,,11890100000.0,missing,,,
+AMAT,Applied Materials,6951,45,45 信息技术,Semiconductor Materials & Equipment,234186194923.92,,,11087000000.0,,34446000000.0,missing,,,
+WFC,Wells Fargo,72971,40,40 金融,Diversified Banks,239667729309.28,,,,,87230000000.0,missing,,,
+GS,Goldman Sachs,886982,40,40 金融,Investment Banking & Brokerage,236282726047.77,2068000000.0,,,,69698000000.0,q4_diff+3q,,,
+DIS,Walt Disney Company (The),1744489,50,50 通信服务,Movies & Entertainment,232753202858.36,,,19728000000.0,,102344000000.0,missing,,,
+LIN,Linde plc,1707925,15,15 原材料,Industrial Gases,233329330676.75,3829000000.0,,9161000000.0,12990000000.0,36238000000.0,q4_diff+3q,0.3585,,0.2948
+ORCL,Oracle Corporation,1341439,45,45 信息技术,Application Software,376859217880.0,,,23651000000.0,,71938000000.0,missing,,,
+LRCX,Lam Research,707549,45,45 信息技术,Semiconductor Materials & Equipment,223664067550.0,,,9654434000.0,,26127935000.0,missing,,,
+GEV,GE Vernova,1996810,20,20 工业,Heavy Electrical Equipment,215378315686.84,,,2827000000.0,,44041000000.0,missing,,,
+VZ,Verizon,732712,50,50 通信服务,Integrated Telecommunication Services,212576448653.44,19514000000.0,,29075000000.0,48589000000.0,139387000000.0,q4_diff+3q,0.3486,,0.4016
+MCD,McDonald's,63908,25,25 可选消费,Restaurants,202581395070.32,463000000.0,3456000000.0,13042000000.0,13505000000.0,27782000000.0,q4_diff+3q,0.4861,0.2559,0.0343
+GILD,Gilead Sciences,882095,35,35 医疗保健,Biotechnology,202584505824.62,,,-2362000000.0,,30988000000.0,missing,,,
+MS,Morgan Stanley,895421,40,40 金融,Investment Banking & Brokerage,263622978270.9,,,,,80156000000.0,missing,,,
+APH,Amphenol,820313,45,45 信息技术,Electronic Components,193762925422.36,1424000000.0,,9159900000.0,10583900000.0,33046900000.0,q4_diff+3q,0.3203,,0.1345
+WELL,Welltower,766704,60,60 房地产,Health Care REITs,195734447547.03,2661453000.0,,,,11443015000.0,q4_diff+3q,,,
+PEP,PepsiCo,77476,30,30 必需消费,Soft Drinks & Non-alcoholic Beverages,193413843187.56,3667000000.0,,,,,q4_diff+3q,,,
+ABT,Abbott Laboratories,1800,35,35 医疗保健,Health Care Equipment,187101651156.03,,,6647000000.0,,48229000000.0,missing,,,
+C,Citigroup,831001,40,40 金融,Diversified Banks,185747051122.18,,,,,,missing,,,
+KLAC,KLA Corporation,319201,45,45 信息技术,Semiconductor Materials & Equipment,180590593491.0,,,,,14505795000.0,missing,,,
+ADI,Analog Devices,6281,45,45 信息技术,Semiconductors,173435288719.16,,,5858189000.0,,15179047000.0,missing,,,
+QCOM,Qualcomm,804328,45,45 信息技术,Semiconductors,176400200000.0,,,8657000000.0,,43120000000.0,missing,,,
+NEE,NextEra Energy,753308,55,55 公用事业,Multi-Utilities,176068842813.55,,,8656000000.0,,27000000000.0,missing,,,
+UNP,Union Pacific Corporation,100885,20,20 工业,Rail Transportation,172392045681.6,,,10565000000.0,,26363000000.0,missing,,,
+T,AT&T,732717,50,50 通信服务,Integrated Telecommunication Services,164639410702.52,20038000000.0,,23579000000.0,43617000000.0,128852000000.0,q4_diff+3q,0.3385,,0.4594
+BLK,BlackRock,2012383,40,40 金融,Asset Management & Custody Banks,176356179484.63,,,9264000000.0,,28542000000.0,missing,,,
+COP,ConocoPhillips,1163165,10,10 能源,Oil & Gas Exploration & Production,161081328165.68,11893000000.0,,,,60176000000.0,q4_diff+3q,,,
+DE,Deere & Company,315189,20,20 工业,Agricultural & Farm Machinery,172888167553.68,,,,,47703000000.0,missing,,,
+AXP,American Express,4962,40,40 金融,Consumer Finance,205631481839.88,,,,,43903000000.0,missing,,,
+SCHW,Charles Schwab Corporation,316709,40,40 金融,Investment Banking & Brokerage,164902776135.7,,,,,27061000000.0,missing,,,
+TJX,TJX Companies,109198,25,25 可选消费,Apparel Retail,152720499620.78,1352000000.0,,,,63198000000.0,q4_diff+3q,,,
+ISRG,Intuitive Surgical,1035267,35,35 医疗保健,Health Care Equipment,151927008725.04,,,3284100000.0,,11578000000.0,missing,,,
+PFE,Pfizer,78003,35,35 医疗保健,Pharmaceuticals,152243093208.43,6499000000.0,,,,63625000000.0,q4_diff+3q,,,
+DHR,Danaher Corporation,313616,35,35 医疗保健,Life Sciences Tools & Services,168488594884.35,,,5218000000.0,,25608000000.0,missing,,,
+MRVL,Marvell Technology,1835632,45,45 信息技术,Semiconductors,141047702000.0,,,1847400000.0,,10531000000.0,missing,,,
+SPGI,S&P Global,64040,40,40 金融,Financial Exchanges & Data,136296485000.0,,,7772000000.0,,17214000000.0,missing,,,
+STX,Seagate Technology,1137789,45,45 信息技术,"Technology Hardware, Storage & Peripherals",137973113342.27,,,5464000000.0,,13799000000.0,missing,,,
+WDC,Western Digital,106040,45,45 信息技术,"Technology Hardware, Storage & Peripherals",134670282488.13,,,5707000000.0,,14482000000.0,missing,,,
+APP,AppLovin,1751008,50,50 通信服务,Advertising,167532969300.0,,,5918421000.0,,7608894000.0,missing,,,
+VRTX,Vertex Pharmaceuticals,875320,35,35 医疗保健,Biotechnology,133211229296.34,237300000.0,,4303800000.0,4541100000.0,12951600000.0,q4_diff+3q,0.3506,,0.0523
+ACN,Accenture,1467373,45,45 信息技术,IT Consulting & Other Services,134552960000.0,,,11405960000.0,,74183445000.0,missing,,,
+PGR,Progressive Corporation,80661,40,40 金融,Property & Casualty Insurance,133044558000.0,,,,,91735000000.0,missing,,,
+ETN,Eaton Corporation,1551182,20,20 工业,Electrical Components & Equipment,130256280000.0,,,,,31984000000.0,missing,,,
+MO,Altria,764180,30,30 必需消费,Tobacco,128783285959.3,,,11056000000.0,,23517000000.0,missing,,,
+BA,Boeing,12927,20,20 工业,Aerospace & Defense,128551229266.8,2289000000.0,,9735000000.0,12024000000.0,94913000000.0,q4_diff+3q,0.1267,,0.1904
+CRM,Salesforce,1108524,45,45 信息技术,Application Software,124709320000.0,,625000000.0,9204000000.0,,45309000000.0,missing,,,
+LMT,Lockheed Martin,936468,20,20 工业,Aerospace & Defense,144329389025.6,,,9316000000.0,,79116000000.0,missing,,,
+MCK,McKesson,927653,35,35 医疗保健,Health Care Distributors,126177969819.04,,,6692000000.0,,418790000000.0,missing,,,
+CB,Chubb Limited,896159,40,40 金融,Property & Casualty Insurance,138687116001.56,,,,,61849000000.0,missing,,,
+PLD,Prologis,1045609,60,60 房地产,Industrial REITs,129040565489.0,,,5133589000.0,,9363405000.0,missing,,,
+UBER,Uber,1543151,20,20 工业,Passenger Ground Transportation,125923853976.9,769000000.0,,7034000000.0,7803000000.0,56526000000.0,q4_diff+3q,0.138,,0.0986
+ADP,Automatic Data Processing,8670,20,20 工业,Human Resource & Employment Services,125371648008.88,,,,,22263000000.0,missing,,,
+FTNT,Fortinet,1262039,45,45 信息技术,Systems Software,148514227045.74,,,2599200000.0,,7880900000.0,missing,,,
+LOW,Lowe's,60667,25,25 可选消费,Home Improvement Retail,123093912770.4,2559000000.0,,10386000000.0,12945000000.0,92375000000.0,q4_diff+3q,0.1401,,0.1977
+PH,Parker Hannifin,76334,20,20 工业,Industrial Machinery & Supplies & Components,120510706981.5,,,5296000000.0,,22407000000.0,missing,,,
+SBUX,Starbucks,829224,25,25 可选消费,Restaurants,121603066000.0,,,3691100000.0,,37910600000.0,missing,,,
+BMY,Bristol Myers Squibb,14272,35,35 医疗保健,Pharmaceuticals,115552172026.43,,,,,50033000000.0,missing,,,
+CME,CME Group,1156375,40,40 金融,Financial Exchanges & Data,115240393292.64,,,4577800000.0,,6972300000.0,missing,,,
+MDT,Medtronic,1613103,35,35 医疗保健,Health Care Equipment,115600025691.0,,,8434000000.0,,37944000000.0,missing,,,
+BKNG,Booking Holdings,1075531,25,25 可选消费,"Hotels, Resorts & Cruise Lines",113786292321.0,594000000.0,,9219000000.0,9813000000.0,28126000000.0,q4_diff+3q,0.3489,,0.0605
+NEM,Newmont,1164727,15,15 原材料,Gold,112949907277.65,2533000000.0,3024000000.0,,,26606000000.0,q4_diff+3q,,,
+SO,Southern Company,92122,55,55 公用事业,Electric Utilities,109882955917.02,,,7711000000.0,,31198000000.0,missing,,,
+DELL,Dell Technologies,1571996,45,45 信息技术,"Technology Hardware, Storage & Peripherals",235066331802.5,,,19575000000.0,,179129000000.0,missing,,,
+EQIX,Equinix,1101239,60,60 房地产,Data Center REITs,106210505681.0,2178000000.0,,2264000000.0,4442000000.0,10060000000.0,q4_diff+3q,0.4416,,0.4903
+REGN,Regeneron Pharmaceuticals,872589,35,35 医疗保健,Biotechnology,108569562499.09,,,4864500000.0,,16896200000.0,missing,,,
+COF,Capital One,927628,40,40 金融,Consumer Finance,103391518337.64,,,,,10454000000.0,missing,,,
+VLO,Valero Energy,1035002,10,10 能源,Oil & Gas Refining & Marketing,101937825888.0,3296000000.0,,17575000000.0,20871000000.0,153327000000.0,q4_diff+3q,0.1361,,0.1579
+SYK,Stryker Corporation,310764,35,35 医疗保健,Health Care Equipment,113818996375.92,1618000000.0,,5433000000.0,7051000000.0,26300000000.0,q4_diff+3q,0.2681,,0.2295
+CVS,CVS Health,64803,35,35 医疗保健,Health Care Services,102908108940.84,4520000000.0,,15061000000.0,19581000000.0,420614000000.0,q4_diff+3q,0.0466,,0.2308
+ICE,Intercontinental Exchange,1571949,40,40 金融,Financial Exchanges & Data,101645167974.56,1561000000.0,,5703000000.0,7264000000.0,14049000000.0,q4_diff+3q,0.517,,0.2149
+MRSH,Marsh McLennan,62709,40,40 金融,Insurance Brokers,101897965132.83,359000000.0,,6087000000.0,6446000000.0,28459000000.0,q4_diff+3q,0.2265,,0.0557
+PWR,Quanta Services,1050915,20,20 工业,Construction & Engineering,100629731288.25,,,2545089000.0,,37288609000.0,missing,,,
+DUK,Duke Energy,1326160,55,55 公用事业,Electric Utilities,100691529474.58,,,9640000000.0,,33297000000.0,missing,,,
+SNDK,Sandisk,2023554,45,45 信息技术,"Technology Hardware, Storage & Peripherals",99557022903.2,,,20993000000.0,,28971000000.0,missing,,,
+MPC,Marathon Petroleum,1510295,10,10 能源,Oil & Gas Refining & Marketing,99693433999.2,3311000000.0,,21870000000.0,25181000000.0,174800000000.0,q4_diff+3q,0.1441,,0.1315
+HWM,Howmet Aerospace,4281,20,20 工业,Aerospace & Defense,99351496821.6,324000000.0,,2730000000.0,3054000000.0,9731000000.0,q4_diff+3q,0.3138,,0.1061
+PSX,Phillips 66,1534701,10,10 能源,Oil & Gas Refining & Marketing,98614193837.22,2552000000.0,,,,168192000000.0,q4_diff+3q,,,
+GD,General Dynamics,40533,20,20 工业,Aerospace & Defense,103041704715.88,950000000.0,,5859000000.0,6809000000.0,56520000000.0,q4_diff+3q,0.1205,,0.1395
+CMCSA,Comcast,1166691,50,50 通信服务,Cable & Satellite,97155533325.6,,,18103000000.0,,123005000000.0,missing,,,
+MMM,3M,66740,20,20 工业,Industrial Conglomerates,96623263042.26,,,4735000000.0,,25247000000.0,missing,,,
+BNY,BNY Mellon,1390777,40,40 金融,Asset Management & Custody Banks,95578501519.6,,,,,,missing,,,
+MRNA,Moderna,1682852,35,35 医疗保健,Biotechnology,101503217788.5,239000000.0,,-2930000000.0,-2691000000.0,2525000000.0,q4_diff+3q,-1.0657,,-0.0888
+MSI,Motorola Solutions,68505,45,45 信息技术,Communications Equipment,94025411678.0,,,3055000000.0,,12603000000.0,missing,,,
+AMT,American Tower,1053507,60,60 房地产,Telecom Tower REITs,94742256651.0,2067900000.0,,4937700000.0,7005600000.0,849500000.0,q4_diff+3q,8.2467,,0.2952
+WMB,Williams Companies,107263,10,10 能源,Oil & Gas Storage & Transportation,93527650221.96,,,4687000000.0,,15942000000.0,missing,,,
+CEG,Constellation Energy,1868275,55,55 公用事业,Electric Utilities,98680684690.12,,,6002000000.0,,28628000000.0,missing,,,
+CSX,CSX Corporation,277948,20,20 工业,Rail Transportation,91266645377.1,1643000000.0,,5439000000.0,7082000000.0,14942000000.0,q4_diff+3q,0.474,,0.232
+EMR,Emerson Electric,32604,20,20 工业,Electrical Components & Equipment,90256185196.84,,,,,18982000000.0,missing,,,
+WM,Waste Management,823768,20,20 工业,Environmental & Facilities Services,96036784912.32,,,4800000000.0,,26070000000.0,missing,,,
+TT,Trane Technologies,1466258,20,20 工业,Building Products,86973684250.21,,,4162500000.0,,23227100000.0,missing,,,
+GLW,Corning Inc.,24741,45,45 信息技术,Electronic Components,92264672463.66,,,2920000000.0,,17719000000.0,missing,,,
+UPS,United Parcel Service,1090727,20,20 工业,Air Freight & Logistics,98029668798.36,3131000000.0,,6516000000.0,9647000000.0,91368000000.0,q4_diff+3q,0.1056,,0.3246
+JCI,Johnson Controls,833444,20,20 工业,Building Products,85450436414.32,,,,,25666000000.0,missing,,,
+BX,Blackstone Inc.,1393818,40,40 金融,Asset Management & Custody Banks,91459255615.13,,,,,16084733000.0,missing,,,
+MAR,Marriott International,1048286,25,25 可选消费,"Hotels, Resorts & Cruise Lines",103890148969.65,,,4344000000.0,,27420000000.0,missing,,,
+ELV,Elevance Health,1156039,35,35 医疗保健,Managed Health Care,83728139439.23,,,5427000000.0,,201831000000.0,missing,,,
+USB,U.S. Bancorp,36104,40,40 金融,Diversified Banks,83457664667.0,,,,,30335000000.0,missing,,,
+NOW,ServiceNow,1373715,45,45 信息技术,Systems Software,83303218420.0,,,1493000000.0,,15431000000.0,missing,,,
+SNPS,Synopsys,883241,45,45 信息技术,Application Software,81011634646.26,,,1027275000.0,,9773958000.0,missing,,,
+TMUS,T-Mobile US,1283699,50,50 通信服务,Wireless Telecommunication Services,183137634800.19,14459000000.0,10065000000.0,19384000000.0,33843000000.0,93816000000.0,q4_diff+3q,0.3607,0.2974,0.4272
+MDLZ,Mondelez International,1103982,30,30 必需消费,Packaged Foods & Meats,80874414034.31,,,5464000000.0,,39898000000.0,missing,,,
+PNC,PNC Financial Services,713676,40,40 金融,Diversified Banks,80545935827.0,,,,,25673000000.0,missing,,,
+ADBE,Adobe Inc.,796343,45,45 信息技术,Application Software,81459560000.0,,,9428000000.0,,26174000000.0,missing,,,
+TRV,Travelers Companies (The),86312,40,40 金融,Property & Casualty Insurance,80505786991.56,,,,,48921000000.0,missing,,,
+HLT,Hilton Worldwide,1585689,25,25 可选消费,"Hotels, Resorts & Cruise Lines",79496355954.4,198000000.0,,3047000000.0,3245000000.0,12690000000.0,q4_diff+3q,0.2557,,0.061
+SHW,Sherwin-Williams,89800,15,15 原材料,Specialty Chemicals,83789991011.76,,,,,24912100000.0,missing,,,
+ABNB,Airbnb,1559720,25,25 可选消费,"Hotels, Resorts & Cruise Lines",108472040410.14,,,3134000000.0,,13933000000.0,missing,,,
+NOC,Northrop Grumman,1133421,20,20 工业,Aerospace & Defense,82715628075.36,1524000000.0,,4625000000.0,6149000000.0,43591000000.0,q4_diff+3q,0.1411,,0.2478
+ECL,Ecolab,31462,15,15 原材料,Specialty Chemicals,86053125793.7,,,2902400000.0,,17372300000.0,missing,,,
+CTAS,Cintas,723254,20,20 工业,Diversified Support Services,90691900480.0,,,2739392000.0,,11669398000.0,missing,,,
+RCL,Royal Caribbean Group,884887,25,25 可选消费,"Hotels, Resorts & Cruise Lines",82766203032.0,1869000000.0,,5273000000.0,7142000000.0,19134000000.0,q4_diff+3q,0.3733,,0.2617
+CDNS,Cadence Design Systems,813672,45,45 信息技术,Application Software,76721855980.0,,,1773695000.0,,6132096000.0,missing,,,
+GM,General Motors,1467858,25,25 可选消费,Automobile Manufacturers,77328175606.41,11996000000.0,,4337000000.0,16333000000.0,169802000000.0,q4_diff+3q,0.0962,,0.7345
+CL,Colgate-Palmolive,21665,30,30 必需消费,Household Products,76558794607.03,643000000.0,,3160000000.0,3803000000.0,21284000000.0,q4_diff+3q,0.1787,,0.1691
+EOG,EOG Resources,821189,10,10 能源,Oil & Gas Exploration & Production,76590489569.28,4970000000.0,,10655000000.0,15625000000.0,29728000000.0,q4_diff+3q,0.5256,,0.3181
+INTU,Intuit,896878,45,45 信息技术,Application Software,74933320108.78,,,6218000000.0,,21917000000.0,missing,,,
+NSC,Norfolk Southern,702165,20,20 工业,Rail Transportation,74673817260.7,,,4088000000.0,,12963000000.0,missing,,,
+FCX,Freeport-McMoRan,831259,15,15 原材料,Copper,73440026220.12,,,7304000000.0,,25863000000.0,missing,,,
+HON,Honeywell Technologies,773840,20,20 工业,Industrial Conglomerates,74414225300.64,1392000000.0,,10995000000.0,12387000000.0,33614000000.0,q4_diff+3q,0.3685,,0.1124
+TGT,Target Corporation,27419,30,30 必需消费,Consumer Staples Merchandise Retail,71510620855.05,3195000000.0,,6747000000.0,9942000000.0,109502000000.0,q4_diff+3q,0.0908,,0.3214
+AJG,Arthur J. Gallagher & Co.,354190,40,40 金融,Insurance Brokers,73502188000.0,,,,,16365000000.0,missing,,,
+HCA,HCA Healthcare,860730,35,35 医疗保健,Health Care Facilities,107677816975.0,3739000000.0,,,,78701000000.0,q4_diff+3q,,,
+ITW,Illinois Tool Works,49826,20,20 工业,Industrial Machinery & Supplies & Components,79891462000.0,,,4429000000.0,,16646000000.0,missing,,,
+VRT,Vertiv,1674101,20,20 工业,Electrical Components & Equipment,71447961116.55,419700000.0,,2641700000.0,3061400000.0,13116600000.0,q4_diff+3q,0.2334,,0.1371
+SPG,Simon Property Group,1063761,60,60 房地产,Retail REITs,84578878889.0,1850217000.0,,3281380000.0,5131597000.0,7153709000.0,q4_diff+3q,0.7173,,0.3606
+MCO,Moody's Corporation,1059556,40,40 金融,Financial Exchanges & Data,83711891811.0,496000000.0,,3644000000.0,4140000000.0,8176000000.0,q4_diff+3q,0.5064,,0.1198
+ORLY,O'Reilly Automotive,898173,25,25 可选消费,Automotive Retail,71919709888.11,,,3754254000.0,,18988156000.0,missing,,,
+MPWR,Monolithic Power Systems,1280452,45,45 信息技术,Semiconductors,69995247360.0,,,1102669000.0,,3738391000.0,missing,,,
+TDG,TransDigm Group,1260221,20,20 工业,Aerospace & Defense,70873438180.44,,,4811000000.0,,10558000000.0,missing,,,
+URI,United Rentals,1067701,20,20 工业,Trading Companies & Distributors,70542187874.28,,,4468000000.0,,10615000000.0,missing,,,
+CI,Cigna,1739940,35,35 医疗保健,Health Care Services,69751762922.31,2894000000.0,,9775000000.0,12669000000.0,286317000000.0,q4_diff+3q,0.0442,,0.2284
+COR,Cencora,1140859,35,35 医疗保健,Health Care Distributors,69161165388.56,,,3930065000.0,,337397299000.0,missing,,,
+AON,Aon plc,315293,40,40 金融,Insurance Brokers,69757279468.8,,,4647000000.0,,17681000000.0,missing,,,
+SLB,Schlumberger,87347,10,10 能源,Oil & Gas Equipment & Services,69417672699.39,2827000000.0,,,,36887000000.0,q4_diff+3q,,,
+AEP,American Electric Power,4904,55,55 公用事业,Electric Utilities,69007821800.9,,,5533300000.0,,23483400000.0,missing,,,
+NXPI,NXP Semiconductors,1413447,45,45 信息技术,Semiconductors,67429215349.76,770000000.0,,4548000000.0,5318000000.0,13798000000.0,q4_diff+3q,0.3854,,0.1448
+FDX,FedEx,1048911,20,20 工业,Air Freight & Logistics,72953098459.5,,,,,,missing,,,
+BSX,Boston Scientific,885725,35,35 医疗保健,Health Care Equipment,68197715095.1,,,3932000000.0,,21069000000.0,missing,,,
+TRGP,Targa Resources,1389170,10,10 能源,Oil & Gas Storage & Transportation,67882276319.28,1729200000.0,,4094800000.0,5824000000.0,18188900000.0,q4_diff+3q,0.3202,,0.2969
+HPE,Hewlett Packard Enterprise,1645590,45,45 信息技术,"Technology Hardware, Storage & Peripherals",66887332743.72,,,4564000000.0,,46739000000.0,missing,,,
+DASH,DoorDash,1792789,25,25 可选消费,Specialized Consumer Services,77316124115.94,1143000000.0,,896000000.0,2039000000.0,17061000000.0,q4_diff+3q,0.1195,,0.5606
+KMI,Kinder Morgan,1506307,10,10 能源,Oil & Gas Storage & Transportation,75875980699.74,2499000000.0,,5314000000.0,7813000000.0,16745000000.0,q4_diff+3q,0.4666,,0.3199
+DDOG,Datadog,1561550,45,45 信息技术,Application Software,71064004132.35,67200000.0,,96844000.0,164044000.0,4278164000.0,q4_diff+3q,0.0383,,0.4096
+APD,Air Products,2969,15,15 原材料,Industrial Gases,65953112495.04,,,23300000.0,,12990900000.0,missing,,,
+ALL,Allstate,899051,40,40 金融,Property & Casualty Insurance,65393478307.92,,,,,70230000000.0,missing,,,
+BE,Bloom Energy,1664703,20,20 工业,Electrical Components & Equipment,62803393877.38,,,567405000.0,,3810940000.0,missing,,,
+CAH,Cardinal Health,721371,35,35 医疗保健,Health Care Distributors,64452456246.75,,,,,,missing,,,
+KKR,KKR & Co.,1404912,40,40 金融,Asset Management & Custody Banks,84021701312.12,,,,,20346859000.0,missing,,,
+MNST,Monster Beverage,865752,30,30 必需消费,Soft Drinks & Non-alcoholic Beverages,87148430767.44,,,2731751000.0,,9584870000.0,missing,,,
+LNG,Cheniere Energy,3570,10,10 能源,Oil & Gas Storage & Transportation,64242551344.4,1496000000.0,,6521000000.0,8017000000.0,23736000000.0,q4_diff+3q,0.3378,,0.1866
+ROST,Ross Stores,745732,25,25 可选消费,Apparel Retail,61617424725.42,,,,,,missing,,,
+TEL,TE Connectivity,1385157,45,45 信息技术,Electronic Manufacturing Services,63176131574.92,,,3991000000.0,,19885000000.0,missing,,,
+DLR,Digital Realty,1297996,60,60 房地产,Data Center REITs,67235863491.0,,,1149806000.0,,7096302000.0,missing,,,
+KMB,Kimberly-Clark,55785,30,30 必需消费,Household Products,63423343701.9,,,2409000000.0,,16566000000.0,missing,,,
+CMI,Cummins,26172,20,20 工业,Construction Machinery & Heavy Transportation Equipment,62578798342.8,,,4485000000.0,,,missing,,,
+NUE,Nucor,73309,15,15 原材料,Steel,62030606249.52,,,,,38829000000.0,missing,,,
+GWW,W. W. Grainger,277135,20,20 工业,Industrial Machinery & Supplies & Components,67092164347.68,333000000.0,,3062000000.0,3395000000.0,19369000000.0,q4_diff+3q,0.1753,,0.0981
+EW,Edwards Lifesciences,1099800,35,35 医疗保健,Health Care Equipment,61019000000.0,,,1441000000.0,,6674700000.0,missing,,,
+HOOD,Robinhood Markets,1783879,40,40 金融,Investment Banking & Brokerage,69013651469.28,,,,,5082000000.0,missing,,,
+FAST,Fastenal,815556,20,20 工业,Trading Companies & Distributors,60153017015.84,,257000000.0,1864500000.0,,9079300000.0,missing,,,
+CVNA,Carvana,1690820,25,25 可选消费,Automotive Retail,58286863534.25,,,2399000000.0,,27451000000.0,missing,,,
+OKE,Oneok,1039684,10,10 能源,Oil & Gas Storage & Transportation,59829746471.3,1548000000.0,,6121000000.0,7669000000.0,43187000000.0,q4_diff+3q,0.1776,,0.2019
+D,Dominion Energy,715957,55,55 公用事业,Multi-Utilities,58913335904.44,,,4319000000.0,,19281000000.0,missing,,,
+LITE,Lumentum,1633978,45,45 信息技术,Communications Equipment,57352331000.0,,,877900000.0,,,missing,,,
+CRH,CRH plc,849395,15,15 原材料,Construction Materials,58872921463.5,2269000000.0,,5343000000.0,7612000000.0,38959000000.0,q4_diff+3q,0.1954,,0.2981
+BDX,Becton Dickinson,10795,35,35 医疗保健,Health Care Equipment,57691906927.6,,,2340000000.0,,20223000000.0,missing,,,
+IDXX,Idexx Laboratories,874716,35,35 医疗保健,Health Care Equipment,57682576057.1,,,1506105000.0,,4662221000.0,missing,,,
+O,Realty Income,726728,60,60 房地产,Retail REITs,57153973840.0,2557942000.0,,,,6205962000.0,q4_diff+3q,,,
+PCAR,Paccar,75362,20,20 工业,Construction Machinery & Heavy Transportation Equipment,56615118027.37,,,,,29080500000.0,missing,,,
+AME,Ametek,1037868,20,20 工业,Electrical Components & Equipment,55368830617.1,432712000.0,,2133560000.0,2566272000.0,8191588000.0,q4_diff+3q,0.3133,,0.1686
+HONA,Honeywell Aerospace,2089271,20,20 工业,Aerospace & Defense,55163539464.0,,,,,,missing,,,
+PSA,Public Storage,1393311,60,60 房地产,Self-Storage REITs,63538674019.0,1286639000.0,,,,5032604000.0,q4_diff+3q,,,
+APO,Apollo Global Management,1858681,40,40 金融,Asset Management & Custody Banks,68909386878.64,,,,,30815000000.0,missing,,,
+KEYS,Keysight Technologies,1601046,45,45 信息技术,Electronic Equipment & Instruments,52407972928.3,,,1702000000.0,,,missing,,,
+HUM,Humana,49071,35,35 医疗保健,Managed Health Care,52258125107.5,644000000.0,,2381000000.0,3025000000.0,154185000000.0,q4_diff+3q,0.0196,,0.2129
+A,Agilent Technologies,1090872,35,35 医疗保健,Life Sciences Tools & Services,52180069522.35,,,1705000000.0,,7551000000.0,missing,,,
+COHR,Coherent Corp.,820318,45,45 信息技术,Electronic Components,50697161400.6,,,,,7907127000.0,missing,,,
+SRE,Sempra,1032208,55,55 公用事业,Multi-Utilities,51897848349.94,,,,,12538000000.0,missing,,,
+XEL,Xcel Energy,72903,55,55 公用事业,Multi-Utilities,51491168218.56,,,3231000000.0,,,missing,,,
+LHX,L3Harris,202058,20,20 工业,Aerospace & Defense,51158651391.75,1148000000.0,,4202000000.0,5350000000.0,39550000000.0,q4_diff+3q,0.1353,,0.2146
+TFC,Truist Financial,92230,40,40 金融,Diversified Banks,51355228454.2,,,,,,missing,,,
+AFL,Aflac,4977,40,40 金融,Life & Health Insurance,57522801078.0,,,,,16600000000.0,missing,,,
+ETR,Entergy,65984,55,55 公用事业,Electric Utilities,50998488624.33,,,3449172000.0,,14035376000.0,missing,,,
+NDAQ,"Nasdaq, Inc.",1120193,40,40 金融,Financial Exchanges & Data,63881762267.61,,,2730000000.0,,9149000000.0,missing,,,
+DAL,Delta Air Lines,27904,20,20 工业,Passenger Airlines,55429118015.0,2584000000.0,,5286000000.0,7870000000.0,71800000000.0,q4_diff+3q,0.1096,,0.3283
+F,Ford Motor Company,37996,25,25 可选消费,Automobile Manufacturers,50913522691.5,15989000000.0,,-7136000000.0,8853000000.0,186965000000.0,q4_diff+3q,0.0474,,1.8061
+DVN,Devon Energy,1090012,10,10 能源,Oil & Gas Exploration & Production,49680146772.9,4894000000.0,4453000000.0,,,23222000000.0,q4_diff+3q,,,
+VMRK,Vivmark Residential,906107,60,60 房地产,Multi-Family Residential REITs,53244156012.4,,,,,,missing,,,
+WAB,Wabtec,943452,20,20 工业,Construction Machinery & Heavy Transportation Equipment,48801967338.72,560000000.0,,2098000000.0,2658000000.0,12214000000.0,q4_diff+3q,0.2176,,0.2107
+VTR,Ventas,740260,60,60 房地产,Health Care REITs,49569316059.0,1588915000.0,,,,6784366000.0,q4_diff+3q,,,
+MET,MetLife,1099219,40,40 金融,Life & Health Insurance,57929796741.74,,,6740000000.0,,2786000000.0,missing,,,
+RSG,Republic Services,1060391,20,20 工业,Environmental & Facilities Services,75684675391.32,1901000000.0,,3452000000.0,5353000000.0,17237000000.0,q4_diff+3q,0.3106,,0.3551
+BKR,Baker Hughes,1701605,10,10 能源,Oil & Gas Equipment & Services,48482091051.86,1520000000.0,,,,28740000000.0,q4_diff+3q,,,
+AZO,AutoZone,866787,25,25 可选消费,Automotive Retail,48549580696.86,,,,,,missing,,,
+WAT,Waters Corporation,1000697,35,35 医疗保健,Life Sciences Tools & Services,47778612400.08,,,265516000.0,,5611362000.0,missing,,,
+VST,Vistra Corp.,1692819,55,55 公用事业,Electric Utilities,50481565149.42,2103000000.0,,4232000000.0,6335000000.0,20199000000.0,q4_diff+3q,0.3136,,0.332
+KDP,Keurig Dr Pepper,1418135,30,30 必需消费,Soft Drinks & Non-alcoholic Beverages,47696617717.97,,,3598000000.0,,23128000000.0,missing,,,
+PYPL,PayPal,1633917,40,40 金融,Transaction & Payment Processing Services,47488734896.66,,,5828000000.0,,34295000000.0,missing,,,
+CMG,Chipotle Mexican Grill,1058090,25,25 可选消费,Restaurants,47019120750.0,390358000.0,,1794941000.0,2185299000.0,12713477000.0,q4_diff+3q,0.1719,,0.1786
+FERG,Ferguson Enterprises,2011641,20,20 工业,Trading Companies & Distributors,46841660337.78,402000000.0,,,,,q4_diff+3q,,,
+GRMN,Garmin,1121788,25,25 可选消费,Consumer Electronics,55054973591.58,,,2272975000.0,,7886612000.0,missing,,,
+P,Everpure,1474432,45,45 信息技术,"Technology Hardware, Storage & Peripherals",47077008830.06,159400000.0,,320349000.0,479749000.0,4757488000.0,q4_diff+3q,0.1008,,0.3323
+MSCI,MSCI,1408198,40,40 金融,Financial Exchanges & Data,46764575000.0,,,1910167000.0,,3432359000.0,missing,,,
+EXC,Exelon,1109357,55,55 公用事业,Electric Utilities,45587199018.3,,,5148000000.0,,25940000000.0,missing,,,
+ADSK,Autodesk,769397,45,45 信息技术,Application Software,45483360000.0,,,2122000000.0,,8097000000.0,missing,,,
+VYLR,Vylor,2128626,30,30 必需消费,Agricultural Products & Services,45163069070.4,,,,,,missing,,,
+IQV,IQVIA,1478242,35,35 医疗保健,Life Sciences Tools & Services,45595216000.0,1218000000.0,,2219000000.0,3437000000.0,17311000000.0,q4_diff+3q,0.1985,,0.3544
+YUM,Yum! Brands,1041061,25,25 可选消费,Restaurants,45035263337.16,244000000.0,,4354000000.0,4598000000.0,8797000000.0,q4_diff+3q,0.5227,,0.0531
+BIIB,Biogen,875045,35,35 医疗保健,Biotechnology,45000910487.89,,,,,10297300000.0,missing,,,
+ROK,Rockwell Automation,1024478,20,20 工业,Electrical Components & Equipment,44378724254.09,,,,,8989000000.0,missing,,,
+ROP,Roper Technologies,882835,45,45 信息技术,Electronic Equipment & Instruments,44777340643.77,,,2365800000.0,,8434600000.0,missing,,,
+ED,Consolidated Edison,1047862,55,55 公用事业,Multi-Utilities,43833120331.35,,,,,,missing,,,
+STT,State Street Corporation,93751,40,40 金融,Asset Management & Custody Banks,43211434789.26,,,,,15515000000.0,missing,,,
+FITB,Fifth Third Bancorp,35527,40,40 金融,Regional Banks,42715335311.55,,,,,,missing,,,
+FIX,Comfort Systems USA,1035983,20,20 工业,Construction & Engineering,41679757012.32,,,989507000.0,,5273002000.0,missing,,,
+AMP,Ameriprise Financial,820027,40,40 金融,Asset Management & Custody Banks,42102311215.62,,,,,20137000000.0,missing,,,
+CARR,Carrier Global,1783180,20,20 工业,Building Products,41709807301.88,,,-1088000000.0,,22792000000.0,missing,,,
+VEEV,Veeva Systems,1393052,35,35 医疗保健,Health Care Technology,44934940140.66,,,1096130000.0,,3600298000.0,missing,,,
+XYZ,"Block, Inc.",1512673,40,40 金融,Transaction & Payment Processing Services,44946210700.0,,,1188742000.0,,25646371000.0,missing,,,
+NTAP,NetApp,1002047,45,45 信息技术,"Technology Hardware, Storage & Peripherals",40297335447.72,,,2027000000.0,,7986000000.0,missing,,,
+NKE,"Nike, Inc.",320187,25,25 可选消费,"Apparel, Accessories & Luxury Goods",49445930917.41,,,,,46132000000.0,missing,,,
+AIG,American International Group,5272,40,40 金融,Multi-line Insurance,40142722323.54,,,,,27728000000.0,missing,,,
+CBRE,CBRE Group,1138118,60,60 房地产,Real Estate Services,40289836309.2,853000000.0,,2059000000.0,2912000000.0,44382000000.0,q4_diff+3q,0.0656,,0.2929
+CBOE,Cboe Global Markets,1374310,40,40 金融,Financial Exchanges & Data,38953779841.95,116600000.0,,1919700000.0,2036300000.0,5278400000.0,q4_diff+3q,0.3858,,0.0573
+EBAY,eBay Inc.,1065088,25,25 可选消费,Broadline Retail,43259060000.0,,,2519000000.0,,12394000000.0,missing,,,
+CIEN,Ciena,936395,45,45 信息技术,Communications Equipment,37897161932.0,,,965486000.0,,6466491000.0,missing,,,
+OKTA,"Okta, Inc.",1660134,45,45 信息技术,Application Software,40324122244.98,,,312000000.0,,3165000000.0,missing,,,
+SYY,Sysco,96021,30,30 必需消费,Food Distributors,38682636006.48,,,3011000000.0,,85149000000.0,missing,,,
+CCI,Crown Castle,1051470,60,60 房地产,Telecom Tower REITs,39097466457.0,694000000.0,,1923000000.0,2617000000.0,172000000.0,q4_diff+3q,15.2151,,0.2652
+WEC,WEC Energy Group,783325,55,55 公用事业,Electric Utilities,38775035895.94,1530000000.0,,2429400000.0,3959400000.0,10324000000.0,q4_diff+3q,0.3835,,0.3864
+CCL,Carnival Corporation,815097,25,25 可选消费,"Hotels, Resorts & Cruise Lines",40730850000.0,2900000000.0,,4285000000.0,7185000000.0,27428000000.0,q4_diff+3q,0.262,,0.4036
+PRU,Prudential Financial,1137774,40,40 金融,Life & Health Insurance,38175900000.0,,,,,61326000000.0,missing,,,
+OXY,Occidental Petroleum,797468,10,10 能源,Oil & Gas Exploration & Production,52534469902.3,7383000000.0,,,,24716000000.0,q4_diff+3q,,,
+KR,Kroger,56873,30,30 必需消费,Food Retail,40318889205.36,,,,,,missing,,,
+PEG,Public Service Enterprise Group,788784,55,55 公用事业,Electric Utilities,37677795216.86,,,2669000000.0,,12550000000.0,missing,,,
+IBKR,Interactive Brokers,1381197,40,40 金融,Investment Banking & Brokerage,37548711823.13,68000000.0,,,,2816000000.0,q4_diff+3q,,,
+TTWO,Take-Two Interactive,946581,50,50 通信服务,Interactive Home Entertainment,39548849340.0,,,-180800000.0,,6409700000.0,missing,,,
+VMC,Vulcan Materials Company,1396009,15,15 原材料,Construction Materials,36737307353.28,714200000.0,,1624400000.0,2338600000.0,8008900000.0,q4_diff+3q,0.292,,0.3054
+MCHP,Microchip Technology,827054,45,45 信息技术,Semiconductors,36626250097.1,,,1170400000.0,,5603400000.0,missing,,,
+GEHC,GE HealthCare,1932393,35,35 医疗保健,Health Care Equipment,36003735482.53,,,2886000000.0,,21637000000.0,missing,,,
+PAYX,Paychex,723531,20,20 工业,Human Resource & Employment Services,40206458143.56,,,2602300000.0,,6416800000.0,missing,,,
+TER,Teradyne,97210,45,45 信息技术,Semiconductor Materials & Equipment,34402088882.85,138955000.0,,1605981000.0,1744936000.0,5000771000.0,q4_diff+3q,0.3489,,0.0796
+FANG,Diamondback Energy,1539838,10,10 能源,Oil & Gas Exploration & Production,51562635782.95,5274000000.0,,2346000000.0,7620000000.0,18609000000.0,q4_diff+3q,0.4095,,0.6921
+ILMN,"Illumina, Inc.",1110803,35,35 医疗保健,Life Sciences Tools & Services,35191800000.0,,,960000000.0,,4538000000.0,missing,,,
+UAL,United Airlines Holdings,100517,20,20 工业,Passenger Airlines,35182811868.75,3044000000.0,,4924000000.0,7968000000.0,65552000000.0,q4_diff+3q,0.1216,,0.382
+AXON,Axon Enterprise,1069183,20,20 工业,Aerospace & Defense,35873552617.36,,,67983000.0,,3417012000.0,missing,,,
+IRM,Iron Mountain,1020569,60,60 房地产,Other Specialized REITs,34417672310.0,1118542000.0,,1520374000.0,2638916000.0,7798995000.0,q4_diff+3q,0.3384,,0.4239
+HIG,Hartford (The),874766,40,40 金融,Property & Casualty Insurance,34571203964.16,,,,,1795000000.0,missing,,,
+RMD,ResMed,943819,35,35 医疗保健,Health Care Equipment,34209206237.91,,,1893166000.0,,5732675000.0,missing,,,
+MLM,Martin Marietta Materials,916076,15,15 原材料,Construction Materials,40255196064.55,,,1313000000.0,,7212000000.0,missing,,,
+ZTS,Zoetis,1555280,35,35 医疗保健,Pharmaceuticals,34272766999.45,479000000.0,,,,9494000000.0,q4_diff+3q,,,
+MTD,Mettler Toledo,1037646,35,35 医疗保健,Life Sciences Tools & Services,33664908270.6,,,,,4198470000.0,missing,,,
+ACGL,Arch Capital Group,947484,40,40 金融,Property & Casualty Insurance,33633277715.52,,,,,18778000000.0,missing,,,
+EXR,Extra Space Storage,1289490,60,60 房地产,Self-Storage REITs,34706079071.0,741092000.0,357335000.0,1522477000.0,2263569000.0,137348000.0,q4_diff+3q,16.4805,0.1579,0.3274
+PCG,PG&E Corporation,1004980,55,55 公用事业,Multi-Utilities,33058469842.03,,,5206000000.0,,25775000000.0,missing,,,
+DHI,D. R. Horton,882184,25,25 可选消费,Homebuilding,35148156142.14,,,,,33043300000.0,missing,,,
+WTW,Willis Towers Watson,1140536,40,40 金融,Insurance Brokers,32800391560.08,,,2257000000.0,,10076000000.0,missing,,,
+WDAY,"Workday, Inc.",1327811,45,45 信息技术,Application Software,39755520000.0,,,1154000000.0,,10428000000.0,missing,,,
+ODFL,Old Dominion,878927,20,20 工业,Cargo Ground Transportation,35480068369.2,367106000.0,,1539538000.0,1906644000.0,5786722000.0,q4_diff+3q,0.3295,,0.1925
+CNC,Centene Corporation,1071739,35,35 医疗保健,Managed Health Care,31857625800.0,,,1007000000.0,,178862000000.0,missing,,,
+FLEX,Flex Ltd.,866374,45,45 信息技术,Electronic Manufacturing Services,31518701189.24,,,1567000000.0,,30954000000.0,missing,,,
+JBL,Jabil,898293,45,45 信息技术,Electronic Manufacturing Services,30889009749.7,,,,,,missing,,,
+DG,Dollar General,29534,30,30 必需消费,Consumer Staples Merchandise Retail,30467421348.49,1106057000.0,,2490492000.0,3596549000.0,44121081000.0,q4_diff+3q,0.0815,,0.3075
+LYV,Live Nation Entertainment,1335258,50,50 通信服务,Movies & Entertainment,46550067242.5,705862000.0,,900698000.0,1606560000.0,27878427000.0,q4_diff+3q,0.0576,,0.4394
+TDY,Teledyne Technologies,1094285,45,45 信息技术,Electronic Equipment & Instruments,30717799243.25,,,1304100000.0,,6519800000.0,missing,,,
+LH,Labcorp,920148,35,35 医疗保健,Health Care Services,30959124000.0,,,1502100000.0,,14594500000.0,missing,,,
+EME,Emcor,105634,20,20 工业,Construction & Engineering,30213523140.36,,,2070731000.0,,19837766000.0,missing,,,
+AWK,American Water Works,1410636,55,55 公用事业,Water Utilities,30620305815.19,,,1979000000.0,,5321000000.0,missing,,,
+EQT,EQT Corporation,33213,10,10 能源,Oil & Gas Exploration & Production,30495534615.0,2651929000.0,,3905580000.0,6557509000.0,9347141000.0,q4_diff+3q,0.7016,,0.4044
+AEE,Ameren,1002910,55,55 公用事业,Multi-Utilities,30388350887.43,,,2251000000.0,,8932000000.0,missing,,,
+DXCM,Dexcom,1093557,35,35 医疗保健,Health Care Equipment,30440254253.64,,,1223800000.0,,5104400000.0,missing,,,
+CPAY,Corpay,1175454,40,40 金融,Transaction & Payment Processing Services,30121134742.95,465399000.0,,2294174000.0,2759573000.0,5229953000.0,q4_diff+3q,0.5276,,0.1686
+STLD,Steel Dynamics,1022671,15,15 原材料,Steel,31680367404.12,654329000.0,599925000.0,2555080000.0,3209409000.0,22219882000.0,q4_diff+3q,0.1444,0.1869,0.2039
+DGX,Quest Diagnostics,1022079,35,35 医疗保健,Health Care Services,29838272788.33,585000000.0,,1723000000.0,2308000000.0,11841000000.0,q4_diff+3q,0.1949,,0.2535
+CASY,Casey's,726958,30,30 必需消费,Food Retail,28911055156.5,,,,,20045322000.0,missing,,,
+ARES,Ares Management,1176948,40,40 金融,Asset Management & Custody Banks,30117452873.71,,,,,5763366000.0,missing,,,
+IR,Ingersoll Rand,1699150,20,20 工业,Industrial Machinery & Supplies & Components,32799129238.98,548200000.0,,1842700000.0,2390900000.0,8052100000.0,q4_diff+3q,0.2969,,0.2293
+ADM,Archer Daniels Midland,7084,30,30 必需消费,Agricultural Products & Services,29454638792.88,,,,,25205000000.0,missing,,,
+HPQ,HP Inc.,47217,45,45 信息技术,"Technology Hardware, Storage & Peripherals",29178699885.18,,,3107000000.0,,60527000000.0,missing,,,
+CPRT,Copart,900075,20,20 工业,Diversified Support Services,29779039701.6,,,1586320000.0,,4722123000.0,missing,,,
+DTE,DTE Energy,936340,55,55 公用事业,Multi-Utilities,28682790930.99,,,2177000000.0,,,missing,,,
+VLTO,Veralto,1967680,20,20 工业,Environmental & Facilities Services,28605635593.6,101000000.0,,1267000000.0,1368000000.0,5801000000.0,q4_diff+3q,0.2358,,0.0738
+NTRS,Northern Trust,73124,40,40 金融,Asset Management & Custody Banks,28352181351.24,,,,,5371300000.0,missing,,,
+ATO,Atmos Energy,731802,55,55 公用事业,Gas Utilities,29349501142.5,,,1859259000.0,,4980252000.0,missing,,,
+DLTR,Dollar Tree,935703,30,30 必需消费,Consumer Staples Merchandise Retail,27387803901.96,,,2166700000.0,,20376800000.0,missing,,,
+DRI,Darden Restaurants,940944,25,25 可选消费,Restaurants,27704249828.64,,,1365400000.0,,12848000000.0,missing,,,
+CINF,Cincinnati Financial,20286,40,40 金融,Property & Casualty Insurance,27716288998.2,,,,,13275000000.0,missing,,,
+MTB,M&T Bank,36270,40,40 金融,Regional Banks,27549451546.31,,,,,1718000000.0,missing,,,
+VRSN,Verisign,1014473,45,45 信息技术,Internet Services & Infrastructure,30710589000.0,26500000.0,,1171200000.0,1197700000.0,1731800000.0,q4_diff+3q,0.6916,,0.0221
+VRSK,Verisk Analytics,1442145,20,20 工业,Research & Consulting Services,27639308542.65,267500000.0,266500000.0,1394800000.0,1662300000.0,3176700000.0,q4_diff+3q,0.5233,0.1603,0.1609
+OTIS,Otis Worldwide,1781335,20,20 工业,Industrial Machinery & Supplies & Components,27159887997.42,,,2323000000.0,,15135000000.0,missing,,,
+ON,ON Semiconductor,1097864,45,45 信息技术,Semiconductors,26856736896.11,,,783600000.0,,6369200000.0,missing,,,
+TWLO,Twilio,1447669,45,45 信息技术,Systems Software,27267231119.04,,,397625000.0,,5831462000.0,missing,,,
+HBAN,Huntington Bancshares,49196,40,40 金融,Regional Banks,27389112741.09,,,,,1868000000.0,missing,,,
+CNP,CenterPoint Energy,1130310,55,55 公用事业,Multi-Utilities,27072003109.04,,,2401000000.0,,9773000000.0,missing,,,
+FISV,Fiserv,798354,40,40 金融,Transaction & Payment Processing Services,26948217018.0,,,-2270000000.0,,,missing,,,
+CTSH,Cognizant,1058290,45,45 信息技术,IT Consulting & Other Services,27107924972.0,573000000.0,,3442000000.0,4015000000.0,21891000000.0,q4_diff+3q,0.1834,,0.1427
+WST,West Pharmaceutical Services,105770,35,35 医疗保健,Health Care Supplies,26719186968.16,184300000.0,,780200000.0,964500000.0,3396700000.0,q4_diff+3q,0.284,,0.1911
+RJF,Raymond James Financial,720005,40,40 金融,Investment Banking & Brokerage,29601932828.16,,,,,17539000000.0,missing,,,
+EXPE,Expedia Group,1324424,25,25 可选消费,"Hotels, Resorts & Cruise Lines",27969306827.52,900000000.0,,2797000000.0,3697000000.0,16226000000.0,q4_diff+3q,0.2278,,0.2434
+ULTA,Ulta Beauty,1403568,25,25 可选消费,Other Specialty Retail,25714844778.52,326384000.0,,1650480000.0,1976864000.0,13179386000.0,q4_diff+3q,0.15,,0.1651
+VICI,Vici Properties,1705696,60,60 房地产,Hotel & Resort REITs,26525151719.0,,,,,4155600000.0,missing,,,
+CHD,Church & Dwight,313927,30,30 必需消费,Household Products,26140549759.0,,,1124800000.0,,6245600000.0,missing,,,
+ES,Eversource Energy,72741,55,55 公用事业,Electric Utilities,26484001953.74,,,2957223000.0,,13874248000.0,missing,,,
+EXPD,Expeditors International,746515,20,20 工业,Air Freight & Logistics,26197845846.79,54820000.0,55865000.0,1340770000.0,1395590000.0,13248900000.0,q4_diff+3q,0.1053,0.04,0.0393
+DOV,Dover Corporation,29905,20,20 工业,Industrial Machinery & Supplies & Components,26094778112.53,391518000.0,,1462186000.0,1853704000.0,8576562000.0,q4_diff+3q,0.2161,,0.2112
+EL,Estée Lauder Companies (The),1001250,30,30 必需消费,Personal Care Products,37707730972.2,,,1019000000.0,,15283000000.0,missing,,,
+PPG,PPG Industries,79879,15,15 原材料,Specialty Chemicals,25840882000.0,,,,,16692000000.0,missing,,,
+FFIV,"F5, Inc.",1048695,45,45 信息技术,Communications Equipment,25626934109.0,,,818215000.0,,3416669000.0,missing,,,
+FOXA,Fox Corporation (Class A),1754301,50,50 通信服务,Broadcasting,42098856879.87,,,,,17959000000.0,missing,,,
+HAL,Halliburton,45012,10,10 能源,Oil & Gas Equipment & Services,25649187865.42,1177000000.0,,2827000000.0,4004000000.0,22476000000.0,q4_diff+3q,0.1781,,0.294
+PPL,PPL Corporation,922224,55,55 公用事业,Electric Utilities,25186942224.5,,,2361000000.0,,9767000000.0,missing,,,
+HSY,Hershey Company (The),47111,30,30 必需消费,Packaged Foods & Meats,35119313173.86,537891000.0,,2545900000.0,3083791000.0,12258004000.0,q4_diff+3q,0.2516,,0.1744
+EIX,Edison International,827052,55,55 公用事业,Electric Utilities,24949603409.64,,,5898000000.0,,18559000000.0,missing,,,
+OMC,Omnicom Group,29989,50,50 通信服务,Advertising,24897331455.0,598100000.0,,1583200000.0,2181300000.0,24757000000.0,q4_diff+3q,0.0881,,0.2742
+STE,Steris,1757898,35,35 医疗保健,Health Care Equipment,24509811848.0,,,1170100000.0,,6165900000.0,missing,,,
+TPR,"Tapestry, Inc.",1116132,25,25 可选消费,"Apparel, Accessories & Luxury Goods",25521597335.52,,,2010200000.0,,8193600000.0,missing,,,
+FE,FirstEnergy,1031296,55,55 公用事业,Electric Utilities,26803432736.2,,,2416000000.0,,16234000000.0,missing,,,
+ROIV,Roivant Sciences,1635088,35,35 医疗保健,Biotechnology,31605370885.2,,,-557955000.0,,41082000.0,missing,,,
+HUBB,Hubbell Incorporated,48898,20,20 工业,Industrial Machinery & Supplies & Components,23502080268.7,281600000.0,,1332600000.0,1614200000.0,6593700000.0,q4_diff+3q,0.2448,,0.1745
+CFG,Citizens Financial Group,759944,40,40 金融,Regional Banks,23441386021.68,,,,,1761000000.0,missing,,,
+CDW,CDW Corporation,1402057,45,45 信息技术,Technology Distributors,23471641283.38,299400000.0,,1724800000.0,2024200000.0,24517500000.0,q4_diff+3q,0.0826,,0.1479
+Q,Qnity Electronics,2058873,45,45 信息技术,Semiconductor Materials & Equipment,22507698032.85,389000000.0,,,,5490000000.0,q4_diff+3q,,,
+NRG,NRG Energy,1013871,55,55 公用事业,Independent Power Producers & Energy Traders,22986829096.0,1812000000.0,,2685000000.0,4497000000.0,34480000000.0,q4_diff+3q,0.1304,,0.4029
+VTRS,Viatris,1792044,35,35 医疗保健,Pharmaceuticals,22447583593.82,,,-4600000.0,,14681000000.0,missing,,,
+XYL,Xylem Inc.,1524472,20,20 工业,Industrial Machinery & Supplies & Components,22591750657.92,,,1372000000.0,,9059000000.0,missing,,,
+BR,Broadridge Financial Solutions,1383312,20,20 工业,Data Processing & Outsourced Services,22428966598.8,,,1285300000.0,,7556100000.0,missing,,,
+CMS,CMS Energy,811156,55,55 公用事业,Multi-Utilities,22251737597.1,,,1236000000.0,,8800000000.0,missing,,,
+COIN,Coinbase,1679788,40,40 金融,Financial Exchanges & Data,26931734878.96,,,200513000.0,,5629761000.0,missing,,,
+PTC,PTC Inc.,857005,45,45 信息技术,Application Software,21471518600.84,,,896062000.0,,2733431000.0,missing,,,
+LUV,Southwest Airlines,92380,20,20 工业,Passenger Airlines,21371143887.0,1568000000.0,3205000000.0,1385000000.0,2953000000.0,31545000000.0,q4_diff+3q,0.0936,1.0853,0.531
+WSM,"Williams-Sonoma, Inc.",719955,25,25 可选消费,Homefurnishing Retail,20730260661.4,,,1595222000.0,,8113517000.0,missing,,,
+BRO,Brown & Brown,79282,40,40 金融,Insurance Brokers,24611533711.8,,,,,6909000000.0,missing,,,
+PHM,PulteGroup,822416,25,25 可选消费,Homebuilding,20973003883.22,113585000.0,,,,15976123000.0,q4_diff+3q,,,
+NI,NiSource,1111711,55,55 公用事业,Multi-Utilities,20937536223.3,1303700000.0,,1903100000.0,3206800000.0,11433700000.0,q4_diff+3q,0.2805,,0.4065
+KHC,Kraft Heinz,1637459,30,30 必需消费,Packaged Foods & Meats,29086677203.22,1019000000.0,,-3327000000.0,-2308000000.0,24778000000.0,q4_diff+3q,-0.0931,,-0.4415
+RF,Regions Financial Corporation,1281761,40,40 金融,Regional Banks,20839202197.0,,,,,,missing,,,
+CHTR,Charter Communications,1091667,50,50 通信服务,Cable & Satellite,21113370332.34,9223000000.0,,6006000000.0,15229000000.0,55646000000.0,q4_diff+3q,0.2737,,0.6056
+PKG,Packaging Corporation of America,75677,15,15 原材料,Paper & Plastic Packaging Products & Materials,20749255600.29,804300000.0,,1096300000.0,1900600000.0,9823000000.0,q4_diff+3q,0.1935,,0.4232
+SN,SharkNinja,1957132,25,25 可选消费,Household Appliances,34654365440.93,,,1130561000.0,,7256143000.0,missing,,,
+SW,Smurfit Westrock,2005951,15,15 原材料,Paper & Plastic Packaging Products & Materials,20545721649.92,2759000000.0,,1438000000.0,4197000000.0,31484000000.0,q4_diff+3q,0.1333,,0.6574
+ZBH,Zimmer Biomet,1136869,35,35 医疗保健,Health Care Equipment,20180142077.44,1106800000.0,,1161400000.0,2268200000.0,8570400000.0,q4_diff+3q,0.2647,,0.488
+EFX,Equifax,33185,20,20 工业,Research & Consulting Services,20262693849.84,758700000.0,,1241400000.0,2000100000.0,6592100000.0,q4_diff+3q,0.3034,,0.3793
+STZ,Constellation Brands,16918,30,30 必需消费,Distillers & Vintners,22657430815.8,,,3187600000.0,,9208700000.0,missing,,,
+DD,DuPont,1666700,20,20 工业,Industrial Conglomerates,20127686172.06,623000000.0,,,,7061000000.0,q4_diff+3q,,,
+TROW,T. Rowe Price,1113169,40,40 金融,Asset Management & Custody Banks,20291562366.48,,,2461800000.0,,7703400000.0,missing,,,
+GPN,Global Payments,1123360,40,40 金融,Transaction & Payment Processing Services,23904552717.3,2969941000.0,,783035000.0,3752976000.0,11493521000.0,q4_diff+3q,0.3265,,0.7914
+SYF,Synchrony Financial,1601712,40,40 金融,Consumer Finance,19964165189.94,,,,,,missing,,,
+SBAC,SBA Communications,1034054,60,60 房地产,Telecom Tower REITs,20109697842.0,327509000.0,,1361372000.0,1688881000.0,866831000.0,q4_diff+3q,1.9483,,0.1939
+IFF,International Flavors & Fragrances,51253,15,15 原材料,Specialty Chemicals,19733337801.33,,,-302000000.0,,11689000000.0,missing,,,
+EVRG,Evergy,1711269,55,55 公用事业,Electric Utilities,19843107115.34,,,1746500000.0,,6238800000.0,missing,,,
+EXE,Expand Energy,895126,10,10 能源,Oil & Gas Exploration & Production,19894665956.72,2942000000.0,,3577000000.0,6519000000.0,13915000000.0,q4_diff+3q,0.4685,,0.4513
+INCY,Incyte,879169,35,35 医疗保健,Biotechnology,23428506630.48,,,626513000.0,,6010754000.0,missing,,,
+FTV,Fortive,1659166,20,20 工业,Industrial Machinery & Supplies & Components,19361771862.8,450300000.0,,863000000.0,1313300000.0,4396200000.0,q4_diff+3q,0.2987,,0.3429
+PFG,Principal Financial Group,1126328,40,40 金融,Life & Health Insurance,21127210937.16,,,,,16628000000.0,missing,,,
+AMCR,Amcor,1748790,15,15 原材料,Paper & Plastic Packaging Products & Materials,19136488109.1,,,1892000000.0,,23890000000.0,missing,,,
+DOW,Dow Inc.,1751788,15,15 原材料,Commodity Chemicals,18864362496.42,,,,,42613000000.0,missing,,,
+TSCO,Tractor Supply,916365,25,25 可选消费,Other Specialty Retail,18943496895.7,518141000.0,,1306006000.0,1824147000.0,15942135000.0,q4_diff+3q,0.1144,,0.284
+BBY,Best Buy,764478,25,25 可选消费,Computer & Electronics Retail,19333491745.1,,,1964000000.0,,,missing,,,
+SNA,Snap-on,91440,20,20 工业,Industrial Machinery & Supplies & Components,18172584198.23,,,1311200000.0,,4821100000.0,missing,,,
+LNT,Alliant Energy,352541,55,55 公用事业,Electric Utilities,18495079404.12,,,1020000000.0,,4504000000.0,missing,,,
+ESS,Essex Property Trust,920522,60,60 房地产,Multi-Family Residential REITs,18765703020.0,,,573462000.0,,499624000.0,missing,,,
+SWKS,Skyworks Solutions,4127,45,45 信息技术,Semiconductors,18421996392.8,,,216700000.0,,3959600000.0,missing,,,
+TSN,Tyson Foods,100493,30,30 必需消费,Packaged Foods & Meats,21986764434.56,,,1100000000.0,,56419000000.0,missing,,,
+RVTY,Revvity,31791,35,35 医疗保健,Health Care Equipment,17700324922.35,,,372092000.0,,2941761000.0,missing,,,
+GEN,Gen Digital,849399,45,45 信息技术,Systems Software,19471320945.6,,,2186000000.0,,5228000000.0,missing,,,
+L,Loews Corporation,60086,40,40 金融,Multi-line Insurance,21508675462.8,,,,,3356000000.0,missing,,,
+NDSN,Nordson Corporation,72331,20,20 工业,Industrial Machinery & Supplies & Components,18096791006.6,,,828173000.0,,3076099000.0,missing,,,
+CHRW,C.H. Robinson,1043277,20,20 工业,Air Freight & Logistics,17088728320.44,97675000.0,,884589000.0,982264000.0,18217726000.0,q4_diff+3q,0.0539,,0.0994
+LDOS,Leidos,1336920,20,20 工业,Diversified Support Services,17034119542.11,,,2048000000.0,,17745000000.0,missing,,,
+J,Jacobs Solutions,52988,20,20 工业,Construction & Engineering,17118161909.88,,,769730000.0,,15776851000.0,missing,,,
+AKAM,Akamai Technologies,1086222,45,45 信息技术,Internet Services & Infrastructure,17104137863.25,,,398375000.0,,4390165000.0,missing,,,
+CRL,Charles River Laboratories,1100682,35,35 医疗保健,Life Sciences Tools & Services,17263705010.76,284978000.0,,158983000.0,443961000.0,3976867000.0,q4_diff+3q,0.1116,,0.6419
+IEX,IDEX Corporation,832101,20,20 工业,Industrial Machinery & Supplies & Components,16998447207.42,,,763900000.0,,3658300000.0,missing,,,
+RDDT,Reddit,1713445,50,50 通信服务,Interactive Media & Services,22257914372.37,16879000.0,6617000.0,908042000.0,924921000.0,3088880000.0,q4_diff+3q,0.2994,0.0072,0.0182
+BALL,Ball Corporation,9389,15,15 原材料,"Metal, Glass & Plastic Containers",16861686090.76,646000000.0,,,,15135000000.0,q4_diff+3q,,,
+WRB,W. R. Berkley Corporation,11544,40,40 金融,Property & Casualty Insurance,27811670991.36,,,,,14866677000.0,missing,,,
+JBHT,J.B. Hunt,728535,20,20 工业,Cargo Ground Transportation,20910823719.04,722771000.0,,960050000.0,1682821000.0,13325220000.0,q4_diff+3q,0.1263,,0.4295
+KIM,Kimco Realty,879101,60,60 房地产,Retail REITs,16682788822.0,,,881198000.0,,2197420000.0,missing,,,
+HST,Host Hotels & Resorts,1070750,60,60 房地产,Hotel & Resort REITs,16662344966.0,778000000.0,,925000000.0,1703000000.0,6235000000.0,q4_diff+3q,0.2731,,0.4568
+GPC,Genuine Parts Company,40987,25,25 可选消费,Distributors,16476208145.82,575329000.0,,,,25332614000.0,q4_diff+3q,,,
+FSLR,First Solar,1274494,45,45 信息技术,Semiconductors,16098526796.78,,,1889715000.0,,5014151000.0,missing,,,
+KEY,KeyCorp,91576,40,40 金融,Regional Banks,19187152402.73,,,,,1894000000.0,missing,,,
+GIS,General Mills,40704,30,30 必需消费,Packaged Foods & Meats,16544151071.37,,,2519800000.0,,18296600000.0,missing,,,
+TPL,Texas Pacific Land Corporation,1811074,10,10 能源,Oil & Gas Exploration & Production,19255662253.11,75445000.0,,731174000.0,806619000.0,967846000.0,q4_diff+3q,0.8334,,0.0935
+CF,CF Industries,1324404,15,15 原材料,Fertilizers & Agricultural Chemicals,16196665345.92,,,3302000000.0,,7940000000.0,missing,,,
+SMCI,Supermicro,1375365,45,45 信息技术,"Technology Hardware, Storage & Peripherals",18309438419.68,,,4652723000.0,,53991114000.0,missing,,,
+IP,International Paper,51434,15,15 原材料,Paper & Plastic Packaging Products & Materials,15941036454.0,2200000000.0,,,,24178000000.0,q4_diff+3q,,,
+ALLE,Allegion,1579241,20,20 工业,Building Products,15410584912.32,,,944200000.0,,4390900000.0,missing,,,
+ZBRA,Zebra Technologies,877212,45,45 信息技术,Electronic Equipment & Instruments,15346743007.68,,,912000000.0,,6141000000.0,missing,,,
+HAS,Hasbro,46080,25,25 可选消费,Leisure Products,15039424195.17,122800000.0,,1337600000.0,1460400000.0,5181000000.0,q4_diff+3q,0.2819,,0.0841
+SWK,Stanley Black & Decker,93556,20,20 工业,Industrial Machinery & Supplies & Components,15192293410.42,359700000.0,269700000.0,,,15223300000.0,q4_diff+3q,,,
+RKT,Rocket Companies,1805284,40,40 金融,Commercial & Residential Mortgage Finance,44384702276.6,,,,,11456000000.0,missing,,,
+TYL,Tyler Technologies,860731,45,45 信息技术,Application Software,16271585197.0,146319000.0,,386919000.0,533238000.0,2481344000.0,q4_diff+3q,0.2149,,0.2744
+AIZ,Assurant,1267238,40,40 金融,Multi-line Insurance,14985506963.91,,,,,13754200000.0,missing,,,
+MAS,Masco,62996,20,20 工业,Building Products,14962737774.86,152000000.0,,1371000000.0,1523000000.0,7669000000.0,q4_diff+3q,0.1986,,0.0998
+FDXF,FedEx Freight,2082247,20,20 工业,Cargo Ground Transportation,18651282720.84,,,,,,missing,,,
+INVH,Invitation Homes,1687229,60,60 房地产,Single-Family Residential REITs,16361551912.0,,,,,,missing,,,
+DOC,Healthpeak Properties,765880,60,60 房地产,Health Care REITs,14473523354.48,1134133000.0,,,,840850000.0,q4_diff+3q,,,
+ECHO,EchoStar,1415404,50,50 通信服务,Wireless Telecommunication Services,29938742367.95,636378000.0,,273804000.0,910182000.0,12167278000.0,q4_diff+3q,0.0748,,0.6992
+MAA,Mid-America Apartment Communities,912595,60,60 房地产,Multi-Family Residential REITs,14687306775.0,,,,,2224538000.0,missing,,,
+RL,Ralph Lauren Corporation,1037038,25,25 可选消费,"Apparel, Accessories & Luxury Goods",22507112821.38,,,1366000000.0,,8537800000.0,missing,,,
+TXT,Textron,217346,20,20 工业,Aerospace & Defense,13960252269.39,403000000.0,,,,15448000000.0,q4_diff+3q,,,
+APA,APA Corporation,1841666,10,10 能源,Oil & Gas Exploration & Production,14071534169.55,2179000000.0,,4313000000.0,6492000000.0,,q4_diff+3q,,,0.3356
+WY,Weyerhaeuser,106535,60,60 房地产,Timber REITs,13945859840.0,512000000.0,,821000000.0,1333000000.0,6997000000.0,q4_diff+3q,0.1905,,0.3841
+BG,Bunge Global,1996862,30,30 必需消费,Agricultural Products & Services,16872019138.83,968000000.0,,,,38803000000.0,q4_diff+3q,,,
+BAX,Baxter International,10456,35,35 医疗保健,Health Care Equipment,13673512608.84,,,-221000000.0,,11611000000.0,missing,,,
+EG,Everest Group,1095073,40,40 金融,Reinsurance,14937588137.0,,,,,16165000000.0,missing,,,
+SJM,J.M. Smucker Company (The),91419,30,30 必需消费,Packaged Foods & Meats,13896189035.43,,,818400000.0,,9110000000.0,missing,,,
+FICO,Fair Isaac,814547,45,45 信息技术,Application Software,13580524672.93,,,1265694000.0,,2534873000.0,missing,,,
+TKO,TKO Group Holdings,1973266,50,50 通信服务,Movies & Entertainment,16447554448.55,491193000.0,,1203244000.0,1694437000.0,5542104000.0,q4_diff+3q,0.3057,,0.2899
+GNRC,Generac,1474735,20,20 工业,Heavy Electrical Equipment,14130810638.1,,,478992000.0,,4619158000.0,missing,,,
+AVY,Avery Dennison,8818,15,15 原材料,Paper & Plastic Packaging Products & Materials,13293033369.48,344300000.0,,,,9364100000.0,q4_diff+3q,,,
+TRMB,Trimble Inc.,864749,45,45 信息技术,Application Software,13362574528.29,,,634200000.0,,3848500000.0,missing,,,
+SOLV,Solventum,1964738,35,35 医疗保健,Health Care Technology,15315580197.05,,,454000000.0,,8163000000.0,missing,,,
+FIS,Fidelity National Information Services,1136893,40,40 金融,Transaction & Payment Processing Services,12891910802.44,2435000000.0,,2119000000.0,4554000000.0,12938000000.0,q4_diff+3q,0.352,,0.5347
+CLX,Clorox,21076,30,30 必需消费,Household Products,12822240392.64,,,,,,missing,,,
+CSGP,CoStar Group,1057352,60,60 房地产,Real Estate Services,12939168468.48,,,212000000.0,,3674000000.0,missing,,,
+HII,Huntington Ingalls Industries,1501585,20,20 工业,Aerospace & Defense,12695844410.8,317000000.0,,783000000.0,1100000000.0,13530000000.0,q4_diff+3q,0.0813,,0.2882
+GDDY,GoDaddy,1609711,45,45 信息技术,Internet Services & Infrastructure,12753247557.16,77000000.0,,1332500000.0,1409500000.0,5180600000.0,q4_diff+3q,0.2721,,0.0546
+DPZ,Domino's,1286681,25,25 可选消费,Restaurants,12454775762.16,,,,,,missing,,,
+IVZ,Invesco,914208,40,40 金融,Asset Management & Custody Banks,12438668945.4,,,-324200000.0,,7135300000.0,missing,,,
+LYB,LyondellBasell,1489393,15,15 原材料,Specialty Chemicals,15234418836.48,,,2761000000.0,,31964000000.0,missing,,,
+LEN,Lennar,920760,25,25 可选消费,Homebuilding,15025779095.24,,,,,29224943000.0,missing,,,
+MKC,McCormick & Company,63754,30,30 必需消费,Packaged Foods & Meats,12939310795.11,,,948400000.0,,7709200000.0,missing,,,
+REG,Regency Centers,910606,60,60 房地产,Retail REITs,13724271177.0,,,1186788000.0,,1649215000.0,missing,,,
+NVR,"NVR, Inc.",906163,25,25 可选消费,Homebuilding,12851147931.48,,,,,9322457000.0,missing,,,
+PNW,Pinnacle West Capital,764622,55,55 公用事业,Multi-Utilities,12092244422.39,,,1178677000.0,,5706259000.0,missing,,,
+ROL,"Rollins, Inc.",84839,20,20 工业,Environmental & Facilities Services,18486010977.6,,,729770000.0,,3987583000.0,missing,,,
+COO,Cooper Companies (The),711404,35,35 医疗保健,Health Care Supplies,11059616734.65,,,587800000.0,,4246300000.0,missing,,,
+LII,Lennox International,1069202,20,20 工业,Building Products,12198042325.98,129500000.0,,1026400000.0,1155900000.0,5447900000.0,q4_diff+3q,0.2122,,0.112
+UDR,"UDR, Inc.",74208,60,60 房地产,Multi-Family Residential REITs,13118384287.0,,,893517000.0,,12775000.0,missing,,,
+JKHY,Jack Henry & Associates,779152,40,40 金融,Transaction & Payment Processing Services,11055451624.4,,,658039000.0,,2601149000.0,missing,,,
+GL,Globe Life,320335,40,40 金融,Life & Health Insurance,10778829479.68,,,,,6274907000.0,missing,,,
+FDS,FactSet,1013237,40,40 金融,Financial Exchanges & Data,10944348306.84,,,,,,missing,,,
+IT,Gartner,749251,45,45 信息技术,IT Consulting & Other Services,11055006762.75,183552000.0,,1309962000.0,1493514000.0,6444345000.0,q4_diff+3q,0.2318,,0.1229
+PNR,Pentair,77360,20,20 工业,Industrial Machinery & Supplies & Components,10628212180.74,,,777400000.0,,3966200000.0,missing,,,
+DECK,Deckers Brands,910521,25,25 可选消费,Footwear,10193866607.19,,,1315852000.0,,5577003000.0,missing,,,
+CPT,Camden Property Trust,906345,60,60 房地产,Multi-Family Residential REITs,10345906739.0,617357000.0,,,,14933000.0,q4_diff+3q,,,
+BXP,"BXP, Inc.",1037540,60,60 房地产,Office REITs,11335830352.0,,,,,3556375000.0,missing,,,
+PODD,Insulet Corporation,1145197,35,35 医疗保健,Health Care Equipment,9982493087.7,,,587900000.0,,3189200000.0,missing,,,
+UHS,Universal Health Services,352915,35,35 医疗保健,Health Care Facilities,11418001771.85,660943000.0,,1991216000.0,2652159000.0,18352594000.0,q4_diff+3q,0.1445,,0.2492
+ALB,Albemarle Corporation,915913,15,15 原材料,Specialty Chemicals,9760594610.79,645720000.0,,617224000.0,1262944000.0,6153172000.0,q4_diff+3q,0.2053,,0.5113
+LULU,Lululemon Athletica,1397187,25,25 可选消费,"Apparel, Accessories & Luxury Goods",10379512459.68,557768000.0,,1809072000.0,2366840000.0,10871429000.0,q4_diff+3q,0.2177,,0.2357
+ALGN,Align Technology,1097149,35,35 医疗保健,Health Care Supplies,10377808813.19,238123000.0,,620456000.0,858579000.0,4158603000.0,q4_diff+3q,0.2065,,0.2773
+NWSA,News Corp (Class A),1564708,50,50 通信服务,Publishing,14391994987.54,,,,,9165000000.0,missing,,,
+BEN,Franklin Resources,38777,40,40 金融,Asset Management & Custody Banks,16045312682.51,,,1175900000.0,,9415300000.0,missing,,,
+LVS,Las Vegas Sands,1300514,25,25 可选消费,Casinos & Gaming,21988644127.03,1410000000.0,,2847000000.0,4257000000.0,13604000000.0,q4_diff+3q,0.3129,,0.3312
+FRT,Federal Realty Investment Trust,34903,60,60 房地产,Retail REITs,9554895557.0,,,645156000.0,,1351859000.0,missing,,,
+NCLH,Norwegian Cruise Line Holdings,1513761,25,25 可选消费,"Hotels, Resorts & Cruise Lines",8473631960.25,1257277000.0,,1407185000.0,2664462000.0,10162928000.0,q4_diff+3q,0.2622,,0.4719
+HSIC,Henry Schein,1000228,35,35 医疗保健,Health Care Distributors,9564900039.26,333000000.0,,709000000.0,1042000000.0,13734000000.0,q4_diff+3q,0.0759,,0.3196
+APTV,Aptiv,1521332,25,25 可选消费,Automotive Parts & Equipment,7607322180.92,1058000000.0,,1451000000.0,2509000000.0,16712000000.0,q4_diff+3q,0.1501,,0.4217
+AOS,A. O. Smith,91142,20,20 工业,Building Products,8280036847.84,94800000.0,,665300000.0,760100000.0,3802900000.0,q4_diff+3q,0.1999,,0.1247
+ERIE,Erie Indemnity,922621,40,40 金融,Insurance Brokers,13283718066.72,,,736006000.0,,4122647000.0,missing,,,
+MGM,MGM Resorts,789570,25,25 可选消费,Casinos & Gaming,8415130793.22,1101097000.0,,1248572000.0,2349669000.0,17722869000.0,q4_diff+3q,0.1326,,0.4686
+WYNN,Wynn Resorts,1174922,25,25 可选消费,Casinos & Gaming,8293348781.57,652207000.0,,1033120000.0,1685327000.0,7268731000.0,q4_diff+3q,0.2319,,0.387
+DVA,DaVita,927066,35,35 医疗保健,Health Care Services,10389193000.0,690432000.0,,2121218000.0,2811650000.0,14167545000.0,q4_diff+3q,0.1985,,0.2456
+HRL,Hormel Foods,48465,30,30 必需消费,Packaged Foods & Meats,10308619497.76,,,746953000.0,,12063194000.0,missing,,,
+BF.B,Brown–Forman,14693,30,30 必需消费,Distillers & Vintners,12733483353.75,,,996000000.0,,3894000000.0,missing,,,
+SKYD,Skydance,2041610,50,50 通信服务,Movies & Entertainment,44237830167.36,,,,,,missing,,,

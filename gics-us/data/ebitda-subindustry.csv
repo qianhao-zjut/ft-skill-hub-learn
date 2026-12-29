@@ -1,0 +1,129 @@
+sector_code,gics_sub_industry,companies,with_ebitda,coverage_mcap,mcap_bn,ebitda_bn,revenue_bn,ebitda_margin,capex_bn,capex_to_ebitda,da_to_ebitda
+10,Integrated Oil & Gas,2.0,0.0,0.0,1065.5,0.0,0.0,,,,
+10,Oil & Gas Equipment & Services,3.0,1.0,0.1787,143.5,4.0,22.5,0.1781,,,0.294
+10,Oil & Gas Exploration & Production,9.0,6.0,0.4459,475.2,43.6,72.6,0.6011,,,0.4148
+10,Oil & Gas Refining & Marketing,3.0,2.0,0.6716,300.2,46.1,328.1,0.1403,,,0.1435
+10,Oil & Gas Storage & Transportation,5.0,4.0,0.7412,361.4,29.3,101.9,0.2879,,,0.248
+15,Commodity Chemicals,1.0,0.0,0.0,18.9,0.0,0.0,,,,
+15,Construction Materials,3.0,2.0,0.7037,135.9,10.0,47.0,0.2119,,,0.2998
+15,Copper,1.0,0.0,0.0,73.4,0.0,0.0,,,,
+15,Fertilizers & Agricultural Chemicals,1.0,0.0,0.0,16.2,0.0,0.0,,,,
+15,Gold,1.0,0.0,0.0,112.9,0.0,0.0,,,,
+15,Industrial Gases,2.0,1.0,0.7796,299.3,13.0,36.2,0.3585,,,0.2948
+15,"Metal, Glass & Plastic Containers",1.0,0.0,0.0,16.9,0.0,0.0,,,,
+15,Paper & Plastic Packaging Products & Materials,5.0,2.0,0.4605,89.7,6.1,41.3,0.1476,,,0.5844
+15,Specialty Chemicals,6.0,1.0,0.0406,240.4,1.3,6.2,0.2053,,,0.5113
+15,Steel,2.0,1.0,0.3381,93.7,3.2,22.2,0.1444,0.6,0.1869,0.2039
+20,Aerospace & Defense,13.0,7.0,0.5242,1455.1,50.2,353.8,0.1418,,,0.2179
+20,Agricultural & Farm Machinery,1.0,0.0,0.0,172.9,0.0,0.0,,,,
+20,Air Freight & Logistics,4.0,3.0,0.6595,214.3,12.0,122.8,0.0979,0.1,0.0046,0.2731
+20,Building Products,7.0,3.0,0.1337,265.0,3.4,16.9,0.2033,,,0.1094
+20,Cargo Ground Transportation,3.0,2.0,0.7515,75.0,3.6,19.1,0.1878,,,0.3036
+20,Construction & Engineering,4.0,0.0,0.0,189.6,0.0,0.0,,,,
+20,Construction Machinery & Heavy Transportation Equipment,4.0,2.0,0.7275,437.4,19.3,90.0,0.2149,,,0.1543
+20,Data Processing & Outsourced Services,1.0,0.0,0.0,22.4,0.0,0.0,,,,
+20,Diversified Support Services,3.0,0.0,0.0,137.5,0.0,0.0,,,,
+20,Electrical Components & Equipment,6.0,2.0,0.279,454.5,5.6,21.3,0.2641,,,0.1515
+20,Environmental & Facilities Services,4.0,2.0,0.4766,218.8,6.7,23.0,0.2917,,,0.2979
+20,Heavy Electrical Equipment,2.0,0.0,0.0,229.5,0.0,0.0,,,,
+20,Human Resource & Employment Services,2.0,0.0,0.0,165.6,0.0,0.0,,,,
+20,Industrial Conglomerates,3.0,1.0,0.3893,191.2,12.4,33.6,0.3685,,,0.1124
+20,Industrial Machinery & Supplies & Components,14.0,5.0,0.339,498.1,10.6,47.0,0.2249,,,0.1897
+20,Passenger Airlines,3.0,3.0,1.0,112.0,18.8,168.9,0.1113,3.2,0.1706,0.3829
+20,Passenger Ground Transportation,1.0,1.0,1.0,125.9,7.8,56.5,0.138,,,0.0986
+20,Rail Transportation,3.0,1.0,0.2698,338.3,7.1,14.9,0.474,,,0.232
+20,Research & Consulting Services,2.0,2.0,1.0,47.9,3.7,9.8,0.3749,0.3,0.0728,0.2802
+20,Trading Companies & Distributors,3.0,0.0,0.0,177.5,0.0,0.0,,,,
+25,Apparel Retail,2.0,0.0,0.0,214.3,0.0,0.0,,,,
+25,"Apparel, Accessories & Luxury Goods",4.0,1.0,0.0962,107.9,2.4,10.9,0.2177,,,0.2357
+25,Automobile Manufacturers,3.0,2.0,0.0762,1683.7,25.2,356.8,0.0706,,,1.1111
+25,Automotive Parts & Equipment,1.0,1.0,1.0,7.6,2.5,16.7,0.1501,,,0.4217
+25,Automotive Retail,3.0,0.0,0.0,178.8,0.0,0.0,,,,
+25,Broadline Retail,2.0,1.0,0.9856,3008.3,183.7,797.5,0.2304,215.2,1.1713,0.4319
+25,Casinos & Gaming,3.0,3.0,1.0,38.7,8.3,38.6,0.2148,,,0.3815
+25,Computer & Electronics Retail,1.0,0.0,0.0,19.3,0.0,0.0,,,,
+25,Consumer Electronics,1.0,0.0,0.0,55.1,0.0,0.0,,,,
+25,Distributors,1.0,0.0,0.0,16.5,0.0,0.0,,,,
+25,Footwear,1.0,0.0,0.0,10.2,0.0,0.0,,,,
+25,Home Improvement Retail,2.0,2.0,1.0,454.8,37.7,263.6,0.1431,,,0.1642
+25,Homebuilding,4.0,0.0,0.0,84.0,0.0,0.0,,,,
+25,Homefurnishing Retail,1.0,0.0,0.0,20.7,0.0,0.0,,,,
+25,"Hotels, Resorts & Cruise Lines",8.0,6.0,0.6245,565.6,33.7,113.8,0.2966,,,0.2287
+25,Household Appliances,1.0,0.0,0.0,34.7,0.0,0.0,,,,
+25,Leisure Products,1.0,1.0,1.0,15.0,1.5,5.2,0.2819,,,0.0841
+25,Other Specialty Retail,2.0,2.0,1.0,44.7,3.8,29.1,0.1305,,,0.2222
+25,Restaurants,6.0,3.0,0.6456,456.4,20.3,49.3,0.4116,3.5,0.1703,0.0541
+25,Specialized Consumer Services,1.0,1.0,1.0,77.3,2.0,17.1,0.1195,,,0.5606
+30,Agricultural Products & Services,3.0,0.0,0.0,91.5,0.0,0.0,,,,
+30,Consumer Staples Merchandise Retail,5.0,3.0,0.688,1583.6,62.4,891.1,0.07,,,0.3174
+30,Distillers & Vintners,2.0,0.0,0.0,35.4,0.0,0.0,,,,
+30,Food Distributors,1.0,0.0,0.0,38.7,0.0,0.0,,,,
+30,Food Retail,2.0,0.0,0.0,69.2,0.0,0.0,,,,
+30,Household Products,4.0,1.0,0.4278,178.9,3.8,21.3,0.1787,,,0.1691
+30,Packaged Foods & Meats,8.0,2.0,0.2908,220.8,0.8,37.0,0.0209,,,2.0068
+30,Personal Care Products,2.0,0.0,0.0,446.8,0.0,0.0,,,,
+30,Soft Drinks & Non-alcoholic Beverages,4.0,1.0,0.5521,732.9,16.4,51.1,0.3204,1.9,0.1189,0.0623
+30,Tobacco,2.0,1.0,0.6905,416.2,18.7,43.1,0.4339,,,0.1098
+35,Biotechnology,9.0,3.0,0.3466,1420.9,19.4,54.4,0.356,,,0.2777
+35,Health Care Distributors,4.0,1.0,0.0355,269.4,1.0,13.7,0.0759,,,0.3196
+35,Health Care Equipment,16.0,2.0,0.134,999.7,9.3,34.9,0.2673,,,0.2924
+35,Health Care Facilities,2.0,1.0,0.0959,119.1,2.7,18.4,0.1445,,,0.2492
+35,Health Care Services,5.0,4.0,0.873,243.8,37.4,732.9,0.051,,,0.2325
+35,Health Care Supplies,3.0,2.0,0.7703,48.2,1.8,7.6,0.2413,,,0.2317
+35,Health Care Technology,2.0,0.0,0.0,60.3,0.0,0.0,,,,
+35,Life Sciences Tools & Services,8.0,2.0,0.0938,670.0,3.9,21.3,0.1823,,,0.3873
+35,Managed Health Care,4.0,2.0,0.7601,481.8,31.2,603.8,0.0517,,,0.1571
+35,Pharmaceuticals,7.0,0.0,0.0,2557.2,0.0,0.0,,,,
+40,Asset Management & Custody Banks,12.0,0.0,0.0,708.9,0.0,0.0,,,,
+40,Commercial & Residential Mortgage Finance,1.0,0.0,0.0,44.4,0.0,0.0,,,,
+40,Consumer Finance,3.0,0.0,0.0,329.0,0.0,0.0,,,,
+40,Diversified Banks,7.0,0.0,0.0,1795.4,0.0,0.0,,,,
+40,Financial Exchanges & Data,9.0,3.0,0.3593,624.4,13.4,27.5,0.4887,,,0.1617
+40,Insurance Brokers,6.0,1.0,0.3226,315.9,6.4,28.5,0.2265,,,0.0557
+40,Investment Banking & Brokerage,6.0,0.0,0.0,801.0,0.0,0.0,,,,
+40,Life & Health Insurance,5.0,0.0,0.0,185.5,0.0,0.0,,,,
+40,Multi-Sector Holdings,1.0,0.0,0.0,1248.9,0.0,0.0,,,,
+40,Multi-line Insurance,3.0,0.0,0.0,76.6,0.0,0.0,,,,
+40,Property & Casualty Insurance,8.0,0.0,0.0,541.4,0.0,0.0,,,,
+40,Regional Banks,6.0,0.0,0.0,161.1,0.0,0.0,,,,
+40,Reinsurance,1.0,0.0,0.0,14.9,0.0,0.0,,,,
+40,Transaction & Payment Processing Services,9.0,4.0,0.4089,1624.2,33.6,65.9,0.5089,,,0.2116
+45,Application Software,15.0,2.0,0.0553,1578.6,0.7,6.8,0.1032,,,0.3062
+45,Communications Equipment,6.0,0.0,0.0,1036.5,0.0,0.0,,,,
+45,Electronic Components,3.0,1.0,0.5754,336.7,10.6,33.0,0.3203,,,0.1345
+45,Electronic Equipment & Instruments,4.0,0.0,0.0,143.2,0.0,0.0,,,,
+45,Electronic Manufacturing Services,3.0,0.0,0.0,125.6,0.0,0.0,,,,
+45,IT Consulting & Other Services,4.0,2.0,0.0864,441.6,5.5,28.3,0.1944,,,0.1373
+45,Internet Services & Infrastructure,3.0,2.0,0.7176,60.6,2.6,6.9,0.3772,,,0.0397
+45,Semiconductor Materials & Equipment,5.0,1.0,0.0495,695.4,1.7,5.0,0.3489,,,0.0796
+45,Semiconductors,15.0,1.0,0.0082,8256.3,5.3,13.8,0.3854,,,0.1448
+45,Systems Software,7.0,0.0,0.0,4422.7,0.0,0.0,,,,
+45,Technology Distributors,1.0,1.0,1.0,23.5,2.0,24.5,0.0826,,,0.1479
+45,"Technology Hardware, Storage & Peripherals",10.0,1.0,0.0081,5832.4,0.5,4.8,0.1008,,,0.3323
+50,Advertising,2.0,1.0,0.1294,192.4,2.2,24.8,0.0881,,,0.2742
+50,Broadcasting,1.0,0.0,0.0,42.1,0.0,0.0,,,,
+50,Cable & Satellite,2.0,1.0,0.1785,118.3,15.2,55.6,0.2737,,,0.6056
+50,Integrated Telecommunication Services,2.0,2.0,1.0,377.2,92.2,268.2,0.3437,,,0.429
+50,Interactive Home Entertainment,1.0,0.0,0.0,39.5,0.0,0.0,,,,
+50,Interactive Media & Services,3.0,1.0,0.004,5507.0,0.9,3.1,0.2994,0.0,0.0072,0.0182
+50,Movies & Entertainment,5.0,3.0,0.5454,609.3,19.3,83.2,0.2316,0.9,0.0484,0.0825
+50,Publishing,1.0,0.0,0.0,14.4,0.0,0.0,,,,
+50,Wireless Telecommunication Services,2.0,2.0,1.0,213.1,34.8,106.0,0.3279,10.1,0.2896,0.4344
+55,Electric Utilities,15.0,2.0,0.12,743.5,10.3,30.5,0.3373,,,0.3529
+55,Gas Utilities,1.0,0.0,0.0,29.3,0.0,0.0,,,,
+55,Independent Power Producers & Energy Traders,1.0,1.0,1.0,23.0,4.5,34.5,0.1304,,,0.4029
+55,Multi-Utilities,12.0,1.0,0.0376,556.7,3.2,11.4,0.2805,,,0.4065
+55,Water Utilities,1.0,0.0,0.0,30.6,0.0,0.0,,,,
+60,Data Center REITs,2.0,1.0,0.6124,173.4,4.4,10.1,0.4416,,,0.4903
+60,Health Care REITs,3.0,0.0,0.0,259.8,0.0,0.0,,,,
+60,Hotel & Resort REITs,2.0,1.0,0.3858,43.2,1.7,6.2,0.2731,,,0.4568
+60,Industrial REITs,1.0,0.0,0.0,129.0,0.0,0.0,,,,
+60,Multi-Family Residential REITs,5.0,0.0,0.0,110.2,0.0,0.0,,,,
+60,Office REITs,1.0,0.0,0.0,11.3,0.0,0.0,,,,
+60,Other Specialized REITs,1.0,1.0,1.0,34.4,2.6,7.8,0.3384,,,0.4239
+60,Real Estate Services,2.0,1.0,0.7569,53.2,2.9,44.4,0.0656,,,0.2929
+60,Retail REITs,5.0,1.0,0.4655,181.7,5.1,7.2,0.7173,,,0.3606
+60,Self-Storage REITs,2.0,1.0,0.3533,98.2,2.3,0.1,16.4805,0.4,0.1579,0.3274
+60,Single-Family Residential REITs,1.0,0.0,0.0,16.4,0.0,0.0,,,,
+60,Telecom Tower REITs,3.0,3.0,1.0,153.9,11.3,1.9,5.9902,,,0.2731
+60,Timber REITs,1.0,1.0,1.0,13.9,1.3,7.0,0.1905,,,0.3841

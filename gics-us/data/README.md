@@ -143,3 +143,22 @@ python3 data/scripts/verify/verify_oneoff.py # 22 项断言（税率自洽、符
 ```
 
 **规则**：`basis=level` 才进剔除后同比；`delta`（同比差额）只作说明。任何一侧有 `undisclosed` 行时，结果是边界值，报告必须写出未量化项。
+
+## EBITDA 与折旧强度（第 28 轮新增，部分可用）
+
+| 文件 | 内容 |
+| --- | --- |
+| `company-ebitda.csv` | 公司级：`da_ttm` / `capex_ttm` / `operating_income_ttm` / `ebitda_ttm` / `ebitda_margin` / `da_to_ebitda` / `da_ttm_src` |
+| `ebitda-snapshot.csv` | 板块级：EBITDA、利润率、capex/EBITDA、D&A/EBITDA、**覆盖率** |
+| `ebitda-subindustry.csv` | 子行业级（同上，引用前必须先看 `coverage_mcap`） |
+
+```bash
+python3 data/scripts/pull_frames.py --only da,capex --start 2024Q4 --end 2026Q3 --merge  # 季度帧
+python3 data/scripts/pull_frames.py --only da,capex --periods 2024,2025 --merge           # 年度帧（补 Q4 用）
+python3 data/scripts/build_ebitda.py            # 重建三张表
+python3 data/scripts/verify/verify_ebitda.py    # 12 项断言（含覆盖率）
+```
+
+**覆盖率的现实**：500 家里 D&A TTM 只有 **179** 家、EBITDA **145** 家、capex **16** 家——D&A 在 10-Q 里经常不单列季度值。
+所以 ①只有覆盖率 ≥50% 市值且公司数 ≥3 的 **20 个**子行业能引用 EBITDA；②覆盖率 <20% 的 **37 个**子行业禁止给 EBITDA/EV/EBITDA；③capex 列不用于结论。
+`Telecom Tower REITs` 的 EBITDA 利润率 599% 是口径错误（营业利润含处置收益），禁止引用。
