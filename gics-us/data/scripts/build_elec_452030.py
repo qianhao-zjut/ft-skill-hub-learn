@@ -260,7 +260,7 @@ def main():
     recs["JBL"]["core_oi_25_usd"] += (rst_q[1] + div_q[1]) * 1e6
     recs["JBL"]["oneoff_note"] = "核心OI加回重组(9M vs 37M差分9 vs 37百万)与剥离损失差分(0 vs 98百万)；上年Q4剥离损失98百万压低基数"
 
-    # Cross-check repo labels: NI26/NI25 match repo for all except JBL (missing 26Q3 & mislabeled 25Q3=146M)
+    # Cross-check repo labels: after R42 governance NI26/NI25 match filings for ALL 11 (JBL fixed in main table too)
     q_lookup = q.set_index(["symbol", "quarter"])
     rows = []
     for p in sub.itertuples():
@@ -270,18 +270,13 @@ def main():
         ni_repo_25 = q_lookup.loc[(sym, "2025Q3"), "net_income"] if (sym, "2025Q3") in q_lookup.index else float("nan")
         rev_repo_26 = q_lookup.loc[(sym, "2026Q3"), "revenue"] if (sym, "2026Q3") in q_lookup.index else float("nan")
         rev_repo_25 = q_lookup.loc[(sym, "2025Q3"), "revenue"] if (sym, "2025Q3") in q_lookup.index else float("nan")
-        if sym != "JBL":
-            assert abs(ni_repo_26 - d["ni_26_usd"]) < 1e6, (sym, ni_repo_26, d["ni_26_usd"])
-            assert abs(ni_repo_25 - d["ni_25_usd"]) < 1e6, (sym, ni_repo_25, d["ni_25_usd"])
-        if sym not in ("JBL", "KEYS"):
-            assert abs(rev_repo_26 - d["rev_26_usd"]) < 1e6, (sym, rev_repo_26, d["rev_26_usd"])
-            assert abs(rev_repo_25 - d["rev_25_usd"]) < 1e6, (sym, rev_repo_25, d["rev_25_usd"])
-        if sym == "KEYS":
-            # KEYS repo NI matches FY-9M diff; KEYS repo rev is NaN
-            assert pd.isna(rev_repo_26) and pd.isna(rev_repo_25)
+        assert abs(ni_repo_26 - d["ni_26_usd"]) < 1e6, (sym, ni_repo_26, d["ni_26_usd"])
+        assert abs(ni_repo_25 - d["ni_25_usd"]) < 1e6, (sym, ni_repo_25, d["ni_25_usd"])
+        assert abs(rev_repo_26 - d["rev_26_usd"]) < 1e6, (sym, rev_repo_26, d["rev_26_usd"])
+        assert abs(rev_repo_25 - d["rev_25_usd"]) < 1e6, (sym, rev_repo_25, d["rev_25_usd"])
         if sym == "JBL":
-            assert ni_repo_25 == 146e6 and pd.isna(ni_repo_26)
-            # JBL TTM must equal FY26 归母净利 (1,042M)
+            # JBL main table repaired in R42; TTM equals FY26 归母净利 (1,042M) via regular sec_4q
+            assert ni_repo_25 == 218e6 and ni_repo_26 == 398e6
             assert abs(p.net_income_ttm - 1042e6) < 1.0
         if sym == "TEL":
             assert abs(p.net_income_ttm - 3253e6) < 1.0

@@ -71,8 +71,8 @@ for code, ename in [("45203010", "Electronic Equipment & Instruments"), ("452030
     check(f"{ename} 快照净利同比与仓库配对一致", abs(ni_pair - srow.ni_yoy_q3) < 1e-6, (ni_pair, srow.ni_yoy_q3))
     pv = g[g.repo_rev_25q3_usd.notna() & g.repo_rev_26q3_usd.notna()]
     rev_pair = (pv.repo_rev_26q3_usd.sum() / pv.repo_rev_25q3_usd.sum() - 1)
-    exp_rp = {"Electronic Equipment & Instruments": 12.17, "Electronic Components": 46.98,
-              "Electronic Manufacturing Services": 19.48, "Technology Distributors": 17.73}[ename]
+    exp_rp = {"Electronic Equipment & Instruments": 18.56, "Electronic Components": 46.98,
+              "Electronic Manufacturing Services": 23.30, "Technology Distributors": 17.73}[ename]
     check(f"{ename} 营收仓库配对同比为 {exp_rp}% 且正文含", round(rev_pair * 100, 2) == exp_rp and f"+{rev_pair*100:.2f}%" in REPORT, rev_pair)
 
 # Full-window exact numbers from SEC originals (millions -> USD)
@@ -91,11 +91,11 @@ for sym in exact_rev26:
 
 # 3. Repo label anomalies for JBL & KEYS documented by raw XBRL interval
 jbl_q = q[q.symbol == "JBL"].set_index("quarter")
-check("JBL 仓库25Q3/25Q4重复且缺26Q3行", jbl_q.loc["2025Q3", "net_income"] == 146e6 and jbl_q.loc["2025Q4", "net_income"] == 146e6 and ("2026Q3" not in jbl_q.index))
+check("R42后主表JBL标签已修复：25Q3=2.18亿(真FY25Q4)、25Q4=1.46亿(FY26Q1)、26Q3=3.98亿(FY26Q4)且互不重复", jbl_q.loc["2025Q3", "net_income"] == 218e6 and jbl_q.loc["2025Q4", "net_income"] == 146e6 and jbl_q.loc["2026Q3", "net_income"] == 398e6)
 j = json.load(gzip.open(DATA / "raw/sec/898293_NetIncomeLoss.json.gz", "rt"))
 vals = [x for x in j["units"]["USD"] if x["val"] == 146000000 and x.get("start") == "2025-09-01" and x.get("end") == "2025-11-30"]
 check("XBRL 证明146M区间为2025-09-01~11-30(FY26Q1)", len(vals) >= 1)
-check("JBL TTM = FY26 归母净利 10.42 亿", abs(pm.loc["JBL", "net_income_ttm"] - 1042e6) < 1.0 and pm.loc["JBL", "ttm_src"] == "sec_4q_16w_chain")
+check("JBL TTM = FY26 归母净利 10.42 亿且归位标准 sec_4q", abs(pm.loc["JBL", "net_income_ttm"] - 1042e6) < 1.0 and pm.loc["JBL", "ttm_src"] == "sec_4q")
 
 # 4. Full-window aggregate YoY and core OI
 for ename, exp_rev, exp_ni, exp_core in [
@@ -117,11 +117,9 @@ all_c = (t.core_oi_26_usd.sum() / t.core_oi_25_usd.sum() - 1) * 100
 check("11家全窗口同比 28.32/50.90/49.13 与正文一致",
       (round(all_r, 2), round(all_n, 2), round(all_c, 2)) == (28.32, 50.90, 49.13) and "+28.32%" in REPORT and "+50.90%" in REPORT and "+49.13%" in REPORT)
 pr_all = t[t.repo_ni_25q3_usd.notna() & t.repo_ni_26q3_usd.notna()]
-check("11家仓库配对10家净利同比49.17%", round((pr_all.repo_ni_26q3_usd.sum() / pr_all.repo_ni_25q3_usd.sum() - 1) * 100, 2) == 49.17 and "+49.17%" in REPORT)
+check("R42后11家仓库净利全配对同比50.90%（原10家病灶49.17%已消除）", len(pr_all) == 11 and round((pr_all.repo_ni_26q3_usd.sum() / pr_all.repo_ni_25q3_usd.sum() - 1) * 100, 2) == 50.90)
 ems = t[t.gics_sub_industry == "Electronic Manufacturing Services"]
-wrong_y = (ems.repo_ni_26q3_usd.dropna().sum() / ems.repo_ni_25q3_usd.sum() - 1) * 100
-check("EMS 混配错误分母得 +15.38% 警示值", round(wrong_y, 2) == 15.38 and "15.38%" in REPORT)
-
+check("R42后EMS仓库净利配对与全窗口一致44.54%（原混配15.38%病灶已消除）", round((ems.repo_ni_26q3_usd.sum() / ems.repo_ni_25q3_usd.sum() - 1) * 100, 2) == 44.54 and "44.54%" in REPORT)
 # 5. Layered PEs
 def sub(g):
     return g.mcap_usd.sum() / g.ni_ttm_usd.sum()

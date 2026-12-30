@@ -29,25 +29,49 @@ def check(name, cond, detail=""):
 
 
 src_cnt = p.ttm_src.value_counts().to_dict()
-check("ttm_src 构成 484/7/9", src_cnt == {"sec_4q": 484, "sec_4q_16w_chain": 7, "unavailable": 9}, str(src_cnt))
+check("ttm_src 构成 486/5/9（R42归季修正：JBL/FDS 归位 sec_4q）", src_cnt == {"sec_4q": 486, "sec_4q_16w_chain": 5, "unavailable": 9}, str(src_cnt))
 normal = p[p.ttm_src != "unavailable"]
 check("非 unavailable 行 ttm_gap 全为 3 且 TTM 非空",
       bool((normal.ttm_gap == 3).all() and normal.net_income_ttm.notna().all()))
 
 exp_chain = {
     "COST": ("2025-11-24~2026-11-22", 9.739e9),
-    "PEP": ("2025-09-07~2026-09-05", 10.896e9),
+    "PEP": ("2025-09-06~2026-09-05", 10.896e9),
     "AZO": ("2025-11-23~2026-11-21", 2.657714e9),
     "KR": ("2025-11-08~2026-11-07", 3.067e9),
-    "JBL": ("2025-09-01~2026-08-31", 1.042e9),
-    "DPZ": ("2025-09-08~2026-09-06", 0.609383e9),
-    "FDS": ("2025-09-01~2026-08-31", 0.533481e9),
+    "DPZ": ("2025-09-07~2026-09-06", 0.609383e9),
 }
 for sym, (win, val) in exp_chain.items():
     r = p[p.symbol == sym].iloc[0]
     check(f"{sym} 16周区间链 TTM 重拼", r.ttm_src == "sec_4q_16w_chain" and r.ttm_window == win
           and abs(r.net_income_ttm / val - 1) < 0.003,
           f"{r.ttm_window}, NI={r.net_income_ttm/1e8:.2f}亿, 自算PE={r.mcap/r.net_income_ttm:.2f}")
+
+# JBL / FDS 在第 42 轮标签治理后恢复标准季度格点（sec_4q），TTM 数值不变
+for sym, val in [("JBL", 1.042e9), ("FDS", 0.533481e9)]:
+    r = p[p.symbol == sym].iloc[0]
+    check(f"{sym} 归位标准季度 sec_4q 且 TTM 不变", r.ttm_src == "sec_4q" and abs(r.net_income_ttm / val - 1) < 1e-6,
+          f"src={r.ttm_src}, NI={r.net_income_ttm/1e8:.4f}亿")
+import importlib.util
+spec = importlib.util.spec_from_file_location("bt_mod", D / "scripts/build_tables.py")
+bt_mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bt_mod)
+import contextlib, io
+with contextlib.redirect_stdout(io.StringIO()):
+    _df0, _, _, _ = bt_mod.load()
+    _, wide_b = bt_mod.add_financials(_df0)
+sec_iv = {(int(r.cik), r.quarter): r.ni_iv_end for r in wide_b.itertuples()}
+# 以主表实际采用的 net_income 行区间为准：按 net_income_ttm 反验最近连续 4 季
+import math
+n_iv_checked = 0
+for r in p[p.ttm_src == "sec_4q"].itertuples():
+    g = wide_b[(wide_b.cik == r.cik) & wide_b.net_income.notna()].sort_values("quarter").tail(4)
+    ends = sorted(pd.Timestamp(e) for e in g.ni_iv_end)
+    ed = [(ends[i] - ends[i-1]).days for i in range(1, 4)]
+    assert all(75 <= d <= 118 for d in ed), (r.symbol, ed)
+    assert abs(g.net_income.sum() - r.net_income_ttm) < 1.0, (r.symbol, g.net_income.sum(), r.net_income_ttm)
+    n_iv_checked += 1
+check(f"全部 {n_iv_checked} 家 sec_4q TTM 区间与 panel 加总精确一致且截止日间隔 75–118 天", n_iv_checked == 486, str(n_iv_checked))
 
 # 独立交叉验证：COST/PEP/DPZ 自算 PE 与富途 pe_ttm 偏差 <3%
 for sym in ("COST", "PEP", "DPZ"):
@@ -90,7 +114,7 @@ syy = p[p.symbol == "SYY"].iloc[0]
 check("SYY 财务主键保留实际申报主体 CIK 96021", int(syy.cik) == 96021 and int(cons[cons.symbol == "SYY"].iloc[0].cik) == 96021
       and not (p.cik == 2134688).any(), f"panel cik={syy.cik}, ttm={syy.net_income_ttm/1e8:.2f}亿")
 
-exp_spe = {"15": 24.87, "20": 27.06, "25": 28.93, "30": 29.69, "35": 34.77, "50": 17.30}
+exp_spe = {"15": 24.87, "20": 27.07, "25": 28.82, "30": 29.78, "35": 34.77, "45": 25.15, "50": 17.30}
 for code, val in exp_spe.items():
     got = round(float(s[s.sector_code == code].iloc[0].pe_ttm), 2)
     check(f"板块 {code} 快照 PE={val}", abs(got - val) <= 0.005, f"got={got}")

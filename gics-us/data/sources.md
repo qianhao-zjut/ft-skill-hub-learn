@@ -219,3 +219,13 @@ GICS 子行业代码以 MSCI 2026 GICS Methodology 官方结构核实：`1010203
 | TEL FY26 Q3 10-Q（截至 6/26，取 9M 列做差分） | 2026-06-26 | 单位百万美元：9M26 / 9M25 营收 **14,573 / 12,513**，OI **2,898 / 2,295**，税前 **2,874 / 2,307**，所得税 **520 / 1,128**，净利 **2,353 / 1,179**。据此差分 FY26 Q4 营收 **5,312**（上年 **4,749**，+11.86%）、OI **1,093**（上年 **916**，+19.32%）、净利 **900**（上年 **663**，+35.75%），与仓库 `2026Q3` 及 `2025Q3` 面板值分毫不差 | https://www.sec.gov/Archives/edgar/data/1385157/000110465926086509/tel-20260626x10q.htm |
 | 中美对照：JBL `NetIncomeLoss` XBRL 原始事实本地缓存 `data/raw/sec/898293_NetIncomeLoss.json.gz` | 2025-09-01 ~ 2025-11-30 | 1.46 亿美元（146,000,000）净利事实原始区间为 91 天的 **FY26 Q1**，被仓库季度表贴标为 `2025Q3`（并重复出现在 `2025Q4`）；真实 FY25 Q4 归母净利由 10-K 与 10-Q 差分为 2.18 亿美元 | 本地相对路径（SEC companyconcept 原始事实缓存，非外部 URL） |
 | 中美对照：`gics-china/data/2025-2026-a-share-single-quarter-industries.csv` 与 `...-company.csv`（申万二级 `元件`、`消费电子`、`其他电子Ⅱ`、`光学光电子` 及 `半导体`） | 2026Q3 / TTM | 元件 66 家（全配对）营收 +61.53%、净利 +151.20%、TTM PE 26.9 倍、亏损 5/66（沪电 +90.02%、生益 +78.76%）；消费电子 96 家营收 +33.78%/净利 +17.80%、TTM PE 22.9 倍；其他电子Ⅱ 33 家营收 +163.61%/净利 +152.30%、TTM PE 21.5 倍（香农芯创/中电港存储分销驱动）；光学光电子 94 家营收 −4.34%/净利 −98.45%；半导体 191 家营收 +85.72%（长鑫科技等存储拉动） | 本地相对路径 `../gics-china/data/...`（非 URL） |
+
+
+## 十四、第 42 轮季度标签序列治理来源与算法验证（2026-12-30）
+
+| 来源 / 数据集 | 本地文件与用途 | 核验结论 |
+| --- | --- | --- |
+| SEC XBRL companyconcept 原生 JSON（500 家本地缓存） | `data/raw/sec/{cik}_{tag}.json.gz` 中 `units.USD` 的 `start`、`end`、`days`、`val`、`form`、`filed`、`frame`、`fy`、`fp` 字段 | 用 64,689 条带原生 `frame=CYyyyyQn` 的记录反推并交叉验证 SEC 归季窗口偏移（Q1 -42~42 / Q2 -38~45 / Q3 -37~41 / Q4 -42~42 天，锚点 3/31、6/30、9/30、12/31）；原生打帧行匹配率 100%，窗口外间隙记录原生 `frame=None`（例：KR 截至 2025-08-16 财季无 frame、COST 截至 2026-02-15 财季无 frame、KR/COST 财季无原生 frame；另查明 KEYS 营收缺失系主营收标签缓存缺 10-K 年度值，补抓 SEC `Revenues` 标签 JSON 后补齐 10-K 差分）。SEC API 基础地址 `https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{tag}.json`（请求须带 UA，本轮治理纯离线读取缓存，零新增网络下载）。 |
+| SEC Frames 季度表 | `data/raw/sec_frames_quarterly.csv`（514,260 行，含 `FY2024`/`FY2025` 年度行） | 其 `CYyyyyQn` 标签与上述窗口规则 100% 一致；证实 2/15–16、8/16、10/31 等截止日落入 SEC 不留 frame 的间隙带。`build_tables.py` 合并时已过滤非 `YYYYQn` 行防止年度值混入季度宽表。 |
+| 10-K/10-Q 与历史补缺记录 | 本地 HTML 补缺缓存与旧 `sec_quarterly.csv` 中的 `inline_10q`（10-Q inline XBRL）/`filing_q4_fill`/`filing_3m_fill` 及手工 8-K 3M 行 | `relabel_sec_quarterly.py` 全量离线重建时保留全部未被 `companyconcept` 标准格点覆盖的历史手工/补缺行，并保留 `form` 白名单过滤；幂等验证连续两次 sha256 相同。 |
+| 第 36 轮区间链产物与历史 PE 分位文件 | `clean_sec_ttm_chain`（`build_tables.py` 内）与 `sector-pe-percentile*.csv`、`sector-pe-history*.csv` | 主表重算后 16 周区间链由 7 家减至 5 家（COST/PEP/AZO/KR/DPZ），JBL/FDS 归位 `sec_4q`；因覆盖率标准差 0.03 门槛在直接重跑时会把必需消费分位从 87.5% 人为跳至 100%，本轮冻结已发布历史分位/历史序列 4 张 CSV，仅修复 `build_pe_history.py` 代码防未来错位。 |

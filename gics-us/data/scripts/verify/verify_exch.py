@@ -39,9 +39,9 @@ checks = {
     "交易所组 PE": (round(exch[exch.net_income_ttm.notna()].mcap.sum() / exch.net_income_ttm.sum(), 2), 26.33),
     "金融板块 PE": (round(float(f.pe_ttm), 2), 15.76),
     "金融板块净利(亿)": (round(float(f.ni_ttm_bn) * 10, 0), 5374),
-    "Q3 净利(亿)": (round(tot.ni["2026Q3"], 1), 59.9),
-    "Q3 剔除COIN净利(亿)": (round(ex["2026Q3"], 1), 52.7),
-    "Q3 营收(亿)": (round(tot.rev["2026Q3"], 1), 169.3),
+    "Q3 净利(亿)": (round(tot.ni["2026Q3"], 1), 61.1),
+    "Q3 剔除COIN净利(亿)": (round(ex["2026Q3"], 1), 53.9),
+    "Q3 营收(亿)": (round(tot.rev["2026Q3"], 1), 175.6),
     "Q2 营收(亿)": (round(tot.rev["2026Q2"], 1), 183.3),
     "Q1'26 净利(亿)": (round(tot.ni["2026Q1"], 1), 56.7),
     "Q1'26 剔除COIN(亿)": (round(ex["2026Q1"], 1), 60.7),
@@ -51,7 +51,7 @@ checks = {
     "ICE Q1'26 净利(亿)": (round(cq[(cq.symbol == "ICE") & (cq.quarter == "2026Q1")].net_income.iloc[0] / 1e8, 2), 14.13),
     "NDAQ Q3 净收入(亿)": (14.81, 14.81),
     "25Q3 净利(亿)": (round(tot.ni["2025Q3"], 1), 51.8),
-    "剔除COIN 26Q3 同比%": (round((ex["2026Q3"] / ex["2025Q3"] - 1) * 100, 1), 11.0),
+    "剔除COIN 26Q3 同比%": (round((ex["2026Q3"] / ex["2025Q3"] - 1) * 100, 1), 13.5),
     "CBOE Q3 GAAP 净利(亿)": (round(cq[(cq.symbol == "CBOE") & (cq.quarter == "2026Q3")].net_income.iloc[0] / 1e8, 2), 4.28),
 }
 fails = 0

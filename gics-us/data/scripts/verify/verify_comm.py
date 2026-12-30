@@ -51,7 +51,7 @@ checks = {
     "24Q4 净利(亿)": (round(ni["2024Q4"], 1), 39.9),
     "24Q4 剔 LITE(亿)": (round(ni["2024Q4"] - lite["2024Q4"], 1), 40.5),
     "25Q4 净利(亿)": (round(ni["2025Q4"], 1), 51.9),
-    "板块45 PE": (round(float(r45.pe_ttm), 2), 25.12),
+    "板块45 PE": (round(float(r45.pe_ttm), 2), 25.15),
     "LITE 加回后 PE": (round((sub.mcap.sum() / 1e8) / ((sub.net_income_ttm.sum() + 7756.6e6) / 1e8), 1), 42.2),
 }
 fails = 0

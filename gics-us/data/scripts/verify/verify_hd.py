@@ -16,7 +16,7 @@ checks = {
     "7家家数": (len(g), 7),
     "7家市值(亿)": (round(g.mcap.sum() / 1e8, 0), 1887),
     "7家 PE": (round(g[g.net_income_ttm.notna()].mcap.sum() / g.net_income_ttm.sum(), 2), 17.81),
-    "7家TTM净利(亿)": (round(g.net_income_ttm.sum() / 1e8, 0), 106),
+    "7家TTM净利(亿)": (round(g.net_income_ttm.sum() / 1e8, 0), 109),
     "占可选消费%": (round(g.mcap.sum() / cd.mcap.sum() * 100, 1), 2.7),
     "建商家数": (len(hb), 4),
     "建商市值(亿)": (round(hb.mcap.sum() / 1e8, 0), 840),

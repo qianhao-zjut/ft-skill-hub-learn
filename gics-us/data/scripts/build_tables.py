@@ -183,6 +183,8 @@ def add_financials(df: pd.DataFrame) -> pd.DataFrame:
               "RegulatedAndUnregulatedOperatingRevenue": 4}
 
     fr = pd.read_csv(RAW / "sec_frames_quarterly.csv")
+    # 只保留标准季度格点标签（排除 frames 文件中的 FY2024/FY2025 年度行，防止污染 TTM tail(4)）
+    fr = fr[fr["quarter"].astype(str).str.match(r"^\d{4}Q[1-4]$")]
     fr = fr[fr["cik"].isin(set(df["cik"]))]
     fr["p"] = fr["tag"].map({**prio_n, **prio_r, "OperatingIncomeLoss": 0}).fillna(9)
     fr = fr.sort_values(["cik", "concept", "quarter", "p", "filed"])
@@ -192,7 +194,15 @@ def add_financials(df: pd.DataFrame) -> pd.DataFrame:
     wide.columns.name = None
 
     sec = pd.read_csv(RAW / "sec_quarterly.csv")
-    sec = sec.sort_values("filed").drop_duplicates(["cik", "concept", "quarter"], keep="last")
+    # 只保留标准季度标签（排除 UNMAPPED 间隙财季行与任何非 YYYYQn 标签，防同一区间跨标签重复合并）
+    sec = sec[sec["quarter"].astype(str).str.match(r"^\d{4}Q[1-4]$")]
+    sec = sec.sort_values(["derived", "filed"])  # derived 已按字典序; 上游 relabel/pull_sec 已按优先级去重
+    # 保证同一 (cik, concept, quarter) 只取 derived 优先级最高且 filed 最新的行
+    dprio = {"reported_quarter": 0, "inline_10q": 0, "filing_3m_fill": 0,
+             "annual_minus_9m": 1, "filing_q4_fill": 1, "ytd_diff": 2}
+    sec["_dp"] = sec["derived"].map(dprio).fillna(3)
+    sec = sec.sort_values(["_dp", "filed"], ascending=[True, False]).drop_duplicates(
+        ["cik", "concept", "quarter"], keep="first").drop(columns=["_dp"])
     alt = sec.pivot_table(index=["cik", "quarter"], columns="concept",
                           values="val", aggfunc="last").reset_index()
     alt.columns.name = None
@@ -208,6 +218,20 @@ def add_financials(df: pd.DataFrame) -> pd.DataFrame:
             wide = wide.drop(columns=[f"{c}_alt"])
     wide = wide.dropna(subset=["cik"]).sort_values(["cik", "quarter"])
 
+    # 记录 net_income 实际采用的底层 (start, end) 区间（直接用上面已按相同规则去重、且与 wide 选值一致的 fr / sec 原表），
+    # 用于 TTM 真实区间首尾连续护栏（防止“标签连续 ttm_gap==3 但区间重复/断裂”，如 FDX 中间断 31 天）。
+    f_iv_map = {(int(r.cik), r.quarter): (r.start, r.end)
+                for r in fr[fr["concept"] == "net_income"].itertuples() if pd.notna(r.val)}
+    s_iv_map = {(int(r.cik), r.quarter): (r.start, r.end)
+                for r in sec[sec["concept"] == "net_income"].itertuples()}
+    ivs_s, ivs_e = [], []
+    for r in wide.itertuples():
+        k = (int(r.cik), r.quarter)
+        st, en = f_iv_map[k] if k in f_iv_map else s_iv_map.get(k, (None, None))
+        ivs_s.append(st); ivs_e.append(en)
+    wide["ni_iv_start"] = ivs_s
+    wide["ni_iv_end"] = ivs_e
+
     # TTM：按公司取"最近四个已披露季度"求和（不跨公司插补）；
     # ttm_gap 记录这四季度在日历上跨了几个季度（3=连续，>3 表示中间有缺口）
     qnum = {"Q1": 0, "Q2": 1, "Q3": 2, "Q4": 3}
@@ -218,6 +242,16 @@ def add_financials(df: pd.DataFrame) -> pd.DataFrame:
             continue
         last4 = g.tail(4)
         qs = [int(x[:4]) * 4 + qnum[x[-2:]] for x in last4["quarter"]]
+        # 真实区间连续性检查（用相邻季度截止日 end 间隔，兼容 inline_10q 缺 start 列的行）：
+        # 相邻季末差须在 75–118 天（同一区间重复占两个标签时差≈0 天；中间断一季差≈180 天），首尾跨度 260–370 天。
+        end_strs = [e for e in last4["ni_iv_end"] if isinstance(e, str) and e]
+        if len(end_strs) == 4:
+            ends = sorted(pd.Timestamp(e) for e in end_strs)
+            ediffs = [(ends[i] - ends[i - 1]).days for i in range(1, 4)]
+            espan = (ends[-1] - ends[0]).days
+            iv_ok = all(75 <= d <= 118 for d in ediffs) and (260 <= espan <= 370)
+        else:
+            iv_ok = False
         ttm_rows.append({"cik": cik, "quarter": last4["quarter"].iloc[-1],
                          "net_income_ttm": last4["net_income"].sum(),
                          "revenue_ttm": (last4["revenue"].sum()
@@ -225,12 +259,11 @@ def add_financials(df: pd.DataFrame) -> pd.DataFrame:
                          "operating_income_ttm": (last4["operating_income"].sum()
                                                   if last4["operating_income"].notna().all()
                                                   else np.nan),
-                         "ttm_gap": qs[-1] - qs[0]})
+                         "ttm_gap": qs[-1] - qs[0], "ttm_iv_ok": iv_ok})
     ttm = pd.DataFrame(ttm_rows)
     df = df.merge(wide, on="cik", how="left")
     df = df.merge(ttm.rename(columns={"quarter": "ttm_end"}), on="cik", how="left")
     return df, wide
-
 
 def main() -> int:
     df, snap, cons, spy = load()
@@ -245,7 +278,7 @@ def main() -> int:
             if qq not in tbl:
                 tbl[qq] = np.nan
     ttm = df[["cik", "net_income_ttm", "revenue_ttm", "operating_income_ttm",
-              "ttm_end", "ttm_gap"]].drop_duplicates("cik")
+              "ttm_end", "ttm_gap", "ttm_iv_ok"]].drop_duplicates("cik")
 
     cur = base.sort_values("weight", ascending=False).drop_duplicates("cik", keep="first")
     cur = cur.merge(ttm, on="cik", how="left")
@@ -265,6 +298,7 @@ def main() -> int:
     ni_vals = []
     for _, r in cur.iterrows():
         good = (pd.notna(r["net_income_ttm"]) and r["ttm_gap"] == 3
+                and bool(r.get("ttm_iv_ok", True))
                 and isinstance(r["ttm_end"], str) and r["ttm_end"] >= "2026Q3")
         if good:
             ttm_src.append("sec_4q")

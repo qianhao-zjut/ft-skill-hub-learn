@@ -35,10 +35,20 @@ QIDX = {q: i for i, q in enumerate(QS)}
 
 
 def load_ni() -> pd.DataFrame:
+    # R42: 只使用标准 YYYYQn 季度格点，排除 sec_frames_quarterly.csv 中 FY2024/FY2025 年度行与 sec_quarterly 的 UNMAPPED 间隙财季；
+    # 同一 (cik, quarter) 按 derived 优先级去重并取 filed 最新，避免旧 quarter_of 错标与 ytd_diff 覆盖 reported_quarter。
+    # 注：按方法论决策，已发布的 sector-pe-history*.csv / sector-pe-percentile*.csv 冻结于第 36 轮口径，本函数修复用于后续显式重建防错。
     fr = pd.read_csv(os.path.join(RAW, "sec_frames_quarterly.csv"))
-    fr = fr[fr.concept == "net_income"][["cik", "quarter", "val"]].assign(prio=0)
+    fr = fr[fr.concept == "net_income"]
+    fr = fr[fr["quarter"].astype(str).str.match(r"^\d{4}Q[1-4]$")]
+    fr["p"] = fr["tag"].map({"NetIncomeLoss": 0, "ProfitLoss": 1}).fillna(9)
+    fr = fr.sort_values(["p", "filed"]).drop_duplicates(["cik", "quarter"], keep="last")[["cik", "quarter", "val"]].assign(prio=0)
     cc = pd.read_csv(os.path.join(RAW, "sec_quarterly.csv"))
-    cc = cc[cc.concept == "net_income"][["cik", "quarter", "val"]].assign(prio=1)
+    cc = cc[(cc.concept == "net_income") & cc["quarter"].astype(str).str.match(r"^\d{4}Q[1-4]$")].copy()
+    dprio = {"reported_quarter": 0, "inline_10q": 0, "filing_3m_fill": 0,
+             "annual_minus_9m": 1, "filing_q4_fill": 1, "ytd_diff": 2}
+    cc["_dp"] = cc["derived"].map(dprio).fillna(3)
+    cc = cc.sort_values(["_dp", "filed"], ascending=[True, False]).drop_duplicates(["cik", "quarter"], keep="first")[["cik", "quarter", "val"]].assign(prio=1)
     df = pd.concat([fr, cc], ignore_index=True).dropna(subset=["val"])
     df = df.sort_values("prio").drop_duplicates(["cik", "quarter"], keep="first")
     return df.pivot(index="cik", columns="quarter", values="val")

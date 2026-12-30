@@ -70,7 +70,7 @@ checks = {
     "AMZN 剔上年重估后 Q3 同比%": (round((ni.loc["AMZN", "2026Q3"] / (ni.loc["AMZN", "2025Q3"] - 95 * 0.79) - 1) * 100, 0), 51),
     "板块剔重估后 PE": (round((sector_mcap / 1e8) / (sector_ni / 1e8 - GAIN_PRETAX * 0.79), 1), 37.3),
     "板块 Q2 净利(亿)": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].net_income_bn.iloc[0] * 10, 0), 939),
-    "板块 Q2 净利同比%": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].ni_yoy.iloc[0] * 100, 0), 105),
+    "板块 Q2 净利同比%": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].ni_yoy.iloc[0] * 100, 0), 109),
     # 可比组
     "其余16家零售 市值(亿)": (round(retail_others.mcap.sum() / 1e8, 0), 10507),
     "其余16家零售 PE": (round(retail_others[retail_others.net_income_ttm.notna()].mcap.sum() / retail_others.net_income_ttm.sum(), 2), 20.94),

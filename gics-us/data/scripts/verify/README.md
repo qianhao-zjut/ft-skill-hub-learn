@@ -33,11 +33,12 @@ python3 data/scripts/verify/verify_hw.py   # 452020 技术硬件
 | `verify_bio.py` | 352010 生物科技 |
 | `verify_msh.py` | 40201030 多行业控股（伯克希尔） |
 | `verify_synth.py` | 跨板块综述「现金流确定性」 |
-| `verify_ttm.py` | **第 36 轮专项**：TTM 来源构成 484/7/9、7 家 16 周财季区间链、9 家 unavailable 剔除与覆盖分子一致、SYY CIK 96021 |
+| `verify_ttm.py` | **第 36/42 轮专项**：TTM 来源构成 486/5/9（R42 JBL/FDS 归位 `sec_4q`）、5 家 16 周财季区间链重拼 + 486 家 TTM 原始区间与加总精确一致、9 家 unavailable 剔除与覆盖分子一致、SYY CIK 96021 |
+| `verify_quarter_labels.py` | **第 42 轮季度标签治理专项**：`sec_quarterly` 标准标签唯一性/原生 frame 一致性/`UNMAPPED` 间隙保留、JBL 8 季连续序列修复、COST/AZO 真实 16 周差分入 Q3 格点、MU 最新 TTM 1,269.40 亿与 25Q3 去重、11 家 TTM 修正精确值、486 家 `sec_4q` 区间连续护栏与加总复算、全部子行业 `ni_yoy_q3` 配对精算、历史 PE 分位冻结锚与报告正文一致性（FAIL 退出码 1） |
 | `verify_reit_ffo.py` | **第 37 轮专项**：REIT 真 FFO 26/29 覆盖（94.75% 市值）、双路径互验与护栏、纯 Nareit/回退 basis、P/FFO 22.01、零售真 P/FFO 15.32（硬断言 FAIL 退出码 1） |
 | `verify_med_eq.py` | **第 37 轮专项**：351010 设备 16 家/耗材 3 家 PE、8 季序列、MDT MiniMed 19.83 亿与 ISRG 4.50 亿诉讼原文常量调整、ABT Exact Sciences 拖累（硬断言 FAIL 退出码 1） |
 | `verify_midstream_ev.py` | **第 38 轮专项**：中游 5/5 Adj 与 GAAP EBITDA 覆盖、NCI 匹配 EV 口径、三路径 Adj EBITDA 互验全 0、整体 EV/Adj EBITDA 12.95、WMB 3.80x/KMI LTM 交叉锚、非中游 D&A 175 家零外溢（硬断言 FAIL 退出码 1） |
-| `verify_it_services.py` | **第 39 轮专项**：451020 七家 TTM/PE 分层（整体 19.88、咨询 19.15/剔 IBM 14.52、互联网 27.54）、三口径调整同比（39.28%→15.05%→EBT +5.51%）、8 季序列逐季比对、ACN 差分与正常化 PE、A 股申万 IT服务Ⅱ 外部对账（硬断言 FAIL 退出码 1） |
+| `verify_it_services.py` | **第 39 轮专项**：451020 七家 TTM/PE 分层（R42 后整体 19.70、咨询 18.96/剔 IBM 14.25、互联网 27.54；ACN TTM 滚入 11/30 季 85.95 亿但 FY26 年报锚断言保留）、三口径调整同比（39.28%→15.05%→EBT +5.51%）、8 季序列逐季比对、ACN 差分与正常化 PE、A 股申万 IT服务Ⅱ 外部对账（硬断言 FAIL 退出码 1） |
 | `verify_elec_452030.py` | **第 41 轮专项**：`452030` 11 家整体 PE 29.66 与子行业 PE（37.23/24.99/23.55/21.36）同快照一致，快照配对同比与仓库 `company-quarterly` 严格同源，JBL XBRL 原始区间证明 1.46 亿属 `2025-09-01~11-30`（FY26 Q1）而非上年 Q4、KEYS 10-K 差分补 Q4 营收（补后仪器营收同比 +18.56%、EMS 净利同比 +44.54%），ROP Indicor 10.587 亿收益正常化 PE 25.53–26.62（全组 30.88–30.99），COHR 核心 OI +124.37%/普通股可享 +99.45% 四层口径，KEYS 9.72% 低税率敏感性 PE 38.91，8 季 10 家/9 家净利序列与 A 股申万元件/消费电子/其他电子对照（151 项硬断言 FAIL 退出码 1） |
 | `verify_dc_reits.py` | **第 40 轮专项**：60108050（EQIX/DLR）真 P/FFO 与 `reit-ffo` 交叉一致（合并 28.08）、DLR 扣 1.879 亿 net promote 的正常化 P/AFFO（合并 25.52）与 Core FFO(ex-promote)、扣 SBC 敏感性（合并 28.10）、统一 2026-09-30 EV/Adj EBITDA（合并 24.52）、8 季序列与股息率（硬断言 FAIL 退出码 1） |
 | `verify_def14a.py` | **第 35 轮专项**：`sec_quarterly` 表单 100% 白名单（0 行 DEF 14A）、100 行主文档补缺、SCHW/MDT/ED/ANET/F/XOM/LITE/BKNG 关键值、能源分位 24 季门槛 0.65 |

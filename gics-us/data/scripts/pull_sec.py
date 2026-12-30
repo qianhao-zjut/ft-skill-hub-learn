@@ -10,7 +10,8 @@
 季度值推导（只做减法，不估计）：
   3 个月（70–110 天）→ 直接取
   Q4 = 年报（340–380 天）− 前 9 个月（255–290 天），同一 end 日期配对
-  日历年季度归属：按期末月份 Mar–May→Q1, Jun–Aug→Q2, Sep–Nov→Q3, Dec–Feb→Q4
+季度标签归属：对齐 SEC 官方 CY...Q frame 规则（截止日窗口见 sec_frame_quarter）；
+  原生 SEC frame 优先，窗口外间隙财季记 UNMAPPED（保留事实但不参与季度格点合并）。
 
 输出：
   data/raw/sec/{cik}_{tag}.json.gz   原始响应（缓存，可断点续跑）
@@ -23,6 +24,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -61,6 +63,37 @@ def quarter_of(end: str) -> str:
     if m in (6, 7, 8):
         return f"{y}Q2"
     return f"{y}Q3"
+
+
+# SEC 官方季度 frame（CY...Q）的截止日窗口（相对名义季末 3/31、6/30、9/30、12/31 的偏移天数）。
+# 已在 514,260 行 SEC frames API 结果与 64,689 条 companyconcept 原生 CY...Q frame 上验证 100% 一致；
+# 相邻窗口之间存在间隙（如 KR/AZO/COST 的 2/15–16 或 8/16 截止财季），落间隙的区间不属于任何 CY 季度格点，
+# 标为 UNMAPPED 保留供区间链使用，但不进入季度标签合并，避免两个相邻财季共用同一季度标签。
+SEC_FRAME_WIN = {1: (-42, 42), 2: (-38, 45), 3: (-37, 41), 4: (-42, 42)}
+SEC_NOM_END_MD = {1: "03-31", 2: "06-30", 3: "09-30", 4: "12-31"}
+Q_FRAME_RE = re.compile(r"^CY\d{4}Q[1-4]$")
+
+
+def sec_frame_quarter(end: str) -> str | None:
+    if not end or pd.isna(end):
+        return None
+    t = pd.Timestamp(end)
+    for q in (1, 2, 3, 4):
+        lo, hi = SEC_FRAME_WIN[q]
+        for fy in (t.year - 1, t.year, t.year + 1):
+            base = pd.Timestamp(f"{fy}-{SEC_NOM_END_MD[q]}")
+            if base + pd.Timedelta(days=lo) <= t <= base + pd.Timedelta(days=hi):
+                return f"{fy}Q{q}"
+    return None
+
+
+def canonical_quarter(row: dict) -> str:
+    """季度格点标签：原生 SEC frame 优先，派生差分/差分补齐行用 SEC 窗口规则；窗口外记 UNMAPPED。"""
+    derived = row.get("derived", "")
+    fr = str(row.get("frame") or "")
+    if derived in ("reported_quarter", "inline_10q", "filing_3m_fill") and Q_FRAME_RE.match(fr):
+        return fr[2:]
+    return sec_frame_quarter(row["end"]) or "UNMAPPED"
 
 
 def fetch(cik: int, tag: str) -> dict | None:
@@ -139,7 +172,7 @@ def to_quarters(items: list[dict]) -> list[dict]:
         for it in g:
             if prev is not None and it["end"] not in have:
                 d = it["days"] - prev["days"]
-                if 70 <= d <= 110:
+                if 70 <= d <= 118:
                     rows.append({
                         "start": prev["end"], "end": it["end"], "days": d,
                         "val": it["val"] - prev["val"], "form": it["form"],
@@ -149,9 +182,9 @@ def to_quarters(items: list[dict]) -> list[dict]:
                     have.add(it["end"])
             prev = it
 
-    # Q4 = 年报 − 前 9 个月（同一 start，9M 的 end 早于年报 end）
+    # Q4 = 年报 − 前 9 个月（同一 start，9M 的 end 早于年报 end；12 周×3 财季累计 252 天、含 16 周季为 280 天，下限对齐 240 天）
     annual = [it for it in best.values() if 340 <= it["days"] <= 380]
-    nine = [it for it in best.values() if 255 <= it["days"] <= 290]
+    nine = [it for it in best.values() if 240 <= it["days"] <= 290]
     for fy in annual:
         cands = [m for m in nine if m["start"] == fy["start"] and m["end"] < fy["end"]]
         if not cands:
@@ -159,21 +192,32 @@ def to_quarters(items: list[dict]) -> list[dict]:
         m9 = max(cands, key=lambda x: x["end"])
         if fy["end"] in have:
             continue
+        dd = fy["days"] - m9["days"]
+        if not (70 <= dd <= 120):
+            continue
         rows.append({
             "start": m9["end"], "end": fy["end"],
-            "days": fy["days"] - m9["days"], "val": fy["val"] - m9["val"],
+            "days": dd, "val": fy["val"] - m9["val"],
             "form": fy["form"], "fy": fy["fy"], "fp": "Q4", "filed": fy["filed"],
-            "frame": f"CY{quarter_of(fy['end'])[:4]}{quarter_of(fy['end'])[4:]}",
+            "frame": "",
             "derived": "annual_minus_9m",
         })
     for r in rows:
-        r["quarter"] = quarter_of(r["end"])
-    prio = {"reported_quarter": 0, "annual_minus_9m": 1, "ytd_diff": 2}
-    rows.sort(key=lambda r: (r["quarter"], prio[r["derived"]], r["filed"]))
+        r["quarter"] = canonical_quarter(r)
+    prio = {"reported_quarter": 0, "inline_10q": 0, "filing_3m_fill": 0,
+            "annual_minus_9m": 1, "filing_q4_fill": 1, "ytd_diff": 2}
+    # 标准季度格点：derived 优先级高者在前，同优先级取最新 filed；UNMAPPED 不参与季度去重、按原始区间去重
+    canon = [r for r in rows if r["quarter"] != "UNMAPPED"]
+    canon.sort(key=lambda r: (r["quarter"], prio.get(r["derived"], 3),
+                              -int(str(r.get("filed", "")).replace("-", "")[:8] or 0)))
     dedup: dict[str, dict] = {}
-    for r in rows:
+    for r in canon:
         dedup.setdefault(r["quarter"], r)
-    return list(dedup.values())
+    off_seen: dict[tuple[str, str], dict] = {}
+    for r in rows:
+        if r["quarter"] == "UNMAPPED":
+            off_seen.setdefault((r["start"], r["end"]), r)
+    return list(dedup.values()) + list(off_seen.values())
 
 
 def main() -> int:
@@ -226,10 +270,16 @@ def main() -> int:
         prev = pd.read_csv(out_path)
         prev = prev[prev["form"].isin(ALLOWED_FORMS)]
         have = set(zip(df["cik"], df["concept"], df["quarter"]))
-        keep = prev[[ (r.cik, r.concept, r.quarter) not in have for r in prev.itertuples() ]]
+        keep = prev[[ (r.cik, r.concept, r.quarter) not in have or r.quarter == 'UNMAPPED' for r in prev.itertuples() ]]
         if len(keep):
             df = pd.concat([df, keep], ignore_index=True)
-    df = df.drop_duplicates(subset=["cik", "concept", "quarter"], keep="last")
+    # 标准季度按 derived 优先级+最新 filed 去重；UNMAPPED 按 (cik,concept,start,end) 去重保留
+    dprio = {"reported_quarter": 0, "inline_10q": 0, "filing_3m_fill": 0,
+             "annual_minus_9m": 1, "filing_q4_fill": 1, "ytd_diff": 2}
+    df["_dp"] = df["derived"].map(dprio).fillna(3)
+    cpart = df[df["quarter"] != "UNMAPPED"].sort_values(["_dp", "filed"], ascending=[True, False]).drop_duplicates(["cik", "concept", "quarter"], keep="first")
+    upart = df[df["quarter"] == "UNMAPPED"].sort_values("filed", ascending=False).drop_duplicates(["cik", "concept", "start", "end"], keep="first")
+    df = pd.concat([cpart, upart], ignore_index=True).drop(columns=["_dp"])
     df.to_csv(out_path, index=False)
     print(f"sec_quarterly: {len(df)} 行, {df['symbol'].nunique()} 家公司")
     print(df.groupby("concept")["symbol"].nunique().to_string())
