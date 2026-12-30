@@ -123,7 +123,7 @@ BNY,BNY Mellon,1390777,40,40 金融,Asset Management & Custody Banks,95578501519
 MRNA,Moderna,1682852,35,35 医疗保健,Biotechnology,101503217788.5,239000000.0,,-2930000000.0,-2691000000.0,2525000000.0,q4_diff+3q,-1.0657,,-0.0888
 MSI,Motorola Solutions,68505,45,45 信息技术,Communications Equipment,94025411678.0,,,3055000000.0,,12603000000.0,missing,,,
 AMT,American Tower,1053507,60,60 房地产,Telecom Tower REITs,94742256651.0,2067900000.0,,4937700000.0,7005600000.0,849500000.0,q4_diff+3q,8.2467,,0.2952
-WMB,Williams Companies,107263,10,10 能源,Oil & Gas Storage & Transportation,93527650221.96,,,4687000000.0,,15942000000.0,missing,,,
+WMB,Williams Companies,107263,10,10 能源,Oil & Gas Storage & Transportation,93527650221.96,2389000000.0,,4687000000.0,7076000000.0,15942000000.0,ytd_same_tag_diff_fill,0.4439,,0.3376
 CEG,Constellation Energy,1868275,55,55 公用事业,Electric Utilities,98680684690.12,,,6002000000.0,,28628000000.0,missing,,,
 CSX,CSX Corporation,277948,20,20 工业,Rail Transportation,91266645377.1,1643000000.0,,5439000000.0,7082000000.0,14942000000.0,q4_diff+3q,0.474,,0.232
 EMR,Emerson Electric,32604,20,20 工业,Electrical Components & Equipment,90256185196.84,,,,,18982000000.0,missing,,,
@@ -202,7 +202,7 @@ FAST,Fastenal,815556,20,20 工业,Trading Companies & Distributors,60153017015.8
 CVNA,Carvana,1690820,25,25 可选消费,Automotive Retail,58286863534.25,,,2399000000.0,,27451000000.0,missing,,,
 OKE,Oneok,1039684,10,10 能源,Oil & Gas Storage & Transportation,59829746471.3,1548000000.0,,6121000000.0,7669000000.0,43187000000.0,q4_diff+3q,0.1776,,0.2019
 D,Dominion Energy,715957,55,55 公用事业,Multi-Utilities,58913335904.44,,,4319000000.0,,19281000000.0,missing,,,
-LITE,Lumentum,1633978,45,45 信息技术,Communications Equipment,57352331000.0,,,877900000.0,,,missing,,,
+LITE,Lumentum,1633978,45,45 信息技术,Communications Equipment,57352331000.0,,,877900000.0,,3746500000.0,missing,,,
 CRH,CRH plc,849395,15,15 原材料,Construction Materials,58872921463.5,2269000000.0,,5343000000.0,7612000000.0,38959000000.0,q4_diff+3q,0.1954,,0.2981
 BDX,Becton Dickinson,10795,35,35 医疗保健,Health Care Equipment,57691906927.6,,,2340000000.0,,20223000000.0,missing,,,
 IDXX,Idexx Laboratories,874716,35,35 医疗保健,Health Care Equipment,57682576057.1,,,1506105000.0,,4662221000.0,missing,,,

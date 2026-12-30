@@ -45,7 +45,7 @@ checks = {
     "352010 TTM净利(亿)": (round(tot_ni, 1), 222.8),
     "352010 PE": (round(tot_m / tot_ni, 2), 63.77),
     "占医疗市值%": (round(g.mcap.sum() / hc.mcap.sum() * 100, 1), 20.7),
-    "占医疗TTM净利%": (round(g.net_income_ttm.sum() / hc.net_income_ttm.sum() * 100, 1), 11.6),
+    "占医疗TTM净利%": (round(g.net_income_ttm.sum() / hc.net_income_ttm.sum() * 100, 1), 11.3),
     "ABBV 占市值%": (round(ab.mcap / g.mcap.sum() * 100, 1), 36.4),
     "ABBV 占净利%": (round(ab.net_income_ttm / g.net_income_ttm.sum() * 100, 1), 46.4),
     "ABBV+AMGN 占市值%": (round(g[g.symbol.isin(["ABBV", "AMGN"])].mcap.sum() / g.mcap.sum() * 100, 1), 54.5),
@@ -58,7 +58,7 @@ checks = {
     "负分母净利(亿)": (round(neg.net_income_ttm.sum() / 1e8, 1), -70.0),
     "剔负分母 市值(亿)": (round(pos.mcap.sum() / 1e8, 0), 10852),
     "剔负分母 净利(亿)": (round(pos.net_income_ttm.sum() / 1e8, 1), 292.8),
-    "剔负分母 PE": (round(pos.mcap.sum() / pos.net_income_ttm.sum(), 2), 37.06),
+    "剔负分母 PE": (round(pos[pos.net_income_ttm.notna()].mcap.sum() / pos.net_income_ttm.sum(), 2), 37.06),
     # 公司 PE / PB / 净利率
     "ABBV PE(富途)": (round(r("ABBV", "pe_futu"), 2), 50.36),
     "ABBV 自算PE": (round(r("ABBV", "mcap") / r("ABBV", "net_income_ttm"), 2), 50.00),
@@ -107,11 +107,11 @@ checks = {
     "GILD Q3 营收同比%": (round((rev.loc["GILD", "2026Q3"] / rev.loc["GILD", "2025Q3"] - 1) * 100, 1), 6.8),
     "VRTX Q3 营收同比%": (round((rev.loc["VRTX", "2026Q3"] / rev.loc["VRTX", "2025Q3"] - 1) * 100, 1), 11.8),
     # 板块 / 对照
-    "医疗板块 PE": (round(hc.mcap.sum() / hc.net_income_ttm.sum(), 2), 35.73),
+    "医疗板块 PE": (round(hc[hc.net_income_ttm.notna()].mcap.sum() / hc.net_income_ttm.sum(), 2), 34.77),
     "医疗分位%": (round(float(pc[pc.sector.str.startswith("35")].pct_rank.iloc[0]), 1), 96.7),
-    "医疗中位 PE": (round(float(pc[pc.sector.str.startswith("35")]["median"].iloc[0]), 1), 25.7),
-    "制药 7 家 PE": (round(ph.mcap.sum() / ph.net_income_ttm.sum(), 2), 41.42),
-    "制药 TTM净利(亿)": (round(ph.net_income_ttm.sum() / 1e8, 1), 617.4),
+    "医疗中位 PE": (round(float(pc[pc.sector.str.startswith("35")]["median"].iloc[0]), 1), 25.2),
+    "制药 7 家 PE": (round(ph[ph.net_income_ttm.notna()].mcap.sum() / ph.net_income_ttm.sum(), 2), 40.94),
+    "制药 TTM净利(亿)": (round(ph.net_income_ttm.sum() / 1e8, 1), 619.1),
     "352010 占医疗 Q3 净利%": (round(ni["2026Q3"].sum() / (sq[(sq.sector_code == "35") & (sq.quarter == "2026Q3")].net_income_bn.iloc[0] * 10) * 100, 1), 20.9),
     # A 股
     "A股 生物制品 家数": (int(dsw.n), 55),

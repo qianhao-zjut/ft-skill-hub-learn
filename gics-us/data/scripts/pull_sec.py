@@ -46,6 +46,9 @@ REV_TAGS = [
     "SalesRevenueNet",
 ]
 OTHER_TAGS = ["NetIncomeLoss", "OperatingIncomeLoss"]
+# 只接受定期报告与 8-K 的 XBRL 事实；DEF 14A 委托书（薪酬 PvP 表等）的上下文曾被
+# ytd_diff 当成季度差分，产生“前 9 个月累计取负”的假亏损（如 SCHW 2025Q4 −63.84 亿）。
+ALLOWED_FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "10-KT/A", "8-K", "8-K/A"}
 
 
 def quarter_of(end: str) -> str:
@@ -92,6 +95,8 @@ def facts(data: dict) -> list[dict]:
             continue
         for it in items:
             if "start" not in it or "end" not in it:
+                continue
+            if it.get("form", "") not in ALLOWED_FORMS:
                 continue
             days = (pd.Timestamp(it["end"]) - pd.Timestamp(it["start"])).days
             if not (60 <= days <= 400):
@@ -212,9 +217,20 @@ def main() -> int:
             print(f"  {i}/{len(cons)} ...", flush=True)
         time.sleep(0.12)
 
-    df = pd.DataFrame(rows).drop_duplicates(
-        subset=["cik", "concept", "quarter"], keep="last")
-    df.to_csv(RAW / "sec_quarterly.csv", index=False)
+    df = pd.DataFrame(rows)
+    # 保留 form 在白名单内的既有补缺行（如 pull_10q_inline.py 的 10-Q inline 行、
+    # fill_ni_from_filings.py 的主文档净利补缺行、以及个别公司 8-K 3M 营收事实），
+    # 仅当新结果未覆盖该 (cik, concept, quarter) 时补入，绝不保留 DEF 14A 等非白名单旧行。
+    out_path = RAW / "sec_quarterly.csv"
+    if out_path.exists():
+        prev = pd.read_csv(out_path)
+        prev = prev[prev["form"].isin(ALLOWED_FORMS)]
+        have = set(zip(df["cik"], df["concept"], df["quarter"]))
+        keep = prev[[ (r.cik, r.concept, r.quarter) not in have for r in prev.itertuples() ]]
+        if len(keep):
+            df = pd.concat([df, keep], ignore_index=True)
+    df = df.drop_duplicates(subset=["cik", "concept", "quarter"], keep="last")
+    df.to_csv(out_path, index=False)
     print(f"sec_quarterly: {len(df)} 行, {df['symbol'].nunique()} 家公司")
     print(df.groupby("concept")["symbol"].nunique().to_string())
     cv = df[df["quarter"].between("2025Q1", "2026Q3")].groupby(["quarter", "concept"])["symbol"].nunique()

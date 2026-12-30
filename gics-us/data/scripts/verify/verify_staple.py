@@ -39,11 +39,11 @@ def ni(sym, quarter):
 checks = {
     "成分家数": (len(sub), 5),
     "子行业市值(亿)": (round(sub.mcap.sum() / 1e8), 15836),
-    "子行业 PE": (round(sub.mcap.sum() / sub.net_income_ttm.sum(), 2), 41.84),
+    "子行业 PE": (round(sub[sub.net_income_ttm.notna()].mcap.sum() / sub.net_income_ttm.sum(), 2), 40.73),
     "PE 中位": (round(sub.pe_futu.median(), 2), 17.96),
     "WMT+COST 占市值%": (round(wc.mcap.sum() / sub.mcap.sum() * 100, 1), 91.8),
-    "WMT+COST 占净利%": (round(wc.net_income_ttm.sum() / sub.net_income_ttm.sum() * 100, 1), 78.2),
-    "其余三家 PE": (round(rest.mcap.sum() / rest.net_income_ttm.sum(), 2), 15.65),
+    "WMT+COST 占净利%": (round(wc.net_income_ttm.sum() / sub.net_income_ttm.sum() * 100, 1), 78.7),
+    "其余三家 PE": (round(rest[rest.net_income_ttm.notna()].mcap.sum() / rest.net_income_ttm.sum(), 2), 15.65),
     "等权平均 PE": (round(sub.pe_futu.mean(), 2), 29.17),
     "Q3 净利(百万)": (round(q3("net_income_mn"), 1), 9230.0),
     "Q3 报告同比%": (round(q3("reported_yoy_%"), 1), -1.4),
@@ -73,9 +73,9 @@ fails += abs(got - 1.7) > 0.1
 # 板块 30 剔除后（由 build_oneoffs 产出）
 s = pd.read_csv(os.path.join(D, "one-off-summary.csv"), dtype={"sector_code": str})
 r = s[s.sector_code == "30"].iloc[0]
-print(f"{'OK  ' if abs(r['adjusted_yoy_%'] - 18.9) <= 0.1 else 'FAIL'} 板块30 剔除后同比%: 实际 {r['adjusted_yoy_%']} / 文档 18.9")
-fails += abs(r["adjusted_yoy_%"] - 18.9) > 0.1
+print(f"{'OK  ' if abs(r['adjusted_yoy_%'] - 19.0) <= 0.1 else 'FAIL'} 板块30 剔除后同比%: 实际 {r['adjusted_yoy_%']} / 文档 19.0")
+fails += abs(r["adjusted_yoy_%"] - 19.0) > 0.1
 
 print(f"\n未量化行（剔除后同比是边界值）：{int(r['unquantified_rows'])} 行")
-print(f"FAIL 数: {fails}")
+print(f"\n未通过项数: {fails}")
 sys.exit(1 if fails else 0)

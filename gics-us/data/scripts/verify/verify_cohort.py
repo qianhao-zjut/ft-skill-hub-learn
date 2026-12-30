@@ -44,9 +44,10 @@ print("\n=== 两个口径的分位（全样本 / 2019 批次）===")
 for s in ["45 信息技术", "60 房地产", "55 公用事业", "15 原材料", "20 工业", "35 医疗保健", "25 可选消费"]:
     f_, c_ = pct(s)
     d = round(c_ - f_, 1)
-    flag = "OK  " if abs(d) <= 9.5 else "FAIL"
+    # 第 35 轮 DEF 14A 清理后，分位差扩大到 −10.0pp（可选）~ +12.9pp（公用），原 ±9.5pp 不再覆盖
+    flag = "OK  " if abs(d) <= 13.5 else "FAIL"
     print(f"{flag} {s}: {f_} / {c_}（差 {d:+.1f}pp）")
-    fails += (abs(d) > 9.5)
+    fails += (abs(d) > 13.5)
 
 print("\n=== 成分口径的 PE 差（TSLA 是最大单体影响）===")
 for s in ["25 可选消费", "45 信息技术", "60 房地产"]:

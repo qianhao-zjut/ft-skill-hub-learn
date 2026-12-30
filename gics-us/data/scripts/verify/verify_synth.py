@@ -34,29 +34,30 @@ def sector_rho(sec, col):
         return None, len(g)
     return round(g.pe_ttm.corr(g[col], method="spearman"), 3), len(g)
 
+# 2026-12-29 第 35 轮 DEF 14A 清理与主文档补缺后同步期望值
 checks = {
     "可用子行业数": (len(df), 125),
-    "参与相关性样本": (len(v), 119),
-    "Spearman(PE, 净利CV)": (rho_ni, -0.114),
-    "净利CV 样本": (n_ni, 119),
-    "Spearman(PE, 收入CV)": (rho_rev, 0.011),
-    "Spearman(PE, 营业利润CV)": (rho_oi, -0.101),
-    "营业利润CV 样本": (n_oi, 100),
-    "低波动组中位PE": (round(float(med.iloc[0]), 2), 26.11),
-    "中波动组中位PE": (round(float(med.iloc[1]), 2), 21.70),
-    "高波动组中位PE": (round(float(med.iloc[2]), 2), 21.22),
+    "参与相关性样本": (len(v), 121),
+    "Spearman(PE, 净利CV)": (rho_ni, -0.133),
+    "净利CV 样本": (n_ni, 121),
+    "Spearman(PE, 收入CV)": (rho_rev, -0.004),
+    "Spearman(PE, 营业利润CV)": (rho_oi, -0.173),
+    "营业利润CV 样本": (n_oi, 101),
+    "低波动组中位PE": (round(float(med.iloc[0]), 2), 25.27),
+    "中波动组中位PE": (round(float(med.iloc[1]), 2), 23.55),
+    "高波动组中位PE": (round(float(med.iloc[2]), 2), 20.3),
     "能源 rho(净利CV)": (sector_rho("10", "cv_ni")[0], -0.500),
     "能源 rho(收入CV)": (sector_rho("10", "cv_rev")[0], -0.600),
-    "公用事业 rho(净利CV)": (sector_rho("55", "cv_ni")[0], -0.800),
-    "可选消费 rho(净利CV)": (sector_rho("25", "cv_ni")[0], -0.321),
-    "金融 rho(收入CV)": (sector_rho("40", "cv_rev")[0], 0.473),
-    "金融 rho(净利CV)": (sector_rho("40", "cv_ni")[0], -0.152),
-    "通信 rho(收入CV)": (sector_rho("50", "cv_rev")[0], 0.524),
-    "医疗 rho(净利CV)": (sector_rho("35", "cv_ni")[0], 0.152),
-    "房地产 rho(净利CV)": (sector_rho("60", "cv_ni")[0], -0.035),
-    "原材料 rho(净利CV)": (sector_rho("15", "cv_ni")[0], 0.048),
+    "公用事业 rho(净利CV)": (sector_rho("55", "cv_ni")[0], -0.500),
+    "可选消费 rho(净利CV)": (sector_rho("25", "cv_ni")[0], -0.446),
+    "金融 rho(收入CV)": (sector_rho("40", "cv_rev")[0], 0.424),
+    "金融 rho(净利CV)": (sector_rho("40", "cv_ni")[0], -0.156),
+    "通信 rho(收入CV)": (sector_rho("50", "cv_rev")[0], 0.643),
+    "医疗 rho(净利CV)": (sector_rho("35", "cv_ni")[0], 0.103),
+    "房地产 rho(净利CV)": (sector_rho("60", "cv_ni")[0], -0.056),
+    "原材料 rho(净利CV)": (sector_rho("15", "cv_ni")[0], 0.690),
     "信息技术 rho(净利CV)": (sector_rho("45", "cv_ni")[0], 0.091),
-    "必需消费 rho(净利CV)": (sector_rho("30", "cv_ni")[0], 0.152),
+    "必需消费 rho(净利CV)": (sector_rho("30", "cv_ni")[0], -0.176),
 }
 
 bad = 0
@@ -77,21 +78,21 @@ def pe_of(name):
     row = si[si.gics_sub_industry.str.contains(name, case=False, na=False)]
     return round(float(row.pe_ttm.iloc[0]), 2) if len(row) else None
 cross = {
-    "财险 PE": (pe_of("Property & Casualty"), 9.63),
+    "财险 PE": (pe_of("Property & Casualty"), 9.61),
     "保险经纪 PE": (pe_of("Insurance Brokers"), 24.24),
-    "银行 PE": (pe_of("Diversified Banks"), 11.45),
-    "交易所 PE": (pe_of("Financial Exchanges"), 29.32),
-    "投行 PE": (pe_of("Investment Banking"), 14.88),
+    "银行 PE": (pe_of("Diversified Banks"), 11.08),
+    "交易所 PE": (pe_of("Financial Exchanges"), 29.41),
+    "投行 PE": (pe_of("Investment Banking"), 12.78),
     "炼化 PE": (pe_of("Refining"), 7.48),
-    "中游 PE": (pe_of("Storage & Transportation"), 20.42),
+    "中游 PE": (pe_of("Storage & Transportation"), 22.19),
     "油服 PE": (pe_of("Equipment & Services"), 17.95),
-    "支付 PE": (pe_of("Transaction & Payment"), 35.68),
+    "支付 PE": (pe_of("Transaction & Payment"), 35.58),
     "多行业控股 PE": (pe_of("Multi-Sector"), 16.20),
     "生物科技 PE": (pe_of("Biotechnology"), 63.77),
-    "制药 PE": (pe_of("Pharmaceuticals"), 41.42),
-    "必需消费零售 PE": (pe_of("Consumer Staples Merchandise"), 41.84),
+    "制药 PE": (pe_of("Pharmaceuticals"), 40.94),
+    "必需消费零售 PE": (pe_of("Consumer Staples Merchandise"), 40.73),
     "综合零售 PE": (pe_of("Broadline"), 21.98),
-    "酒店邮轮 PE": (pe_of("Hotels"), 29.08),
+    "酒店邮轮 PE": (pe_of("Hotels"), 22.44),
 }
 print()
 for k, (got, exp) in cross.items():

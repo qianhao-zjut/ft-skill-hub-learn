@@ -19,6 +19,8 @@
 from __future__ import annotations
 
 import os
+import gzip
+import json
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -75,6 +77,86 @@ def ttm_block(q: pd.DataFrame, annual: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def fill_midstream_da_from_ytd(co: pd.DataFrame) -> pd.DataFrame:
+    """第 38 轮：只对中游 10102040 中原 D&A TTM 为空的行（WMB）补同标签 YTD 差分。
+
+    严格限定子行业与「原为 NaN」的行，绝不改动现有 145 家有值公司的数，不外溢到其他子行业。
+    公式：TTM D&A = FY25(同起点,330–380d) − 9M25(255–290d) + 9M26(255–290d)；
+    数据只取本地缓存 data/raw/sec/{cik}_DepreciationDepletionAndAmortization.json.gz 的申报原值，不插补。
+    """
+    tag = "DepreciationDepletionAndAmortization"
+    forms = {"10-Q", "10-K", "10-Q/A", "10-K/A"}
+    for idx, r in co[(co.gics_sub_industry == "Oil & Gas Storage & Transportation") & co.da_ttm.isna()].iterrows():
+        fp = os.path.join(D, "raw", "sec", f"{int(r.cik)}_{tag}.json.gz")
+        if not os.path.exists(fp):
+            continue
+        data = json.load(gzip.open(fp, "rt", encoding="utf-8"))
+        rows = data.get("units", {}).get("USD", [])
+        by_se = {}
+        for u in rows:
+            if u.get("form") not in forms or "start" not in u:
+                continue
+            days = (pd.Timestamp(u["end"]) - pd.Timestamp(u["start"])).days
+            key = (u["start"], u["end"], days)
+            # 同一区间保留最新 filed 的值
+            prev = by_se.get(key)
+            if prev is None or u.get("filed", "") >= prev[1]:
+                by_se[key] = (float(u["val"]), u.get("filed", ""), days)
+        fy25 = [v for (s, e, d), (v, _, _) in by_se.items() if s == "2025-01-01" and 330 <= d <= 380]
+        n25 = [v for (s, e, d), (v, _, _) in by_se.items() if s == "2025-01-01" and 255 <= d <= 290]
+        n26 = [v for (s, e, d), (v, _, _) in by_se.items() if s == "2026-01-01" and 255 <= d <= 290]
+        n25_html, n26_html = None, None
+        if not n26:
+            # 聚合接口区间不全时回本地 10-Q 主文档现金流表（同一 ix 标签名），并用 9M'25 与 companyconcept 交叉核对
+            import glob
+            from bs4 import BeautifulSoup
+            fps = [f for f in glob.glob(os.path.join(D, "raw", "filings_html", f"{int(r.cik)}_*.html.gz")) if "sub_full" not in f]
+            for fpath in fps:
+                soup = BeautifulSoup(gzip.open(fpath, "rt", encoding="utf-8", errors="ignore").read(), "html.parser")
+                for tb in soup.find_all("table"):
+                    if tb.find("table"):
+                        continue
+                    tx = " ".join(tb.get_text(" ", strip=True).split()).lower()
+                    if "operating activities" not in tx or "nine months" not in tx:
+                        continue
+                    for tr in tb.find_all("tr"):
+                        tags = {ix.get("name") for ix in tr.find_all(lambda t: t.name and t.name.endswith("nonfraction"))}
+                        if "us-gaap:DepreciationDepletionAndAmortization" not in tags:
+                            continue
+                        vals = []
+                        for td in tr.find_all(["td", "th"]):
+                            t = " ".join(td.get_text(" ", strip=True).split())
+                            if t in ("$", "%", ")", "") or t == "—":
+                                if t == "—":
+                                    vals.append(0.0)
+                                continue
+                            tt = t.replace(",", "").replace("$", "").strip()
+                            neg = tt.startswith("(")
+                            tt = tt.strip("()")
+                            try:
+                                vv = float(tt)
+                                vals.append(-vv if neg else vv)
+                            except ValueError:
+                                continue
+                        if len(vals) >= 2:
+                            n26_html, n25_html = vals[0] * 1e6, vals[1] * 1e6
+                            break
+                    if n26_html is not None:
+                        break
+            if n26_html is not None and n25:
+                # 9M'25 交叉核对：两处来源相对差 <1% 才采信该行的 9M'26
+                if abs(n25_html / n25[0] - 1) < 0.01:
+                    n26 = [n26_html]
+        if fy25 and n25 and n26:
+            da_val = fy25[0] - n25[0] + n26[0]
+            if 0 < da_val < 2.0 * fy25[0]:
+                co.at[idx, "da_ttm"] = da_val
+                co.at[idx, "da_ttm_src"] = "ytd_same_tag_diff_fill"
+                oi_v = co.at[idx, "operating_income_ttm"]
+                co.at[idx, "ebitda_ttm"] = oi_v + da_val if pd.notna(oi_v) else float("nan")
+    return co
+
+
 def build() -> None:
     panel = pd.read_csv(os.path.join(D, "company-panel.csv"), dtype={"cik": "Int64"})
     cq = pd.read_csv(os.path.join(D, "company-quarterly.csv"))
@@ -107,6 +189,7 @@ def build() -> None:
             "da_ttm_src": src.get(r.cik, "missing"),
         })
     co = pd.DataFrame(rows)
+    co = fill_midstream_da_from_ytd(co)
     co["ebitda_margin"] = (co.ebitda_ttm / co.revenue_ttm).round(4)
     co["capex_to_ebitda"] = (co.capex_ttm / co.ebitda_ttm).round(4)
     co["da_to_ebitda"] = (co.da_ttm / co.ebitda_ttm).round(4)

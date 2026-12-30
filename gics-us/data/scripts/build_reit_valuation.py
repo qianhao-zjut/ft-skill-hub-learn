@@ -1,12 +1,10 @@
-"""REIT 估值替代口径：P/CFO（市值 ÷ TTM 经营性现金流）。
+"""REIT 估值：P/CFO（市值 ÷ TTM 经营性现金流）+ 公司披露真 FFO（第 37 轮接入 reit-ffo.csv）。
 
-为什么不用 FFO：FFO = NI + 折旧摊销 − 处置收益，而 REIT 的 Q4 折旧在 XBRL 里
-经常缺失（10-K 用公司自定义标签），逐家取数的覆盖率只有 1/29。
-CFO 用 NetCashProvidedByUsedInOperatingActivities，几乎所有 filer 都申报，
-Q4 由"年报 − 9M"差分得到，覆盖率接近 100%。
-
-注意：CFO 含营运资本变动，波动大于 FFO；本文件只作估值量级参照，
-公司披露的 FFO/AFFO 仍以公告为准。
+真 FFO 由 build_reit_ffo.py 从 8-K EX-99（必要时回退 10-Q/10-K 与非表格文本流）提取公司披露的
+Nareit FFO（优先）/ Core 或 Normalized FFO（仅严格口径凑不齐 TTM 时整家回退，见 ffo_basis），
+经四季和与 FY−9M+9M 双路径互验及 >3% 护栏校验，不做近似、不插补。
+旧列 `ffo_proxy`（净利+D&A，未扣处置收益，且部分 TTM 失真）仅留作历史对照，不再用于估值结论。
+P/CFO 保持 29/29 满覆盖，作为跨公司统一补充口径。
 """
 import gzip
 import json
@@ -124,6 +122,12 @@ if os.path.exists(eb):
     out["ffo_proxy"] = out.net_income_ttm + out.da_ttm
     out["p_ffo_proxy"] = out.mcap / out.ffo_proxy
 out = out.sort_values("mcap", ascending=False)
+ffo_csv = os.path.join(ROOT, "data", "reit-ffo.csv")
+if os.path.exists(ffo_csv):
+    f = pd.read_csv(ffo_csv)[["symbol", "ffo_ttm", "ffo_basis", "p_ffo", "norm_or_core_ffo_ttm",
+                              "ttm_method", "ttm_4q_vs_9m_diff", "q123_vs_9m_diff"]].rename(
+        columns={"ffo_ttm": "ffo_ttm_true", "p_ffo": "p_ffo_true", "ttm_4q_vs_9m_diff": "ffo_cross_diff"})
+    out = out.merge(f, on="symbol", how="left")
 out.to_csv(os.path.join(ROOT, "data", "reit-valuation.csv"), index=False)
 
 ok = out[out.cfo_ttm.notna() & (out.cfo_ttm > 0)]

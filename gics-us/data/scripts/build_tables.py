@@ -15,7 +15,10 @@
 """
 from __future__ import annotations
 
+import gzip
+import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -37,6 +40,113 @@ SEC_CODE = {
 }
 QUARTERS = ["2024Q4", "2025Q1", "2025Q2", "2025Q3", "2025Q4",
             "2026Q1", "2026Q2", "2026Q3"]
+
+# 第 36 轮 TTM 加固：从 companyconcept 本地缓存解析连续 4 个财季区间链（支持 16 周财季）。
+SEC_FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "10-KT/A", "8-K", "8-K/A"}
+
+
+def _raw_concept_rows(cik: int, tag: str) -> list[dict]:
+    f = RAW / "sec" / f"{cik}_{tag}.json.gz"
+    if not f.exists():
+        return []
+    with gzip.open(f, "rt", encoding="utf-8") as fh:
+        d = json.load(fh)
+    best: dict[tuple[str, str], dict] = {}
+    for unit, items in (d.get("units") or {}).items():
+        if unit != "USD":
+            continue
+        for it in items:
+            if "start" not in it or "end" not in it or it.get("form") not in SEC_FORMS:
+                continue
+            days = (pd.Timestamp(it["end"]) - pd.Timestamp(it["start"])).days
+            if not (60 <= days <= 400):
+                continue
+            k = (it["start"], it["end"])
+            if k not in best or it.get("filed", "") > best[k].get("filed", ""):
+                best[k] = it
+    out = []
+    for it in best.values():
+        days = (pd.Timestamp(it["end"]) - pd.Timestamp(it["start"])).days
+        out.append({"start": it["start"], "end": it["end"], "days": days,
+                    "val": float(it["val"]), "filed": it.get("filed", ""), "tag": tag})
+    return out
+
+
+def clean_sec_ttm_chain(cik: int, sec_ni_rows: list[dict]) -> tuple[float, str, str] | None:
+    """拼出贴住最新披露期的 4 个连续财季（总跨度 350–380 天，单季 70–118 天）。
+
+    覆盖零售/食品常见的 16 周财季（FY − 9M 差分，9M 可为 40 周即 240 天）；
+    剔除 FDX 这类财年变更产生的 121 天过渡期。拼不出返回 None，不跨洞凑数。
+    """
+    its = _raw_concept_rows(cik, "NetIncomeLoss") + _raw_concept_rows(cik, "ProfitLoss")
+    qrows: list[dict[str, Any]] = [dict(r, prio=0) for r in its if 70 <= r["days"] <= 118]
+    for r in sec_ni_rows:
+        if 70 <= r["days"] <= 118:
+            qrows.append({"start": r["start"], "end": r["end"], "days": r["days"],
+                          "val": float(r["val"]), "filed": str(r["filed"]),
+                          "tag": r.get("tag", ""), "prio": 2})
+    anns = [r for r in its if 340 <= r["days"] <= 380]
+    nines = [r for r in its if 240 <= r["days"] <= 290]
+    for a in anns:
+        cs = [m for m in nines if m["start"] == a["start"] and m["end"] < a["end"]]
+        if not cs:
+            continue
+        m = max(cs, key=lambda x: x["end"])
+        start = (pd.Timestamp(m["end"]) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+        days = (pd.Timestamp(a["end"]) - pd.Timestamp(start)).days
+        if 70 <= days <= 118:
+            qrows.append({"start": start, "end": a["end"], "days": days,
+                          "val": a["val"] - m["val"], "filed": a["filed"],
+                          "tag": "fy_minus_9m", "prio": 1})
+
+    def prio(r):
+        p0 = 0 if (r["tag"] == "NetIncomeLoss" and r["prio"] == 0) else r["prio"]
+        fd = int(str(r["filed"]).replace("-", "")[:8] or 0)
+        return (p0, -fd)
+
+    by_iv: dict[tuple[str, str], dict] = {}
+    for r in sorted(qrows, key=prio):
+        by_iv.setdefault((r["start"], r["end"]), r)
+    rows = sorted(by_iv.values(), key=lambda x: (x["end"], x["start"]))
+    ded = []
+    for r in rows:
+        if ded and abs((pd.Timestamp(r["end"]) - pd.Timestamp(ded[-1]["end"])).days) <= 2 \
+                and abs((pd.Timestamp(r["start"]) - pd.Timestamp(ded[-1]["start"])).days) <= 3:
+            continue
+        ded.append(r)
+    if not ded:
+        return None
+    max_end = max(r["end"] for r in ded)
+    rows = [r for r in ded if r["end"] >= "2024-01-01"]
+    best: dict[tuple[int, int], tuple[int, list]] = {(1, i): (0, [rows[i]]) for i in range(len(rows))}
+    for k in (2, 3, 4):
+        for i, r in enumerate(rows):
+            for j in range(i):
+                if (k - 1, j) not in best:
+                    continue
+                pen, ch = best[(k - 1, j)]
+                gap = (pd.Timestamp(r["start"]) - pd.Timestamp(ch[-1]["end"])).days
+                if not (-3 <= gap <= 15):
+                    continue
+                newpen = pen + abs(gap)
+                if (k, i) not in best or newpen < best[(k, i)][0]:
+                    best[(k, i)] = (newpen, ch + [r])
+    fresh = [ch for (k, _), (_, ch) in best.items() if k == 4
+             and (pd.Timestamp(max_end) - pd.Timestamp(ch[-1]["end"])).days <= 5]
+    if not fresh:
+        return None
+
+    def span(ch):
+        gaps = sum(abs((pd.Timestamp(ch[x + 1]["start"]) - pd.Timestamp(ch[x]["end"])).days)
+                   for x in range(3))
+        return (gaps, -pd.Timestamp(ch[-1]["end"]).toordinal())
+
+    ch = min(fresh, key=span)
+    total = sum(x["val"] for x in ch)
+    window = f"{ch[0]['start']}~{ch[-1]['end']}"
+    ts = pd.Timestamp(ch[-1]["end"])
+    qlabel = f"{ts.year}Q{(ts.month - 1) // 3 + 1}"
+    return total, window, qlabel
 
 
 def load() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -144,10 +254,43 @@ def main() -> int:
     cur = cur.merge(r[["2025Q3", "2026Q3"]].rename(
         columns={"2025Q3": "rev_25q3", "2026Q3": "rev_26q3"}), on="cik", how="left")
     cur["mcap_usd_bn"] = cur["mcap"] / 1e9
-    # TTM 净利：SEC 四季度加总；缺失时回退富途快照的 TTM 净利（同一时点、同一公司）
-    cur["ttm_src"] = np.where(cur["net_income_ttm"].notna(), "sec_4q", "futu")
-    cur["net_income_ttm"] = cur["net_income_ttm"].fillna(cur["net_profit"])
-    cur["revenue_ttm"] = cur["revenue_ttm"]
+    # TTM 净利加固（第 36 轮）：只接受 SEC 连续 4 财季；原「最近 4 个非空季」跨洞或
+    # 标签陈旧（ttm_end < 2026Q3）时，用区间链重拼；仍拼不齐的置空并从 PE 剔除，
+    # 不再用跨 5 季凑 4 季的假 TTM，也不再回退口径不一致的富途 net_profit。
+    sec_ni_all = pd.read_csv(RAW / "sec_quarterly.csv")
+    sec_ni_all = sec_ni_all[(sec_ni_all["concept"] == "net_income")
+                            & (sec_ni_all["form"].isin(SEC_FORMS))]
+    sec_ni_map = {int(k): g.to_dict("records") for k, g in sec_ni_all.groupby("cik")}
+    ttm_src, ttm_win = [], []
+    ni_vals = []
+    for _, r in cur.iterrows():
+        good = (pd.notna(r["net_income_ttm"]) and r["ttm_gap"] == 3
+                and isinstance(r["ttm_end"], str) and r["ttm_end"] >= "2026Q3")
+        if good:
+            ttm_src.append("sec_4q")
+            ttm_win.append("")
+            ni_vals.append(r["net_income_ttm"])
+            continue
+        res = clean_sec_ttm_chain(int(r["cik"]), sec_ni_map.get(int(r["cik"]), []))
+        if res is not None:
+            val, win, _qlabel = res
+            ttm_src.append("sec_4q_16w_chain")
+            ttm_win.append(win)
+            ni_vals.append(val)
+        else:
+            ttm_src.append("unavailable")
+            ttm_win.append("")
+            ni_vals.append(np.nan)
+    cur["net_income_ttm"] = ni_vals
+    cur["ttm_src"] = ttm_src
+    cur["ttm_window"] = ttm_win
+    # 对重拼成功的行同步 ttm_end / ttm_gap（已在上方改 ttm_gap 的行通过 chain 重算）
+    for i, r in cur[cur["ttm_src"] == "sec_4q_16w_chain"].iterrows():
+        win = r["ttm_window"]
+        ts = pd.Timestamp(win.split("~")[1])
+        cur.loc[i, "ttm_end"] = f"{ts.year}Q{(ts.month - 1) // 3 + 1}"
+        cur.loc[i, "ttm_gap"] = 3
+    cur.loc[cur["ttm_src"] == "unavailable", ["ttm_gap", "ttm_end"]] = np.nan
     cur["ttm_ni_bn"] = cur["net_income_ttm"] / 1e9
     cur["ttm_rev_bn"] = cur["revenue_ttm"] / 1e9
     cur["pe_calc"] = np.where(cur["net_income_ttm"] > 0,
@@ -157,8 +300,8 @@ def main() -> int:
     cur["revenue"] = cur["rev_26q3"]
     panel_cols = ["symbol", "security", "cik", "sector", "sector_code", "gics_sub_industry",
                   "weight", "mcap", "mcap_source", "last_price", "pe_futu", "pb_ratio",
-                  "net_income_ttm", "revenue_ttm", "ttm_end", "ttm_gap",
-                  "ni_25q3", "ni_26q3", "rev_25q3", "rev_26q3"]
+                  "net_income_ttm", "revenue_ttm", "ttm_end", "ttm_gap", "ttm_src",
+                  "ttm_window", "ni_25q3", "ni_26q3", "rev_25q3", "rev_26q3"]
     panel = cur[panel_cols].copy()
     panel.to_csv(OUT / "company-panel.csv", index=False)
 
@@ -189,6 +332,7 @@ def main() -> int:
             "ni_ttm_bn": ni_ttm / 1e9, "rev_ttm_bn": rev_ttm / 1e9,
             "ni_yoy_q3": ni_yoy, "rev_yoy_q3": rev_yoy,
             "loss_makers": int((s["net_income_ttm"] < 0).sum()),
+            "ttm_ni_mcap_cov": (covered["mcap"].sum() / mcap) if mcap else np.nan,
             "ni_coverage": m.shape[0] / max(s.shape[0], 1),
             "rev_coverage": mr.shape[0] / max(s.shape[0], 1),
             "ni_coverage_mcap": (s["mcap"].sum() / mcap) if mcap else np.nan,
@@ -249,14 +393,16 @@ def main() -> int:
     sub_rows = []
     for (code, si), g in cur.groupby(["sector_code", "gics_sub_industry"]):
         m = g.dropna(subset=["ni_25q3", "ni_26q3"])
+        gc = g.dropna(subset=["net_income_ttm"])  # 分子分母同为 TTM 覆盖样本
         sub_rows.append({
             "sector_code": code, "sector": SECTORS[code], "gics_sub_industry": si,
             "companies": len(g), "mcap_bn": g["mcap"].sum() / 1e9,
             "weight_index": df[(df["gics_sub_industry"] == si) &
                                (df["quarter"] == "2026Q3")]["weight"].sum(),
-            "ni_ttm_bn": g["net_income_ttm"].sum(min_count=1) / 1e9,
-            "pe_ttm": (g["mcap"].sum() / g["net_income_ttm"].sum(min_count=1)
-                       if g["net_income_ttm"].sum(min_count=1) > 0 else np.nan),
+            "ni_ttm_bn": gc["net_income_ttm"].sum(min_count=1) / 1e9,
+            "ni_ttm_mcap_cov": (gc["mcap"].sum() / g["mcap"].sum()) if len(g) else np.nan,
+            "pe_ttm": (gc["mcap"].sum() / gc["net_income_ttm"].sum(min_count=1)
+                       if gc["net_income_ttm"].sum(min_count=1) > 0 else np.nan),
             "ni_yoy_q3": (m["ni_26q3"].sum() / m["ni_25q3"].sum() - 1
                           if m["ni_25q3"].sum() else np.nan),
         })

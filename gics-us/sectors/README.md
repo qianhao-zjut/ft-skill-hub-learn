@@ -4,69 +4,65 @@
 
 | 板块 | 指数权重 | PE_TTM | 净利同比 | 覆盖 | 板块页 | 下钻报告 |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [45 信息技术](45-information-technology/README.md) | **35.31%** | 25.4 | **+84.8%** | 97% | 76 家、22.95 万亿美元 | ✅ [453010 半导体](45-information-technology/453010-semiconductors.md) · [45301010 设备与材料](45-information-technology/45301010-semiconductor-materials-and-equipment.md) · [452010 通信设备](45-information-technology/452010-communications-equipment.md) |
-| [40 金融](40-financials/README.md) | 12.27% | 16.1 | **−7.1%** | 99% | 77 家、8.47 万亿 | ✅ [401010 多元化银行](40-financials/401010-banks.md) · [40201060 交易与支付](40-financials/40201060-transaction-payment-processing.md) · [40201030 多行业控股](40-financials/40201030-multi-sector-holdings.md) · [40203040 交易所与数据](40-financials/40203040-financial-exchanges-and-data.md) |
-| [35 医疗保健](35-health-care/README.md) | 10.25% | 35.7 | +30.1% | 98% | 60 家、6.87 万亿 | ✅ [351020 医疗服务](35-health-care/351020-health-care-providers.md) · [352010 生物科技](35-health-care/352010-biotechnology.md) |
-| [25 可选消费](25-consumer-discretionary/README.md) | 9.78% | 28.1 | +9.4% | 96% | 48 家、7.09 万亿 | ✅ [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) · [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) |
-| [50 通信服务](50-communication-services/README.md) | 9.57% | 17.9 | +14.1% | 100% | 19 家、7.11 万亿 | ✅ [502010 互动媒体与服务](50-communication-services/502010-interactive-media.md) |
-| [20 工业](20-industrials/README.md) | 8.41% | 26.9 | +7.0% | 100% | 83 家、5.53 万亿 | ✅ [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) |
-| [30 必需消费](30-consumer-staples/README.md) | 5.09% | 30.5 | +16.5% | 100% | 33 家、3.81 万亿 | ✅ [302010 饮料](30-consumer-staples/302010-beverages.md) · [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) |
-| [10 能源](10-energy/README.md) | 3.60% | 13.0 | **+149.8%** | 100% | 22 家、2.35 万亿 | ✅ [101020 石油天然气](10-energy/101020-oil-gas.md) |
+| [45 信息技术](45-information-technology/README.md) | **35.31%** | 25.1 | **+84.8%** | 99% | 76 家、22.95 万亿美元 | ✅ [453010 半导体](45-information-technology/453010-semiconductors.md) · [45301010 设备与材料](45-information-technology/45301010-semiconductor-materials-and-equipment.md) · [452010 通信设备](45-information-technology/452010-communications-equipment.md) · [451020 IT 服务](45-information-technology/451020-it-services.md) · [452030 电子元件与仪器](45-information-technology/452030-electronic-equipment-components.md) |
+| [40 金融](40-financials/README.md) | 12.27% | 15.8 | **−7.1%** | 99% | 77 家、8.47 万亿 | ✅ [401010 多元化银行](40-financials/401010-banks.md) · [40201060 交易与支付](40-financials/40201060-transaction-payment-processing.md) · [40201030 多行业控股](40-financials/40201030-multi-sector-holdings.md) · [40203040 交易所与数据](40-financials/40203040-financial-exchanges-and-data.md) |
+| [35 医疗保健](35-health-care/README.md) | 10.25% | 34.8 | +29.8% | 100% | 60 家、6.87 万亿 | ✅ [351020 医疗服务](35-health-care/351020-health-care-providers.md) · [352020 制药](35-health-care/352020-pharmaceuticals.md) · [352010 生物科技](35-health-care/352010-biotechnology.md) · [351010 医疗设备](35-health-care/351010-medical-equipment.md) |
+| [25 可选消费](25-consumer-discretionary/README.md) | 9.78% | 28.9 | +8.9% | 100% | 48 家、7.09 万亿 | ✅ [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) · [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) |
+| [50 通信服务](50-communication-services/README.md) | 9.57% | 17.3 | +14.1% | 100% | 19 家、7.11 万亿 | ✅ [502010 互动媒体与服务](50-communication-services/502010-interactive-media.md) |
+| [20 工业](20-industrials/README.md) | 8.41% | 27.1 | +7.0% | 100% | 83 家、5.53 万亿 | ✅ [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) |
+| [30 必需消费](30-consumer-staples/README.md) | 5.09% | 29.7 | +16.6% | 100% | 33 家、3.81 万亿 | ✅ [302010 饮料](30-consumer-staples/302010-beverages.md) · [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) |
+| [10 能源](10-energy/README.md) | 3.60% | 13.5 | **+149.8%** | 100% | 22 家、2.35 万亿 | ✅ [101020 石油天然气](10-energy/101020-oil-gas.md) |
 | [55 公用事业](55-utilities/README.md) | 2.14% | **18.5** | **+33.8%** | **100%** | 30 家、1.38 万亿 | ✅ [551010 电力公用事业](55-utilities/551010-electric-utilities.md) |
-| [60 房地产](60-real-estate/README.md) | 1.92% | **36.0** | **+3.3%** | **100%** | 29 家、1.28 万亿 | ✅ [601020 零售 REIT](60-real-estate/601020-retail-reits.md)（P/CFO 21.2） |
-| [15 原材料](15-materials/README.md) | 1.68% | 25.6 | +43.9% | 100% | 23 家、1.10 万亿 | ✅ [151040 金属与采矿](15-materials/151040-metals-mining.md) |
+| [60 房地产](60-real-estate/README.md) | 1.92% | **36.3** | **+3.3%** | **100%** | 29 家、1.28 万亿 | ✅ [601020 零售 REIT](60-real-estate/601020-retail-reits.md)（P/CFO 21.19） · [60108050 数据中心 REIT](60-real-estate/60108050-data-center-reits.md) |
+| [15 原材料](15-materials/README.md) | 1.68% | 24.9 | +44.3% | 100% | 23 家、1.10 万亿 | ✅ [151040 金属与采矿](15-materials/151040-metals-mining.md) |
 
-¹ **已废止**：公用事业与房地产的单季缺口在第 24 轮用 10-Q 的 inline XBRL 补齐（100% 覆盖），两行的 PE 与同比已按重建后的 CSV 更新。
+¹ 本表为 `sector-snapshot.csv` 快照口径（第 35 轮 DEF 14A 清理 + 主文档补缺后）。医疗与可选净利同比覆盖已达 100%，IT/金融 99%（各 1 家缺）；PE 四舍五入到一位小数展示，精确值见 CSV。
 
 ## 已完成的行业报告
 
 | 报告 | 板块 | 核心结论 |
 | --- | --- | --- |
-| [452010 通信设备](45-information-technology/452010-communications-equipment.md) | 45 信息技术 | 「78.07 倍全板块最贵」是假的：Arista 两个 Q4 的数据 bug（−20.51/−25.56 亿是 9 个月累计取负）+ Lumentum 77.57 亿转股清偿损失；修正后 **41.9**（剔 LITE 41.91 / 加回损失 42.2 两路径收敛）、中位 40.85；Cisco 35.5（AI 订单 93 亿 / 4.5 倍）、Arista 62.9（FY27 指引 185 亿 +38–40%）、Motorola 45.8；根因是 DEF 14A 被当季度数据（811 行 / 184 家，待系统修） |
-| [45301010 半导体材料与设备](45-information-technology/45301010-semiconductor-materials-and-equipment.md) | 45 信息技术 | 设备 26.95 比芯片 19.77 贵 36%，原因是分母（NVDA 占芯片净利 54.2%、PE 15.2）不是溢价；三家 AMAT/LRCX/KLAC 占 91.8% 市值/92.2% 净利、加权 26.83；Q3 营收 +47.5%、净利 +53.7%，LRCX 营业利润率首破 40%、AMAT 单季营收创历史新高；Qnity 40.4 倍不可用（carve-out）、AMAT Q4 约 3.9 亿费用待核；错位财年（AMAT 10 月 / LRCX·KLAC 6 月）；代码是 45301010 不是 45301020 |
-| [453010 半导体与半导体生产设备](45-information-technology/453010-semiconductors.md) | 45 信息技术 | 20 家、8.95 万亿美元、PE 20.2（剔 NVDA+MU 后 52.0）；单季净利 +149.5% 而股价三个月 −25.8%，市场在为 2027 年 capex 减速定价；美光 6.9 倍与 AMD 104 倍同属一个子行业 |
-| [401010 多元化银行 + 板块拆解](40-financials/401010-banks.md) | 40 金融 | 板块 14 个子行业 PE 跨度 9.63–35.68；−7.1% 同比主要是伯克希尔投资收益回落与 Fiserv 64.5 亿减值；银行 PE 11.24、PB 1.29 vs A 股 42 家 7.85、PB 0.56 全部破净 |
-| [351020 医疗保健提供者与服务](35-health-care/351020-health-care-providers.md) | 35 医疗保健 | 板块 35.73 倍的高估值来自制药（41.4）与生物科技（63.8），**医疗服务只有 18.36**；+30.1% 的四家公司贡献 70% 增量且只有 UNH 是经营改善；加回一次性后分位 93%→77% |
-| [502010 互动媒体与服务](50-communication-services/502010-interactive-media.md) | 50 通信服务 | Alphabet 云单季 307 亿（+103%）、营业利润率 36.2%，是本轮 AI 变现最硬的证据；板块 17.88 倍 / 13% 分位是 771 亿一次性收益撑出来的，剔除后 22.18 倍 / 50 分位；电信对照显示中美估值方向与银行相反 |
-| [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) | 25 可选消费 | 子行业 129 倍 PE 是特斯拉一个人造出来的（92.4% 市值、25.1% 利润）；通用 +151% 是 EV 减值 112 亿不重演 + IEEPA 关税退款 7 亿；中美利润方向相反（美国 +19.9% vs 中国 −23.1%、79 家亏损） |
-| [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) | 20 工业 | +140.5% 是波音从 −53.4 亿到 −1.2 亿的算术（上年 777X 计提 50 亿），交付量只从 160 增到 161 架；板块 +7% 被 Uber 49 亿递延税释放压低，剔除后 9%–18%；中国无 201010，改比 201060 机械（PE 25.6 vs 43.7、增速 +31% vs +6.8%） |
-| [101020 石油、天然气与消耗性燃料](10-energy/101020-oil-gas.md) | 10 能源 | 炼化三家占 13% 市值、45% 利润增量，PE 7.5 倍——柴油对布伦特价差从 21.05 涨到 72.27 美元/桶，纽约港柴油 crack 破 100；中游 PE 20.4 是最贵的一段；油服 +14.4% 说明高油价没变成资本开支；与 A 股 81 家（PE 14.1、+25.9%、含 27 家煤炭）对照 |
-| [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) | 30 必需消费 | 41.84 倍不是零售估值：WMT 47.60 + COST 47.98 占 91.8% 市值、78.2% 净利，其余三家 15.65、PE 中位 17.96；Q3 报告 −1.4%，剔除两边一次性后 **+5.7%**（WMT 20.81 亿投资收益消失、7 亿 PhonePe 费用基期、TGT 2.28 亿关税退款、COST 0.73 美元/股）；48 倍的机制是会员费（COST 续费率 90.0%、会员费 +6.2%）与广告（WMT 美国 +37%），不是商品毛利；五家全是零售财年，"2026Q3"实际是财政三季度 |
-| [302010 饮料](30-consumer-staples/302010-beverages.md) | 30 必需消费 | 板块 88 分位是"超大市值现象"：剔除 WMT/COST 后 24.66/83.3%，再剔 PG/KO/PM 后 23.19/57.1%，而 PE 中位只有 20.1；饮料 24.86 倍与 A 股 302010 的 24.3 倍几乎相同，但利润 +13.7% vs −8.3%；KO 27.7 vs PEP 17.9 的裂口是确定性溢价 |
-| [151040 金属与采矿](15-materials/151040-metals-mining.md) | 15 原材料 | 板块 +43.9% 的 62% 来自化工三家从亏损转正（LYB/DOW/ALB 贡献 25.1/40.7 亿）；金属三段 PE 仅 14.94，纽柯 +116%、STLD +90% 靠 50% 关税墙（HRC +27%），而中国 43 家钢厂 Q3 单季亏 51 亿由盈转亏；黄金两国 PE 都 12 倍 |
-| [601020 零售 REIT](60-real-estate/601020-retail-reits.md) | 60 房地产 | 板块 PE 35.2 无经济含义，改 P/CFO **21.2**；同子行业内 PE 与 P/CFO 排序相反（Realty Income 40.3 vs 13.8、Simon 16.1 vs 19.6）；Simon 入住率 96.5%、租金 +6.1%、租户销售 +14.8%，P/CFO 19.6 与公司 P/FFO 16.6 交叉验证；与 A 股 88 家开发商（−1,677 亿、61 家亏损）为两种资产 |
-| [551010 电力公用事业](55-utilities/551010-electric-utilities.md) | 55 公用事业 | **AI 用电需求只兑现给有存量发电的公司**：VST +75%、XEL +83%、NRG +273% 占 10 家 Q3 样本增量的 88%，受监管的 SO/DUK/AEP 仍 3%–5%；中国 551010 同期单季 **−40.4%**、火电 −75.3%；板块唯一全覆盖季度是 2026Q1（+23.7%，30/30），Q3 只有 10/30 且源数据缺失 |
-| [451030 软件](45-information-technology/451030-software.md) | 45 信息技术 | 软件 29.7 倍被微软（57.7% 市值/70.6% 利润）拉低，**剔除后 42.6 倍**；Azure 单季 331.7 亿（+48%，指引 49–50%），Foundry 收入翻三倍；传统 SaaS 只有 11–16 倍（ADBE 11.5/CRM 14.0/INTU 16.3）而 AI 概念股 146–2,762 倍；中国 140 家 9M 亏 3 亿、75 家亏损 |
-| [403010 保险](40-financials/403010-insurance.md) | 40 金融 | 保险 12.26 倍是金融里最便宜，但 **Q3 报告 −6.9% 是会计幻觉**——Allstate（巨灾 5.58→16.50 亿+出售健康险收益）、Aflac（投资损失 10.72 亿）、CINF（投资收益 −6.57 亿）三家拖累，**剔除后 +12.1%**；财险 PE 9.63 vs 经纪 24.24；与 A 股 5 家（PE 10.1、PB ≤1.50、Q3 −408 亿、营运 +15.8%）对照 |
-| [352020 制药](35-health-care/352020-pharmaceuticals.md) | 35 医疗保健 | **增长只剩礼来一家**（7 家营收 +10.4%，礼来占增量 70%，剔除后 +3.9%）；**Q3 −22.9% 几乎全是强生滑石粉 −49.4 亿，剔除后 −1.8%**；礼来占市值 49.7%、non-GAAP PE 37.5–38.6；默沙东 140.26 倍失真；百时美 12.53 倍是"悬崖已计价"；与 A 股 281 家（PE 44.5、+18.2%、91 家亏损）对照 |
-| [252010 家庭耐用消费品](25-consumer-discretionary/252010-household-durables.md) | 25 可选消费 | **同一个代码两种行业**：美国是房子+小家电+玩具（7 家），中国是白电（10 家）；美国内部**建商 −26.8% vs 非房 +54.8%，差 82 个百分点**（房贷 7.44%、NAHB 14 年最低、Lennar 毛利 17.5%→15.8%）；中国白电 PE 13.2、归母 −5.7% 但**扣非 −30.0%**（汇率会计 + 空调内销 −15.1%） |
-| [253010 酒店、度假村与邮轮](25-consumer-discretionary/253010-hotels-resorts-cruise.md) | 25 可选消费 | **三种模式差 2.7 倍**：邮轮占 23% 市值/43% 利润、PE 15.79；酒店品牌占 32% 市值/22% 利润、PE 42.13（Hilton 48.22）；OTA 占 44% 市值/35% 利润、PE 37.12；**BKNG/MAR/HLT 的 PB 为负**（回购，PB 不可用）；RCL 容量 +8%、净收益率仅 +0.9%，2027 预订高十几 |
-| [452020 技术硬件](45-information-technology/452020-technology-hardware.md) | 45 信息技术 | **AAPL 占 86.1% 市值/68.2% 利润，只贡献 16% 的增量**；剔除 AAPL 后 PE **13.11**（全市场最便宜硬件）；84% 增长来自 AI 服务器（DELL 收入 +103%、AI 服务器 +291%、积压 1,323 亿）与存储涨价（SNDK 收入 +378%、PE 5.57）；惠普 −3% 是唯一负增长；与 A 股 182 家（PE 24.9、+41.3%、64 家亏损）对照 |
-| [402030 资本市场](40-financials/402030-capital-markets.md) | 40 金融 | **估值与利润完全反向**：投行 14.88 倍占 49.1% 利润、交易所 29.32 倍占 19.4% 利润、资管 20.52 倍；**Q3 +6.7% 被阿波罗一家拖累 −27.9 亿**（GAAP 亏 10.6 亿因 Athene 投资组合未实现损失，调整后净利 +12.93 亿），**剔除后 +17.7%**；高盛 +29%、CBOE +42%；金融内部完整阶梯：支付 35.7 > 交易所 29.3 > 资管 20.5 > 投行 14.9 > 保险 12.3 > 银行 11.5 |
-| [101010 油服 + 中游储运](10-energy/101010-services-and-midstream.md) | 10 能源 | **同一条能源链四段敏感度差 46 倍**（炼化 +665.6% > 上游 +85–129% > 中游 +27.4% > 油服 +14.4%）；**油服是"客户资本开支的二阶导数"**——达拉斯联储 E&P 资本开支指数 42.7→35.3、设备利用率 41.9→**25.7**，但 2027 预算基准油价从 59 上调到 **73 美元**；中游是"收费公路"，PE 20.42 为能源内部最高；Cheniere 的衍生品损益让 8 家曲线 17–93 亿，剔除后 37–55 亿很平 |
-| [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) | 25 可选消费 | **21.98 倍 PE 是三笔 Anthropic 重估算出来的**：TTM 净利 1,347.8 亿美元含 2026H1 约 694 亿税前投资重估，按营业利润口径 **28.41**、剔重估 **35.8–37.1 倍**；AWS 占收入 22.8% 却贡献 **63.3%** 营业利润、零售利润率仅 6.6%，TTM 自由现金流 **−424 亿**（capex 约 2,200 亿）；板块 25 的"10% 分位"剔除后回到历史中位 **35.9**；沃尔玛/好市多在 301010 拿 **41.84 倍**（剔两家 15.65），同一门生意被 GICS 拆成两个板块 |
-| [40201060 交易与支付处理](40-financials/40201060-transaction-payment-processing.md) | 40 金融 | **35.68 倍是两张卡的估值**：V+MA 占子行业 87.8% 市值、88.6% 利润（36.31/35.87 倍）；**Q3 −41.6% 全部来自 Fiserv 一笔 64.52 亿美元商誉减值（拖累 −67.3 亿），剔除后 +11.6%**；四套口径 14.07–38.01 倍；**客户激励 +21% > 收入 +13%、FY2027 有 25% 交易量续约**；FIS 的 3.74 倍是 Q1 处置 45% Worldpay 股权的 21 亿收益（正常化 9.5 倍）；GPN 买 Worldpay 让营收 +63.7% 而 FIS 自己披露 pro forma 只有 +3.7%；A 股无卡组织 |
-| [40203040 金融交易所与数据](40-financials/40203040-financial-exchanges-and-data.md) | 40 金融 | 29.32 倍含一家负净利公司：COIN TTM −6.6 亿（加密公允价值），剔除后 **27.21**、中位 26.57、订阅组 28.29 / 交易所组 26.33；对银行 11.24 的 2.6 倍溢价来自收入形状；NDAQ 31.45 是软件定价（Solutions 79%）；MSCI PB −15.50 → 只能用 PE；`40201040` 特殊金融在标普 500 是 0 家（交接文档的原待办写错） |
-| [40201030 多行业控股（伯克希尔）](40-financials/40201030-multi-sector-holdings.md) | 40 金融 | **PE 16.20 既高估又低估**：分母 38.7% 是投资收益（298.5 亿）、分子 55.4% 是现金与股票（6,924.6 亿）；扣证券后实业 **11.78 倍**、再扣债 **9.01 倍**。Q3 净利 −28.2% 中 −79.0 亿是投资收益、营业利润只 −5.8%；**保险承保 −42.9% 而浮存金升到 1,785 亿**；Abel 回购加速（96 亿/季）；保险板块合计缺 GEICO |
-| [352010 生物科技](35-health-care/352010-biotechnology.md) | 35 医疗保健 | **没有"盈利增速"，只有 IPR&D 的时间差**：Q3 +28.2% 中 ABBV 一家贡献 +40.3 亿（板块增量 27.1 亿的 **149%**），来源是"上年 IPR&D 26.80 亿 → 今年 2.16 亿"；2026Q2 单季 −24.0 亿全部来自 Gilead **111.83 亿 IPR&D** + 17.5 亿 NSCLC 减值；**9 家只有 ABBV+AMGN 在赚钱（88.6% 净利），其余 7 家合计 25.5 亿、3 家亏损**；剔负分母后 PE **37.06**；ABBV PB −112.85；A 股生物制品 55 家 TTM 净利 −18 亿（PE 不可用） |
+| [452010 通信设备](45-information-technology/452010-communications-equipment.md) | 45 信息技术 | 「78.07 倍全板块最贵」是假的（Arista 委托书 bug + LITE 转股亏损）；清理白名单后整体 61.74、剔 LITE **41.9**，较 IT 板块 25.12 高 66.8%；Cisco 35.5、Arista 62.9；ANET 2024Q4 白名单重算为 8.01 亿 |
+| [45301010 半导体材料与设备](45-information-technology/45301010-semiconductor-materials-and-equipment.md) | 45 信息技术 | 设备 26.98 比芯片 19.24 贵 **40.2%**（原 36.3%），原因是分母（NVDA 占芯片净利 52.7%）不是溢价；三家占净利 92.3%；Q3 营收 +47.5%、净利 +53.7%；错位财年与 Qnity carve-out 口径坑 |
+| [453010 半导体与半导体生产设备](45-information-technology/453010-semiconductors.md) | 45 信息技术 | 20 家整体 PE **19.68**（AVGO TTM 补缺 454.66 亿后更新），剔 NVDA+MU 后 **46.11**；2026Q3 单季净利 1,405 亿、同比 +140.0%；美光低倍与 AMD 高倍并存 |
+| [401010 多元化银行 + 板块拆解](40-financials/401010-banks.md) | 40 金融 | 银行 PE **11.08**、Q3 净利 +3.2%（花旗 TTM 补缺 193.32 亿）；金融板块 PE 15.76、分位 76.7%，−7.1% 主要是会计非银行恶化 |
+| [351010 医疗保健设备与耗材](35-health-care/351010-medical-equipment.md) | 35 医疗保健 | 设备 Q3 +14.09% 由 MDT 一笔 **19.83 亿税前 MiniMed 分拆收益**撑起（剔 MDT 后 15 家 **−4.58%**）；设备 PE **32.17**（扣税前收益分母下限 **34.36**）；ISRG 主业 OI 剔 4.5 亿诉讼后 **+37.24%**；A 股 140 家器械 PE **40.5** 高于美国 |
+| [351010 医疗保健设备与耗材](35-health-care/351010-medical-equipment.md) | 35 医疗保健 | 设备 Q3 +14.09% 由 MDT 一笔 **19.83 亿税前 MiniMed 分拆收益**撑起（剔 MDT 后 15 家 **−4.58%**）；设备 PE **32.17**（扣税前收益分母下限 **34.36**）；ISRG 主业 OI 剔 4.5 亿诉讼后 **+37.24%**；A 股 140 家器械 PE **40.5** 高于美国 |
+| [351020 医疗保健提供者与服务](35-health-care/351020-health-care-providers.md) | 35 医疗保健 | 医疗 +29.8% 有低基数成分（剔一次性 **+19.8%**）；351020 PE 18.43 低于板块 **34.77**，板块贵来自制药与生物科技；加回一次性后分位降至 76.7% |
+| [502010 互动媒体与服务](50-communication-services/502010-interactive-media.md) | 50 通信服务 | Alphabet 云收入翻倍是 AI 变现硬证据；通信板块快照 PE 17.30（序列 10% 分位）受 771 亿重估影响，剔除后快照 PE 21.32、重建分位 43.3% |
+| [251020 汽车制造](25-consumer-discretionary/251020-automobiles.md) | 25 可选消费 | **福特 Q4 净亏 110.64 亿（EV 减值）使整车 TTM 合计 −6.11 亿、整体 PE 不可用**；分层为特斯拉自算约 483 倍对通用约 19.5 倍、福特亏损；通用 +151% 仍含减值不重演与关税退款 |
+| [201010 航空航天与国防](20-industrials/201010-aerospace-defense.md) | 20 工业 | 工业 +7% 受波音与 Uber 基数对冲（真实区间 9%–18%）；A&D +140.5% 是波音减值停止而非交付复苏（160→161 架）；中国无同代码改比机械 |
+| [101020 石油、天然气与消耗性燃料](10-energy/101020-oil-gas.md) | 10 能源 | 能源 +149.8% 靠柴油价差，炼化 PE 7.48 是周期顶折价；中游 PE **22.19** 最贵，板块快照 PE 13.49、固定子集重建分位 **33.3%**（子集口径） |
+| [301010 必需消费综合零售](30-consumer-staples/301010-consumer-staples-merchandise-retail.md) | 30 必需消费 | 40.73 倍由 WMT/COST 撑起（91.8% 市值），剔后 15.65 倍；子行业剔一次性同比 +5.7%，板块 30 报告 +16.6% / 剔后 **+19.0%**；五家全为零售财年 |
+| [302010 饮料](30-consumer-staples/302010-beverages.md) | 30 必需消费 | 软饮 PE **24.98** 对 A 股 24.3 但增速方向相反；板块 87.5 分位是超大市值现象（剔 WMT/COST 后 24.71/86.7%，再剔 PG/KO/PM 后 **23.28/57.1%**） |
+| [151040 金属与采矿](15-materials/151040-metals-mining.md) | 15 原材料 | 板块 **+44.3%** 中约 **61%**（61.1%）来自化工三家低基数修复（DOW TTM 转亏后 Commodity Chemicals PE 不可用）；关税墙下美中钢铁盈利分野不变 |
+| [601020 零售 REIT](60-real-estate/601020-retail-reits.md) | 60 房地产 | 板块 PE 36.31 失真，**P/CFO 21.19（29/29 满覆盖）**才是锚；零售内 PE 与 P/CFO 排序相反；中美地产是收租 REIT 与卖房开发商两种资产 |
+| [60108050 数据中心 REIT](60-real-estate/60108050-data-center-reits.md) | 60 房地产 | 官方码 `60108050`；EQIX/DLR 真 P/FFO 34.32/21.82（合并 **28.08**）在**正常化 P/AFFO**（24.90/26.57，合并 **25.52**）与 EV/Adj EBITDA（25.04/23.79，合并 **24.52**）下裂口基本收敛；DLR 26Q2 有 1.879 亿美元 Net promote，EQIX 每年 5.42 亿 SBC 加回与 47–57 亿扩张 capex 决定其 1.92% 低股息率；A 股首批 IDC 公募 REIT 为 90% 强制分红资产包 |
+| [551010 电力公用事业](55-utilities/551010-electric-utilities.md) | 55 公用事业 | AI 用电为真但 Q3 +33.8% 含约三成一次性（剔后 +22.9%）；电力子行业 PE 19.17 混装两类资产；公用 8 个季度现已全部 30/30 满覆盖 |
+| [451030 软件](45-information-technology/451030-software.md) | 45 信息技术 | 软件 29.7 倍被微软（57.7% 市值/70.6% 利润）拉低，剔除后 42.6 倍；传统 SaaS 11–16 倍 vs AI 概念股高倍数分层不变 |
+| [451020 IT 服务](45-information-technology/451020-it-services.md) | 45 信息技术 | 7 家整体 PE **19.88**（IT 咨询 19.15、互联网 27.54）；Q3 净利表观 **+39.28%** 系 2025Q3 基数四坑（H.R.1 税/商誉减值/ACN 优化成本），纯税后精确加回后 **+15.05%**、税前 EBT 可比 **+5.51%**（营收 +5.17%）；IBM 占 IT 咨询 60.9% 市值、PE 24.07，剔后其余 3 家 **14.52**；Gartner 商誉减值后 4 个月卖掉 Digital Markets、3 家 PB 为负 |
+| [452030 电子元件与仪器](45-information-technology/452030-electronic-equipment-components.md) | 45 信息技术 | 官方四级 `45203015`（电子元件）、`45203010`（仪器）、`45203020`（EMS）、`45203030`（分销）共 11 家整体 PE **29.66**；ROP 17.29 倍系 10.59 亿美元 Indicor 投资收益压分母，正常化 **25.53–26.62 倍**；COHR 核心 OI **+124.37%** 被上年 1.15 亿卖业务收益掩盖，优先股转股后普通股可享净利 +99.45%，NVIDIA 20 亿美元入股；APH 有机营收 +37%；JBL 标签重复已用 10-K 差分校正，EMS 全窗口营收/净利 +23.30%/+44.54%（核心 OI +25.77%） |
+| [403010 保险](40-financials/403010-insurance.md) | 40 金融 | 保险 PE 12.22；Q3 −6.9% 是投资与巨灾会计幻觉，剔除 ALL/AFL/CINF 后 **+12.1%**；财险 **9.61** vs 经纪 24.24 |
+| [352020 制药](35-health-care/352020-pharmaceuticals.md) | 35 医疗保健 | 制药 PE 40.94（VTRS TTM 置空），增长只剩礼来（剔后 +3.9%）；Q3 同比 **−23.9%** 几乎全是强生滑石粉，两期剔 JNJ 后 **−2.9%** |
+| [252010 家庭耐用消费品](25-consumer-discretionary/252010-household-durables.md) | 25 可选消费 | 同代码不同生意（美国房子+小家电 vs 中国白电）；建商 Q3 **−27.8%** 对非房 +54.8%，利率驱动分化方向不变 |
+| [253010 酒店、度假村与邮轮](25-consumer-discretionary/253010-hotels-resorts-cruise.md) | 25 可选消费 | **Booking TTM 补至 71.78 亿（原停在 2012Q4）使 OTA PE 降至 20.03、利润占 49.6%**；子行业整体 PE 22.44；品牌与邮轮仍差约 2.7 倍，PB 为负不可用 |
+| [452020 技术硬件](45-information-technology/452020-technology-hardware.md) | 45 信息技术 | AAPL 占 86.1% 市值只贡献 16% 增量，剔除后 PE 13.11；增长来自 AI 服务器与存储涨价 |
+| [402030 资本市场](40-financials/402030-capital-markets.md) | 40 金融 | 资本市场 PE 18.19；**投行以 37.5% 市值贡献 53.4% 利润仅得 12.78 倍，交易所占 18.1% 利润却得 29.41 倍**；金融阶梯 35.58 > 29.41 > 21.23 > 12.78 > 12.22 > 11.08 |
+| [101010 油服 + 中游储运](10-energy/101010-services-and-midstream.md) | 10 能源 | 四段敏感度差 46 倍：油服滞后资本开支仅 +14.4%；中游按 take-or-pay 收租拿最高 PE **22.19**（WMB 补缺后配对同比 +24.1%） |
+| [255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md) | 25 可选消费 | 22 倍 PE 含约 694 亿税前重估，剔后 35.8–37.1 倍；板块全样本分位由 10% 修正为 **20%**（2019 批次 10%），板块剔重估后 PE **37.3**（分位约 60%） |
+| [40201060 交易与支付处理](40-financials/40201060-transaction-payment-processing.md) | 40 金融 | 支付 PE **35.58** 是 V+MA 估值（占 88.6% 利润）；Q3 −41.6% 源于 Fiserv 64.52 亿减值，剔除后 +11.6%；两个 Q4 净利已补全至 9/9 家 |
+| [40203040 金融交易所与数据](40-financials/40203040-financial-exchanges-and-data.md) | 40 金融 | 29.41 倍含 COIN 负利润（TTM −7.02 亿），剔除后 **27.24**；订阅组比交易所组贵，对银行 11.08 的溢价为 **2.65 倍** |
+| [40201030 多行业控股（伯克希尔）](40-financials/40201030-multi-sector-holdings.md) | 40 金融 | PE 16.20 失真：扣现金与股票组合后实业 11.78 倍、再扣债 9.01 倍；保险板块合计缺 GEICO |
+| [352010 生物科技](35-health-care/352010-biotechnology.md) | 35 医疗保健 | 生物科技 63.77 倍源于 IPR&D 时点差与亏损分母（剔负分母 37.06），核心逻辑不变；占医疗 TTM 净利比重更新为 11.3% |
 
 ## 板块报告的选择顺序（下一轮）
 
-**11 个板块的板块级报告已全部完成（2026-12-28），第二轮转向"第二篇行业深度"**：
+前 16 项原排期已全部完成或闭环（跨板块综述 ✅、公用/房地产单季缺口 ✅、2019 批次成分口径 ✅）。**第 35 轮完成了 DEF 14A 委托书污染根治与主文档净利补缺**，下一轮的优先方向改为：
 
-1. ✅ 信息技术第二篇已完成：[451030 软件](45-information-technology/451030-software.md)。
-2. ✅ 金融第二篇已完成：[403010 保险](40-financials/403010-insurance.md)。
-3. ✅ 医疗第二篇已完成：[352020 制药](35-health-care/352020-pharmaceuticals.md)。
-4. ✅ 可选消费第二篇已完成：[252010 家庭耐用消费品](25-consumer-discretionary/252010-household-durables.md)。
-5. ✅ 可选消费第三篇已完成：[253010 酒店、度假村与邮轮](25-consumer-discretionary/253010-hotels-resorts-cruise.md)。
-6. ✅ 信息技术第三篇已完成：[452020 技术硬件](45-information-technology/452020-technology-hardware.md)。
-7. ✅ 金融第三篇已完成：[402030 资本市场](40-financials/402030-capital-markets.md)。
-8. ✅ 能源第二篇已完成：[101010 油服 + 中游储运](10-energy/101010-services-and-midstream.md)。
-9. ✅ 可选消费第四篇已完成：[255030 综合零售](25-consumer-discretionary/255030-broadline-retail.md)（AMZN 占子行业 98.6%，22 倍 PE 里含 694 亿税前投资重估）。
-10. ✅ 金融第四篇已完成：[40201060 交易与支付处理](40-financials/40201060-transaction-payment-processing.md)（V+MA 占 88.6% 利润；Fiserv 64.52 亿商誉减值把子行业打成 −41.6%）。
-11. ✅ 医疗第三篇已完成：[352010 生物科技](35-health-care/352010-biotechnology.md)（PE 63.77 是三家亏损公司算出来的，剔后 37.06；Q3 +28.2% 全来自 ABBV 的 IPR&D 基数）。
-12. ✅ 金融第五篇已完成：[40201030 多行业控股（伯克希尔）](40-financials/40201030-multi-sector-holdings.md)（GICS 代码已核为 40201030；同时修正了支付子行业的代码 402020 → **40201060**）。
-13. **下一篇：写跨板块综述「现金流确定性定价范式」**（已在保险/金融/消费/零售/能源五次验证，含 REIT 与科技硬件的反例）。
-14. 补 Q3 单季数据：公用事业 20/30、房地产 9/29 在 SEC XBRL 里缺失。
-15. 历史 PE 序列按当时成分名单重建，补齐能源/公用事业/房地产分位。
-16. ✅ 跨板块综述已完成：[现金流确定性](../cross-sector-cash-flow-certainty.md)（121 个子行业检验：跨板块 ρ≈−0.11；五条手工链全部成立；附五步决策树与 `synthesis_volatility.py` 工具）。
+0. ~~真 FFO 与 351010 医疗设备深化~~（**第 37 轮已完成**：REIT 公司披露真 FFO 覆盖 **26/29 家、94.75% 市值**（P/FFO **22.01** vs 同口径 P/CFO 20.96；CBRE/CSGP/WY 不披露），新增 `verify_reit_ffo.py`；新增 **351010 医疗设备与耗材**深度报告与 `verify_med_eq.py`）。
+1. ~~TTM 口径加固专项~~（**第 36 轮已完成**：7 家 16 周财季/错位区间链重拼、9 家 `ttm_src=unavailable` 置空并同步剔除整体法 PE 分子分母、废除富途 `net_profit` 兜底、SYY CIK 核实为 96021、33 个 verify 全绿；详见 `../methodology.md` §7.9 与 `../STATUS.md` §1.1）。
+2. ~~中游 EV/EBITDA 所需净债务与真 EV/EBITDA~~（**第 38 轮已完成**：中游 EBITDA 补至 5/5（TTM 363.99 亿美元、利润率 30.9%），统一 2026-09-30 时点提取债务/现金/NCI，公司披露 Adjusted EBITDA TTM 三路径互验全 0 差；**匹配 NCI 口径的 EV/Adjusted EBITDA 整体 12.95 倍**，分公司 LNG 11.37 / OKE 11.45 / KMI 11.76 / TRGP 14.97 / WMB 15.95，大幅改写 PE 排序；新增 `company-ev.csv` 与 `verify_midstream_ev.py`（全量 36 个 verify 全绿），并回改 `101010-services-and-midstream.md`）。
+3. ~~科技硬件外尚未成篇的 IT 子行业~~（**第 39 轮已完成**）：新增第 29 篇深度 `451020-it-services.md`（`45102010` IT 咨询 4 家 + `45102030` 互联网服务与基础设施 3 家，整体 PE **19.88**；Q3 净利表观 **+39.28%** 主要是 2025Q3 一次性税/商誉减值/ACN 优化成本的基数坑，加回三笔税后精确项后 **+15.05%**，税前 EBT 可比口径 **+5.51%**；新增 `itsvc-451020.csv` 与 `verify_it_services.py`（全量 **37 个 verify** 全绿））。
+4. ~~数据中心 REIT 深化~~（**第 40 轮已完成**）：新增第 30 篇深度 `60108050-data-center-reits.md`（官方四级码 `60108050`）与 `dc-reits.csv`、`verify_dc_reits.py`。核心结论：EQIX/DLR 真 P/FFO 34.32 vs 21.82 的假裂口在正常化 P/AFFO（24.90 vs 26.57，合并 **25.52**）和 EV/Adj EBITDA（25.04 vs 23.79，合并 **24.52**）下基本收敛，全量 **38 个 verify** 全绿。
+5. ~~电子元件、仪器与制造服务 `452030` 组~~（**第 41 轮已完成**）：新增第 31 篇深度 `452030-electronic-equipment-components.md`（11 家整体 PE **29.66**，ROP 正常化 PE **25.53–26.62**，COHR 核心 OI +124.37%，补全 JBL/KEYS 财季差分）与 `elec-452030.csv`、`verify_elec_452030.py`（151 项硬断言，全量 **39 个 verify** 共 **1,170** 条 OK）。
+6. **下一轮第一优先**：**仓库季度标签序列错配与重复全仓扫描治理**（第 41 轮实证 JBL `2025Q3` 与 `2025Q4` 重复装入 `2025-09-01~11-30` FY26 Q1 值、真 FY25 Q4 缺失，KEYS Q4 营收为 NaN；扫 500 家 `company-quarterly.csv` 中的重复值/跨窗区间并治理根因）。备选：油服 3 家（SLB/BKR/HAL）净债务采集与 EV/EBITDA 补齐（接第 38 轮中游 EV 方法）。

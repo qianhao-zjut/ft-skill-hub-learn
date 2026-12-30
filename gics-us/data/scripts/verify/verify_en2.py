@@ -15,10 +15,10 @@ midt = t[t.index.isin(mid.symbol)]
 checks = {
     "油服家数": (len(sv), 3),
     "油服市值(亿)": (round(sv.mcap.sum() / 1e8, 0), 1435),
-    "油服 PE": (round(sv.mcap.sum() / sv.net_income_ttm.sum(), 2), 17.95),
+    "油服 PE": (round(sv[sv.net_income_ttm.notna()].mcap.sum() / sv.net_income_ttm.sum(), 2), 17.95),
     "中游家数": (len(mid), 5),
     "中游市值(亿)": (round(mid.mcap.sum() / 1e8, 0), 3614),
-    "中游 PE": (round(mid.mcap.sum() / mid.net_income_ttm.sum(), 2), 20.85),
+    "中游 PE": (round(mid[mid.net_income_ttm.notna()].mcap.sum() / mid.net_income_ttm.sum(), 2), 22.19),
     "合计市值(亿)": (round((sv.mcap.sum() + mid.mcap.sum()) / 1e8, 0), 5049),
     "占能源%": (round((sv.mcap.sum() + mid.mcap.sum()) / e.mcap.sum() * 100, 1), 21.5),
     "油服 Q3 同比%": (round((svt.b.sum() / svt.a.sum() - 1) * 100, 1), 14.6),
@@ -26,7 +26,7 @@ checks = {
     "中游配对数": (len(midt), 5),
     "26Q3 合计(亿)": (round(qi["2026Q3"], 0), 62),
     "25Q3 合计(亿)": (round(qi["2025Q3"], 0), 51),
-    "24Q4 合计(亿)": (round(qi["2024Q4"], 0), 75),
+    "24Q4 合计(亿)": (round(qi["2024Q4"], 0), 63),
     "26Q2 合计(亿)": (round(qi["2026Q2"], 0), 85),
 }
 for k, (got, exp) in checks.items():

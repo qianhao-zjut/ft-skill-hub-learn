@@ -14,12 +14,12 @@ q3 = u[u.quarter.isin(["2025Q3", "2026Q3"])].pivot(index="symbol", columns="quar
 delta3 = (q3["2026Q3"] - q3["2025Q3"]).sort_values(ascending=False)
 
 checks = {
-    "板块 PE": (round(ut.mcap.sum() / ut.net_income_ttm.sum(), 2), 18.53),
+    "板块 PE": (round(ut[ut.net_income_ttm.notna()].mcap.sum() / ut.net_income_ttm.sum(), 2), 18.53),
     "板块家数": (len(ut), 30),
     "TTM净利(亿)": (round(ut.net_income_ttm.sum() / 1e8, 0), 747),
     "551010 家数": (len(el), 15),
     "551010 市值(亿)": (round(el.mcap.sum() / 1e8, 0), 7435),
-    "551010 PE": (round(el.mcap.sum() / el.net_income_ttm.sum(), 2), 18.67),
+    "551010 PE": (round(el[el.net_income_ttm.notna()].mcap.sum() / el.net_income_ttm.sum(), 2), 18.67),
     "551010 占板块%": (round(el.mcap.sum() / ut.mcap.sum() * 100, 1), 53.8),
     "2026Q1 同比%": (round((pair.b.sum() / pair.a.sum() - 1) * 100, 1), 23.7),
     "Q3 配对家数": (len(q3), 30),

@@ -1,48 +1,107 @@
 # 研究进度（STATUS）
 
-> 更新：2026-12-29（第 34 轮结束：452010 通信设备 + 发现 DEF 14A 数据 bug）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
+> 更新：2026-12-30（**第 41 轮结束：`452030` 电子元件、仪器与制造服务第 31 篇行业深度（整体 PE 29.66、ROP 正常化 PE 25.53–26.62）落地 + 全仓级联同步**；第 35–41 轮改动均留工作区未提交）。这份文件是**交接用的唯一状态源**，下次继续研究先读它，再读 `sectors/README.md` 的待办列表。
 
 ## 1. 当前状态一句话
 
-**11 个板块全景 + 单季走势 + 7 年估值分位已完成；行业深度报告 27 篇（覆盖 11/11 个板块）+ 跨板块综述 1 篇；数据管线 20 个采集构建脚本、13 张衍生表、31 个对账脚本；49 个 md 文件零断链。**
+**11 个板块全景 + 单季走势 + 7 年估值分位已完成；行业深度报告 31 篇（覆盖 11/11 个板块）+ 跨板块综述 1 篇；`sec_quarterly.csv` 100% 白名单（零 DEF 14A），TTM 491/500 家纯 SEC 连续 4 季（7 家 16 周财季链重拼、9 家显式置空）；第 37 轮补齐公司披露真 FFO（26/29 家、94.75% 市值、P/FFO 22.01）与 351010 医疗设备深度报告；**第 38 轮补齐中游（10102040）净债务与含 NCI 企业价值、公司披露 Adjusted EBITDA（三路径互验全 0 差）与 WMB 缺失 D&A（EBITDA 补至 5/5，非中游子行业数值零改动），算出整体 EV/Adjusted EBITDA 12.95 倍并更新 `101010` 报告估值节**；**第 39 轮新增第 29 篇 `451020-it-services.md`（7 家、5,022 亿美元市值、PE 19.88；表观 Q3 净利 +39.28% 经基数调整收敛到 +15.05% 税后纯加回 / +5.51% 税前 EBT）**；**第 40 轮再增第 30 篇 `60108050-data-center-reits.md`（EQIX/DLR 真 P/FFO 34.32/21.82 的裂口在正常化 P/AFFO 24.90/26.57 与 EV/Adj EBITDA 25.04/23.79 下基本收敛）**；**第 41 轮再增第 31 篇 `452030-electronic-equipment-components.md`（11 家整体 PE 29.66；ROP 17.29 倍投资收益型伪低 PE 正常化至 25.53–26.62，COHR 核心 OI +124.37% 被上年卖业务收益掩盖）**；实测 `check_links.py` **53 个 md 0 断链**、**39 个 `verify_*.py`（新增 `verify_elec_452030.py`）全部 rc=0 且 0 条 FAIL 明细（1170 条 OK）**、表格列数错位 0 处。**
 
-## 2. 已交付的 27 篇深度报告 + 1 篇综述
+
+## 1.1 第 36 轮（2026-12-30）TTM 口径加固摘要
+
+- **根因**：① `pull_sec.py` 单季 70–110 天与 9M 255–290 天窗口把零售/食品常见的 **16 周财季（约 112 天，`FY−9M` 的 9M 为 252 天）**排除；② `sec_quarterly` 按期末月 `quarter_of` 归季而 frames 用 SEC CY 标签，合并按标签导致同财季错位/重复（COST 2025Q4 曾重复 20.01 亿、缺相邻季）；③ 富途 `net_profit` 实测仅约 21% 公司与自身 `市值/pe_ttm` 隐含 TTM 接近（±5%），不能兜底 TTM。
+- **动作（`build_tables.py`）**：只加固 TTM 不动季度序列与同比。原 484 家健康 `sec_4q` 保留；16 家异常中 **7 家**经连续 4 财季区间链重拼（`sec_4q_16w_chain`：COST 97.39、PEP 108.96、AZO 26.58、KR 30.67、JBL 10.42、DPZ 6.09、FDS 5.33 亿，窗口见 CSV `ttm_window`），**9 家**置空 `unavailable`（FDX、HONA、FERG、VYLR、VTRS、IFF、FDXF、CLX、SKYD）并同步从板块/子行业整体法 PE **分子分母**剔除；子行业 PE 原先「分子含无 TTM 公司市值」的缺陷一并修正，新增 `ni_ttm_mcap_cov` 与板块 `ttm_ni_mcap_cov`。
+- **快照 PE 主要变化**：30 必需 30.55→**29.69**（301010 41.84→**40.73**、Food Retail 36.57→**17.96**）、20 工业 26.87→**27.06**（A&D 28.27→**28.56**）、35 医疗 34.96→**34.77**（制药 41.57→**40.94**、剔 LLY 37.94→**36.84**）、50 通信 17.39→**17.30**（剔 GOOGL 771 亿后快照 PE **21.32**）、15 原材料 25.21→**24.87**、25 可选 28.98→**28.93**、交易所与数据 29.37→**29.41**、软饮 24.92→**24.98**。**`sector-pe-percentile.csv`、季度同比与 8 季序列完全不变**（正文已逐处区分快照与序列 pe_current）。
+- **SYY CIK 核查**：SEC `company_tickers.json` 映射的 2134688（Sysco Holdings Corp）**无任何 10-K/10-Q**，实际定期报告仍由 **96021（SYSCO CORP，最新 10-Q 2026-09-26 期、11-04 申报）**提交，故保留 96021 并记入 `sources.md` 与 `methodology.md` §7.9。
+- **验收**：新增 `data/scripts/verify/verify_ttm.py`；26 个 verify 内自算整体法 PE 分子统一改为 TTM 覆盖市值；全量 **33 个 verify 全绿（0 FAIL 明细、747 条 OK）**，`check_links.py` 0 断链，全仓 0 表格列错位。所有改动与第 35 轮一样保留工作区未提交，供毛毛 review。
+
+## 1.2 第 37 轮（2026-12-30）真 FFO 与 351010 医疗设备摘要
+
+- **真 FFO 数据源切换**：放弃从 XBRL 拼 D&A 的 `净利+D&A` 近似（未扣处置收益且旧表只覆盖 16/29），改从业绩 **8-K EX-99**（Item 2.02 优先、无 2.02 回退 7.01，部分公司用本地 10-Q/10-K 与非 `<table>` 文本流补齐：PLD 高亮 Core FFO、IRM `<p>` 排版 `FFO (Nareit)`、VMRK 10-Q 调节表）解析公司披露值。
+- **脚本与产物**：新增 `data/scripts/pull_reit_ffo_filings.py`、`pull_reit_ffo_8k.py`（缓存 `data/raw/filings_html/`、`data/raw/reit_8k/`，含 `manifest.csv`）；重写 `data/scripts/build_reit_ffo.py`（离线缓存复跑约 15–25 秒，列等长配对 + NI 投票标定单位 + Core/Normalized 参考列 + 9M/双路径 **>3% 硬护栏拒用 TTM**）；更新 `build_reit_valuation.py` 合入真 FFO 列并同步 panel 最新 `net_income_ttm`（`reit-valuation.csv` 整体 PE 与权威快照一致回到 **36.31**、零售 **21.68**，`verify_re.py` 期望值同步修正）。
+- **真 FFO 核心结果**：覆盖 **26/29（94.75% 市值）**；24 家标准 Nareit/Real Estate FFO（整体 P/FFO **21.75**），PLD（Core FFO）与 VMRK（Normalized FFO）整家回退并标 `ffo_basis`（纯披露优先回退链保证单家口径不混季）。整体 **P/FFO 22.01**（覆盖 PE 36.49，同 26 家 P/CFO **20.96**）；22 家可双路径互验、**21 家差 <2%**（唯一 2–3% 区间为 BXP −2.55%，已写 CSV 未隐藏）。未覆盖仅 **CBRE、CSGP（服务类）与 WY（林业）**（公告与 10-K/10-Q 均无 FFO 披露）。零售 5/5 真 P/FFO **15.32**（SPG 16.71 / O 14.23）。WELL 特殊调节致 Nareit TTM 26.1 亿（P/FFO 75.00），公司 Normalized 参考 TTM 45.3 亿并列披露。
+- **医疗设备深化（351010）**：MSCI 官方核实代码（`351010` / `35101010` / `35101020`），报告落盘 `sectors/35-health-care/351010-medical-equipment.md`（12 节，16 家设备 + 3 家耗材）。设备 PE **32.17**（含耗材 19 家 **31.95**）；Q3 净利 +14.09% 中 MDT 增量 +14.28 亿（含 **19.83 亿美元税前 MiniMed 分拆收益**，10-Q 核实），剔 MDT 后 15 家 **−4.58%**（扣税前收益 PE 下限 **34.36**）。ISRG 收入 +21.7%、毛利率 68.37%，GAAP OI −22.00% 系 **4.50 亿反垄断诉讼和解**（剔后 **+37.24%**）；ABT 206 亿美元收购 Exact Sciences 致摊销/SG&A/利息大增（OI −33.98%，属真实经营成本未剔除）。A 股 140 家医疗器械 PE **40.5** 高于美国。10-Q 关键数字已写入 `sources.md` 第九节。
+- **同步与验收**：报告计数更新为 **28 篇深度 + 1 篇综述**（并补齐 `STATUS.md` 第 2 节此前漏列的 301010、40203040、45301010、452010 四行明细），根 README、`sectors/README.md`、医疗与地产 README、`601020`、`methodology.md`（新增 §7.10）、`data/README.md`、`data/sources.md`、`verify/README.md` 同步；新增 `verify_reit_ffo.py`（26 项）与 `verify_med_eq.py`（49 项）对账脚本。
+
+## 1.3 第 38 轮（2026-12-30）中游净债务与真 EV/Adjusted EBITDA 摘要
+
+- **本轮性质**：补数据缺口专项（排期第一优先），不新增独立报告篇数（仍 **28 篇深度 + 1 篇综述**，md 总数仍 **50**），成果直接写入既有 `101010-services-and-midstream.md` §8（第 8 节）及能源 README。
+- **新增脚本与表**：`data/scripts/pull_midstream_ev.py`（拉 5 家债务/现金/NCI/DD&A 的 SEC companyconcept 缓存与 2026-09-30 10-Q 主文档，并拉 Q3'26/FY25/Q2'26 三个窗口 8-K EX-99 到 `data/raw/midstream_8k/`；OKE Q2 财报新闻稿附在 Item 2.01/7.01 并购 8-K 中，已按正文含 Q2 关键词回退筛选，5×3 窗口齐 15 个文件）、`data/scripts/build_midstream_ev.py`（离线构建 `data/company-ev.csv`）。
+- **时点与 EV 口径**：资产负债表统一取 **2026-09-30**（5 份 10-Q 同一期末），债务含融资租赁不含经营租赁，现金只扣非受限现金（OKE 另有 40 亿美元收购专项现金列在非流动资产，主口径不扣、敏感性给扣除后 OKE 11.45→10.98 倍）。**NCI 严格匹配**：WMB（NCI 57.61 亿）、LNG（Consolidated Adjusted EBITDA，NCI 54.15 亿）、OKE（NCI 账面暴增至 91.94 亿）的 Adj EBITDA 含 NCI 份额，配 `EV_incl_nci`；KMI（NCI 12.32 亿）、TRGP（NCI 1.45 亿）Adj EBITDA 从归属股东净利出发，配 `EV_ex_nci`。5 家净债（1,346.4 亿）+NCI（217.5 亿）占含 NCI EV 总和的 **30.2%**。
+- **EBITDA 补全与三路径互验**：WMB 的 D&A 只报 YTD 被 `build_ebitda.py` 漏掉，新增 `fill_midstream_da_from_ytd`（严格限中游子行业 NaN 行：同标签 `FY25 2347 − 9M25 1754 + 9M26 1796 = 2389` 百万，聚合接口缺 9M26 时回 10-Q 现金流 HTML 并以 9M25 两处一致交叉验证）→ 中游 EBITDA **5/5（100% 市值）**、TTM EBITDA **363.99 亿美元**、利润率 **30.9%**、D&A/EBITDA **26.54%**；全样本 D&A 179→180、EBITDA 145→146，**非中游 D&A 非空 175 家不变**。公司 Adjusted EBITDA TTM 三路径（`Q4直披+9M` / `FY−9M+9M` / `Q4+6M+Q3`）互验 **5 家差全部 0.00%**；交叉锚：KMI 等于公告直披 LTM 91.89 亿，WMB 扣 8.57 亿设备款后杠杆率 3.80x 与公告一致。
+- **核心倍数与排序重排**：整体 EV/Adjusted EBITDA（Σ匹配口径 EV 5,164.00 亿 ÷ ΣAdj EBITDA 398.72 亿）= **12.95x**（统一全含 NCI 分子机械对照 12.99x，GAAP EV/EBITDA 14.23x，整体自算 PE 仍为 **22.19x** 未变）。分公司 EV/Adj EBITDA：**LNG 11.37 < OKE 11.45 < KMI 11.76 < TRGP 14.97 < WMB 15.95**。PE 口径 WMB 比 OKE 贵 103%（自算 29.92 vs 14.71），EV/Adj 口径只差 **39%**；LNG 因 9M 合并净利 57% 归少数股东、GAAP 受衍生品摆动，从 PE 中上水平变成 EV/Adj 最便宜一档。
+- **对账与级联**：新增 `verify_midstream_ev.py`（50 项硬断言，FAIL 非零退出），同步 `verify_ebitda.py` 期望值（中游 1.0/0.309/0.265、能源覆盖率 0.341、D&A 180/EBITDA 146）；文档已更新 `101010`（文首第 38 轮修正记录、§8 真 EV 全表与结论、§7 引用行、跟踪指标与数据缺口）、能源 README、根 README（核心发现第 33 条与待办）、`methodology.md`（§7.6 计数与 §7.11 新口径 + 变更记录）、`data/README.md`、`data/sources.md`（第十节含 10-Q 与 15 份 8-K EX-99 原始 URL）与 `sectors/README.md` 排期（下一轮第一优先转为科技硬件外 IT 子行业或数据中心 REIT）。
+
+## 1.4 第 39 轮（2026-12-30）451020 IT 服务深化摘要
+
+- **新增第 29 篇行业深度**：`sectors/45-information-technology/451020-it-services.md`（覆盖 `451020` IT Services 下两个官方四级子行业：`45102010` IT 咨询 4 家 + `45102030` 互联网服务与基础设施 3 家；`45102030` 官方代码已用 MSCI 2026 方法论核实，原 `45102020` 数据处理外包 2023 年迁工业 `20202030`）。IT 板块报告数 5→6，全仓行业深度 **28→29 篇**（+1 综述 = 30 篇），md 总数 **50→51**。
+- **核心反差点**：7 家市值 **5,022.0 亿美元**（占 IT 市值 2.19%、自由流通权重 0.77%），TTM 7/7 满覆盖（全 `sec_4q`）、零亏损公司，整体自算 PE **19.88**（IT 咨询 4 家 **19.15**、互联网 3 家 **27.54**）。Q3 净利表观同比 **+39.28%**（净增量 15.83 亿美元中 98.23% 来自 IBM/ACN/CTSH/IT 四家），但 2025Q3 基数同时有四坑：**H.R.1/OBBBA 税法一次性税同时压中 IBM（3.09 亿美元）和 CTSH（3.90 亿美元非现金递延税估值备抵）**，Gartner 计提 **1.50 亿美元不可抵税商誉减值**（Digital Markets，且 2026-02 以约 9,980 万美元出售该业务），ACN 的 **6.15324 亿美元优化成本全部落在 FY25 Q4**（仓库 `2025Q3`）。
+- **三层口径收敛**：①报告值 **+39.28%**；②只加回三笔税后精确项（共 8.49 亿美元）降至 **+15.05%**（再扣当期小额按有效税率折算为 **+14.27%**）；③零税率假设税前 EBT 路径（基期加 ACN 6.153 亿、当期扣 Gartner 处置收益 0.01386 亿）仅 **+5.51%**（加回当期 CTSH Project Leap 0.51 亿重组后 **+6.26%**），与营收 **+5.17%** 一致。ACN 上年 Q4 优化成本用 `FY 615.324M − 9M 0` 精确差分，本年 Q4 用 `FY 307.541M − 9M 307.541M = 0` 精确证明；ACN 正常化 PE（加回 10-K 披露税后净额 250M）由 16.08 降至 **15.61**。
+- **估值结构与重要防错**：IBM 占 IT 咨询 **60.89%** 市值、自算 PE **24.07**（其 Q3 营收 Software 占 45.6% +8.2%，Consulting 仅 +0.21%），把子行业 PE 从其余三家 **14.52** 拉高到 19.15；纯外包 ACN+CTSH 组合 PE **14.78**。IBM/CTSH/Gartner 的 25Q3 一次性坑**已滚出当前 TTM 窗口**，因此**同比失真但当前自算 PE 分母干净**。Gartner wallet retention 仅 98%–99%（老客户支出微缩）；AKAM 的 −16.46% 净利下滑是云基建成本扩张导致 OI −34.51% 的真实利润压缩而非一次性。VRSN/GDDY/IT **3 家 PB 为负**（回购/减值导致负净资产），PB 禁用。
+- **中美对照与数据交付**：`gics-china` 无同名 451020 报告，选替代口径申万二级 `IT服务Ⅱ` 并声明分类不同——131 家、总市值 11,252 亿元、Q3 营收 +23.97% 但净利 −58.79%、71/131 家单季亏损，TTM 归母合计 **−72.17 亿元**（整体亏损 PE 不可用）。新增离线可复跑脚本 `data/scripts/build_itsvc_451020.py`（从本地 10-Q/10-K HTML 解析 EBT 并对原文做存在性断言；ACN 用 FY−9M 差分并断言）生成 `data/itsvc-451020.csv`，新增 `verify_it_services.py`（62 项硬断言、FAIL 退出码 1）。同步 `sources.md` 第十一节（含全部 10-Q/10-K 原文 SEC URL）、`methodology.md` §7.12 与变更记录、IT README、根 README（第 34 条核心发现）与 `sectors/README.md` 排期（下一轮第一优先改为数据中心 REIT 深化）。
+
+## 1.5 第 40 轮（2026-12-30）数据中心 REIT（60108050）深化摘要
+
+- **新增第 30 篇行业深度**：`sectors/60-real-estate/60108050-data-center-reits.md`（官方代码经 MSCI 核实为 **`60108050`**，挂在 `601080` Specialized REITs 下；现行 `601020` 是房地产管理与开发，旧 `601020-retail-reits.md` 为兼容既有链接不改名但正文已注明）。全仓行业深度 **29→30 篇**（+1 综述 = 31 篇），md 总数 **51→52**。
+- **多口径估值矩阵（2 家 TTM 与市值覆盖均 100%）**：EQIX（市值 1,062.1 亿美元）与 DLR（672.4 亿美元）合并 **PE 67.37**（折旧压分母失真）与**真 Nareit P/FFO 28.08**（EQIX 34.32 / DLR 21.82，与 `reit-ffo.csv` 精确一致）；但在**正常化 P/AFFO**（DLR 从 TTM AFFO 27.19 亿美元中扣除 26Q2 的 **1.87871 亿美元 net promote** 后为 25.31 亿美元）下变为 **EQIX 24.90 / DLR 26.57**（合并 **25.52**，表观合并 24.83）；**扣 SBC 敏感性 P/(AFFO−SBC)** 为 **28.52 / 27.46**（合并 28.10）；2026-09-30 统一时点含融资租赁互斥债务 EV/Adjusted EBITDA 为 **25.04 / 23.79**（合并 **24.52**，DLR 公司 Adj EBITDA 调节已剔 promote 故不受水分影响）。DLR 另有 P/Core FFO(ex-promote) **22.95**（每股指引上调至 $8.30–$8.35，对应前瞻 **21.54x**），EQIX 每股 AFFO 指引 $43.71–$44.11（对应前瞻 **24.44x**）。
+- **为什么 Nareit FFO 裂口是假**：① DLR 26Q2 的 1.88 亿 net promote 在 FFO/Core FFO/AFFO 里都没扣（只有 ex-promote 扣）；② EQIX 的 `净利+D&A` 旧 proxy 27.76 倍虚低是因为把每年约 5.53 亿美元的**非地产设备/机电折旧**也加回了，而 Nareit FFO 不加回非地产折旧；③ EQIX TTM Nareit FFO 还含 Q4'25 集中确认的 **0.63 亿美元减值**（AFFO 已加回减值）。两家真正差别在现金投向：EQIX 正常化指引增速 +11–12%、MRR 双位数增长但 Q2 xScale fee / Q3 atNorth JV fee 提供正贡献（**公司未披露绝对美元扣减额，只引官方剔除后增速，不硬造扣减额**），且 AFFO 加回 TTM 5.42 亿 SBC、FY26 扩张 capex 指引 **47.1–56.9 亿美元**（约为 AFFO 的 1.2 倍）；DLR 拥有 **18 亿美元创纪录份额 backlog**、续租现金租金 **+11.8%**、同店占用率 93.4%，但起租平均滞后 **17 个月**、自算净杠杆 5.01x（公司口径 5.2x）。股息率 EQIX **1.92%** / DLR **2.72%**，远低于 A 股首批公募 IDC REIT（180901 润泽 / 508060 万国，2025-08-08 上市首日双涨停、公众配售仅 0.31%/0.22%，按 90% 强制分红对应 5%–7% 分派率口径，正文已区分发行价与市价口径并声明分类载体不可比）。
+- **数据与脚本交付**：`data/scripts/build_dc_reits.py` 纯离线解析本地 8-K 5 季/季度表与 10-Q BS 互斥债务行（正则按整行切数值 token 并先剥标签避免把 `(2)` 脚注当金额）生成 `data/dc-reits.csv`（2 行），并与 `reit-ffo.csv`、`reit-valuation.csv` 交叉断言（DLR Core FFO(ex-promote) 29.294 亿美元与 R37 `norm_or_core_ffo_ttm` 分毫不差）。`verify_dc_reits.py` **85 项硬断言**（FAIL 退出码 1）。同步 `sources.md` 第十二节（含 8-K/10-Q SEC 原文 URL 与 4 篇 A 股 REIT 公开来源链接）、`methodology.md` §7.13 与变更记录、地产 README、根 README（第 35 条核心发现）与 `sectors/README.md` 排期（下一轮第一优先改为 `452030` 电子元件、仪器与制造服务 11 家）。
+
+## 1.6 第 41 轮（2026-12-30）452030 电子元件、仪器与制造服务深化摘要
+
+- **新增第 31 篇行业深度**：`sectors/45-information-technology/452030-electronic-equipment-components.md`（官方层级经 MSCI 核实：`452030` Electronic Equipment, Instruments & Components 下 **`45203010`** 仪器 4 家、**`45203015`** 电子元件 3 家——跳号 15 而非 45203020——**`45203020`** 电子制造服务 3 家、**`45203030`** 技术分销 CDW 1 家）。IT 板块报告数 6→7，全仓行业深度 **30→31 篇**（+1 综述 = 32 篇），md 总数 **52→53**。
+- **估值与分层**：11 家总市值 **6,290.30 亿美元**（占 IT 市值 2.74%，SPY 自由流通权重和 0.9802%），TTM 11/11 满覆盖（JBL 为 `sec_4q_16w_chain`）且全盈利，整体自算 PE **29.66**、PE 中位 **29.91**；子行业整体 PE 为 `45203015` **37.23**、`45203010` **24.99**、`45203020` **23.55**、`45203030` **21.36**，与快照完全一致（零主表回改）。剔 ROP 投资收益正常化后全组 PE 为 **30.88–30.99 倍**。
+- **投资收益型伪低 PE（ROP）**：Roper 持有的 Indicor 股权（公允价值选择权计量）因 Indicor Instrumentation 以 50 亿美元企业价值售予 AMETEK（2026-08-26 交割，ROP 获税前现金 12.392 亿美元 + 约 0.33 亿托管款）产生估值上调，9M26 `Equity investment (gain) loss, net` 达 **10.587 亿美元**（集中在上半年确认，致 ROP 26Q2 单季净利达 11.69 亿美元、贡献 10 家序列 26Q2 同比增量的约 32%）。TTM 归母净利 25.905 亿美元含此收益使自算 PE 仅 **17.29**；按 21% 税盾折算税后扣除（正常化净利 17.54 亿美元）与公司披露交易现金税约 1.50 亿美元扣除（正常化净利 16.82 亿美元）得到正常化 PE 区间 **25.53–26.62 倍**（比表观贵 **47.68%–54.03%**）。ROP Q3 主业 OI 仅 +8.76%（净利 +21.63% 含投资收益与税率降至 15.28% 利好）。前瞻：Indicor Flow Controls 拟以约 14.6 亿美元企业价值售予 Xylem（预计 2026Q4 交割，ROP 预计收税前约 6 亿美元现金），下一波 TTM 还将再注入一次性收益。
+- **COHR 四层口径与 NVIDIA 入股**：COHR 最新季实际为 FY27 Q1（6 月财年末），核心经营利润（营收−COGS−R&D−SG&A）从 1.72 亿升至 3.86 亿美元（**+124.37%**），但上年 Q3 有 **1.15211 亿美元 `Gain on sale of business`** 抬高 GAAP 基数，使 EBT 同比 +65.41%、归母净利 +69.95%。B-1/B-2 优先股于 2025-12-31 季度全部转为约 3,010 万股普通股（25 亿美元由夹层权益转入普通股权益），本季优先股股息由 3,347.9 万美元降为 0，普通股可享净利同比 **+99.45%**，稀释 EPS 因股数扩大仅 **+59.66%**（$1.19→$1.90）。2026-03-02 NVIDIA 以 **$256.80/股**私募配售入股 **7,788,161 股、总额 20 亿美元**。COHR 自算 PE **52.63**，APH PE 32.66（有机营收 **+37%**，收购 CommScope CCS 使表观营收 +65.14%），GLW PE 42.91（OI +54.67%，汇率合约税前收益同比多 1.05 亿美元）。
+- **财季错位与仓库标签实证（本轮新增数据质量发现）**：11 家 `2026Q3` 对应 6 类不同财季（含 KEYS 截至 **10/31 的 FY26 Q4**、JBL 截至 **8/31 的 FY26 Q4**、TEL 9/25 的 FY26 Q4、FLEX 9/25 的 FY27 Q2 等）。`company-quarterly.csv` 中 **JBL `2025Q3` 与 `2025Q4` 两行完全重复（83.05 亿营收 / 1.46 亿净利），XBRL 原始日期证明该 1.46 亿属 `2025-09-01~11-30`（FY26 Q1）**，真 FY25 Q4 为营收 82.52 亿、归母 2.18 亿美元；`2026Q3` 整行缺失，而 TTM 由 R36 区间链正确得 10.42 亿美元。**KEYS 单季净利已差分入表（2.33/4.86 亿美元），但两季营收均为 NaN**。本报告用同标签 `FY−9M` 差分补齐修正写入专表 `elec-452030.csv`（不改主表）：仪器子行业营收同比从 3 家配对的 **+12.17%** 变为 4/4 家的 **+18.56%**，EMS 从 2 家配对营收 **+19.48%**/净利 **+34.92%** 变为 3/3 的 **+23.30%/+44.54%**；并演示“把 JBL 错误 1.46 亿塞分母但分子不补”会错得 +15.38%。JBL 自身表观净利 +82.57% 主要源于上年 Q4 差分出 **0.98 亿美元剥离损失**（restructuring 37M vs 9M），加回后 JBL 核心 OI 仅 **+29.45%**（与营收 +28.65% 同步），EMS 整体核心 OI 同比 **+25.77%**。
+- **KEYS 税率与一次性窗口**：FY26 Q4（8–10 月）营收 14.19→19.94 亿美元（+40.52%）、OI 2.17→5.86 亿美元（OI 率 15.29%→29.39%）、净利 +108.58%。Spirent 收购 **2025-10-15** 交割（总对价 15.64 亿美元，上年 Q4 仅并表半个月，全年仅 900 万美元营收增量）；FY26 有效税率仅 **9.72%**（上年 **19.7%**，因新加坡税务审计和解，9M26 税率甚至只有 6.04%，仍留在 TTM 分母内），按精确 `213/1082` 税率重算 FY26 持续经营净利约 **13.47 亿美元**对应敏感性 PE **38.91**（自算 34.64）。FY26 全年还确认了 **1.02 亿美元 IEEPA 关税退款收益**并计提 **0.40 亿美元**客户附加费退还负债冲减收入，10-K 未披露 Q4 单季落点，列为待验证项不外推。
+- **交付与中美对照**：`data/scripts/build_elec_452030.py` 纯离线解析本地缓存的 14 份 SEC 主文档（精确行标签 + 列数断言 + `EBT−税=净利` 恒等式 + 破折号 0 值处理 + 非 KEYS/JBL 与 `company-quarterly` 原值交叉断言）生成 `data/elec-452030.csv`（11 行）。新增 `verify_elec_452030.py`（**151 项硬断言**，FAIL 退出码 1，含正文数值同步检查）。A 股对照申万二级：元件 66 家（全配对）营收 **+61.53%**、净利 **+151.20%**、TTM PE 26.9（PCB/CCL 景气比美股连接器更陡）；消费电子 96 家 PE **22.9** 与美股 EMS **23.55** 几乎同水位；其他电子Ⅱ高增来自存储分销（香农芯创/中电港）与 CDW 模式不同；光学光电子（面板/LED）不能对标 COHR 光通信。同步 IT README、`sectors/README.md`、根 README（第 36 条核心发现）、`methodology.md` §7.14、`data/README.md`、`sources.md` 第十三节与 verify README，下一轮第一优先改为**季度标签错配全仓扫描治理**。
+
+## 2. 已交付的 31 篇深度报告 + 1 篇综述（表内 #32 为综述）
 
 | # | 报告 | 板块 | 一句话 |
 | ---: | --- | --- | --- |
-| 1 | [453010 半导体](sectors/45-information-technology/453010-semiconductors.md) | 信息技术 | 20 家 8.95 万亿、PE 20.2；剔 NVDA+MU 后 **52.0** |
+| 1 | [453010 半导体](sectors/45-information-technology/453010-semiconductors.md) | 信息技术 | 20 家整体 PE **19.68**（AVGO TTM 补缺 454.66 亿后）；剔 NVDA+MU 后 **46.11** |
 | 2 | [451030 软件](sectors/45-information-technology/451030-software.md) | 信息技术 | 29.69 倍是微软拉低的，剔 MSFT 后 **42.62** |
 | 3 | [452020 技术硬件](sectors/45-information-technology/452020-technology-hardware.md) | 信息技术 | AAPL 占 86.1% 市值只贡献 16% 增量；剔 AAPL 后 PE **13.11** |
-| 4 | [401010 银行](sectors/40-financials/401010-banks.md) | 金融 | 板块 −8.4% 是会计；银行 PE 11.45、PB 1.29 |
-| 5 | [402030 资本市场](sectors/40-financials/402030-capital-markets.md) | 金融 | 投行 14.88 占 49.1% 利润 vs 交易所 29.32 占 19.4% |
-| 6 | [403010 保险](sectors/40-financials/403010-insurance.md) | 金融 | −6.9% 是会计幻觉，剔除后 **+12.1%**；财险 9.63 vs 经纪 24.24 |
-| 7 | [351020 医疗服务](sectors/35-health-care/351020-health-care-providers.md) | 医疗 | 17 家 1.17 万亿、PE 18.36；四笔一次性项目 |
-| 8 | [352020 制药](sectors/35-health-care/352020-pharmaceuticals.md) | 医疗 | 增长只剩礼来（占增量 70%）；Q3 −22.9% 是强生诉讼 |
-| 9 | [502010 互动媒体](sectors/50-communication-services/502010-interactive-media.md) | 通信 | 3 家占板块 77.5%；13.3% 分位是 Alphabet 一次性 |
-| 10 | [251020 汽车](sectors/25-consumer-discretionary/251020-automobiles.md) | 可选消费 | 129 倍 PE 是特斯拉一个人的估值 |
-| 11 | [252010 家庭耐用品](sectors/25-consumer-discretionary/252010-household-durables.md) | 可选消费 | 中美同代码两种行业；建商 −26.8% vs 非房 +54.8% |
-| 12 | [253010 酒店邮轮](sectors/25-consumer-discretionary/253010-hotels-resorts-cruise.md) | 可选消费 | 三种模式差 2.7 倍；PB 为负不可用 |
-| 13 | [201010 航空航天与国防](sectors/20-industrials/201010-aerospace-defense.md) | 工业 | 波音少亏 + Uber 少赚；三口径 +7.0/+9.0/+18.2% |
-| 14 | [101020 石油天然气](sectors/10-energy/101020-oil-gas.md) | 能源 | +153% 是柴油价差，不是油价 |
-| 15 | [101010 油服 + 中游](sectors/10-energy/101010-services-and-midstream.md) | 能源 | 四段敏感度差 46 倍；油服是资本开支的二阶导数 |
-| 16 | [302010 饮料](sectors/30-consumer-staples/302010-beverages.md) | 必需消费 | 88 分位是超大市值现象，中位仅 20.1 |
-| 17 | [151040 金属与采矿](sectors/15-materials/151040-metals-mining.md) | 原材料 | +43.9% 的 62% 来自化工三家转正 |
-| 18 | [601020 零售 REIT](sectors/60-real-estate/601020-retail-reits.md) | 房地产 | PE 是错的工具，改用 P/CFO 21.24 |
-| 19 | [551010 电力公用事业](sectors/55-utilities/551010-electric-utilities.md) | 公用事业 | AI 用电只兑现给 VST/XEL/NRG（占增量 88%） |
-| 20 | [255030 综合零售](sectors/25-consumer-discretionary/255030-broadline-retail.md) | 可选消费 | 22 倍 PE 是三笔 Anthropic 重估算出来的；剔重估 **35.8–37.1 倍**，TTM FCF **−424 亿** |
-| 21 | [40201060 交易与支付处理](sectors/40-financials/40201060-transaction-payment-processing.md) | 金融 | 35.68 倍是 V+MA 的估值（88.6% 利润）；Q3 −41.6% 全来自 Fiserv 64.52 亿商誉减值，**剔除后 +11.6%** |
-| 22 | [352010 生物科技](sectors/35-health-care/352010-biotechnology.md) | 医疗 | 没有盈利增速，只有 **IPR&D 的时间差**：Q3 +28.2% 里 ABBV 贡献 149%；剔负分母 PE **37.06** |
+| 4 | [401010 银行](sectors/40-financials/401010-banks.md) | 金融 | 板块 −7.1% 是会计；银行 PE **11.08**、Q3 净利 **+3.2%**（花旗 TTM 补缺 193.32 亿） |
+| 5 | [402030 资本市场](sectors/40-financials/402030-capital-markets.md) | 金融 | PE 18.19；投行 **12.78** 占 **53.4%** 利润 vs 交易所 **29.41** 占 **18.1%** |
+| 6 | [403010 保险](sectors/40-financials/403010-insurance.md) | 金融 | 保险 PE 12.22；−6.9% 是会计幻觉，剔除后 **+12.1%**；财险 **9.61** vs 经纪 24.24 |
+| 7 | [351020 医疗服务](sectors/35-health-care/351020-health-care-providers.md) | 医疗 | 板块 34.77，351020 PE **18.43**；医疗 +29.8% 剔一次性 **+19.8%** |
+| 8 | [352020 制药](sectors/35-health-care/352020-pharmaceuticals.md) | 医疗 | 制药 PE 40.94，增长只剩礼来（剔后 +3.9%）；Q3 **−23.9%** 是强生诉讼（两期剔 JNJ **−2.9%**） |
+| 9 | [502010 互动媒体](sectors/50-communication-services/502010-interactive-media.md) | 通信 | 板块快照 PE **17.30**（序列 10% 分位）；剔 771 亿一次性后快照 PE **21.32**、重建分位 **43.3%** |
+| 10 | [251020 汽车](sectors/25-consumer-discretionary/251020-automobiles.md) | 可选消费 | **福特 Q4 净亏 110.64 亿使子行业 TTM 合计 −6.11 亿、整体 PE 不可用**；TSLA 自算约 483 vs GM 19.54 |
+| 11 | [252010 家庭耐用品](sectors/25-consumer-discretionary/252010-household-durables.md) | 可选消费 | 中美同代码两种行业；建商 **−27.8%** vs 非房 **+54.8%** |
+| 12 | [253010 酒店邮轮](sectors/25-consumer-discretionary/253010-hotels-resorts-cruise.md) | 可选消费 | Booking TTM 补至 **71.78 亿**使 OTA PE 降至 **20.03**（占利润 49.6%）；子行业 PE 22.44；品牌与邮轮仍差约 2.7 倍 |
+| 13 | [201010 航空航天与国防](sectors/20-industrials/201010-aerospace-defense.md) | 工业 | 波音少亏 + Uber 少赚；三口径 +7.0/+9.0/+18.2%；A&D +140.5% 是减值停止 |
+| 14 | [101020 石油天然气](sectors/10-energy/101020-oil-gas.md) | 能源 | +149.8% 靠柴油价差；炼化整体 PE **7.48** vs 中游 **22.19**；板块 PE 13.49、子集分位 33.3% |
+| 15 | [101010 油服 + 中游](sectors/10-energy/101010-services-and-midstream.md) | 能源 | 四段敏感度差 46 倍；油服仅 +14.4%；中游 take-or-pay 拿最高 PE **22.19**（配对同比 +24.1%） |
+| 16 | [302010 饮料](sectors/30-consumer-staples/302010-beverages.md) | 必需消费 | 软饮 PE **24.98**；板块 87.5 分位是超大市值现象（再剔 PG/KO/PM 后 **23.28 / 57.1%**） |
+| 17 | [151040 金属与采矿](sectors/15-materials/151040-metals-mining.md) | 原材料 | **+44.3%** 的约 **61%**（61.1%）来自化工三家低基数修复；DOW TTM 转亏 |
+| 18 | [601020 零售 REIT](sectors/60-real-estate/601020-retail-reits.md) | 房地产 | PE **36.31** 失真，改用 **P/CFO 21.19（29/29 满覆盖）** |
+| 19 | [551010 电力公用事业](sectors/55-utilities/551010-electric-utilities.md) | 公用事业 | 电力 PE **19.17**；Q3 +33.8% 含约三成一次性（剔后 +22.9%）；公用 8 季 30/30 满覆盖 |
+| 20 | [255030 综合零售](sectors/25-consumer-discretionary/255030-broadline-retail.md) | 可选消费 | 22 倍 PE 含约 694 亿税前重估（剔后 35.8–37.1）；板块全样本分位修正为 **20%**（2019 批次 10%） |
+| 21 | [40201060 交易与支付处理](sectors/40-financials/40201060-transaction-payment-processing.md) | 金融 | **35.58** 倍是 V+MA 的估值；Q3 −41.6% 全来自 Fiserv 64.52 亿商誉减值（**剔除后 +11.6%**）；Q4 净利 9/9 |
+| 22 | [352010 生物科技](sectors/35-health-care/352010-biotechnology.md) | 医疗 | 没有盈利增速，只有 **IPR&D 的时间差**：PE 63.77 源于亏损分母与费用时点，剔负分母 PE **37.06** |
 | 23 | [40201030 多行业控股（伯克希尔）](sectors/40-financials/40201030-multi-sector-holdings.md) | 金融 | PE 16.20 既高估又低估（分母 38.7% 是投资收益、分子 55.4% 是证券）；扣证券实业 **11.78 倍** |
-| 24 | [跨板块综述：现金流确定性](cross-sector-cash-flow-certainty.md) | 全 11 板块 | **119 个子行业检验：PE 与净利波动 ρ=−0.097，"确定性溢价"跨板块不成立；11 个板块只有能源 −0.50、公用事业 −0.90 方向明显；五条手工挑层的链全部成立。附五步决策树 + `synthesis_volatility.py`** |
+| 24 | [301010 必需消费综合零售](sectors/30-consumer-staples/301010-consumer-staples-merchandise-retail.md) | 必需消费 | 40.73 倍含 WMT/COST 高市值占比，剔后 15.65；Food Retail 17.96 |
+| 25 | [40203040 金融交易所与数据](sectors/40-financials/40203040-financial-exchanges-and-data.md) | 金融 | PE **29.41**，剔 COIN 负利润后 **27.24** |
+| 26 | [45301010 半导体材料与设备](sectors/45-information-technology/45301010-semiconductor-materials-and-equipment.md) | 信息技术 | 设备估值高于芯片整体，溢价主要来自芯片内 NVDA 权重 |
+| 27 | [452010 通信设备](sectors/45-information-technology/452010-communications-equipment.md) | 信息技术 | 清理委托书污染后整体 **61.74**、剔 LITE **41.9** |
+| 28 | [351010 医疗设备与耗材](sectors/35-health-care/351010-medical-equipment.md) | 医疗 | 设备 PE **32.17**（19 家合并 **31.95**）；Q3 +14.09% 主因 MDT 19.83 亿税前分拆收益，剔 MDT 后 15 家 **−4.58%**；ISRG 剔诉讼 OI **+37.24%** |
+| 29 | [451020 IT 服务](sectors/45-information-technology/451020-it-services.md) | 信息技术 | 7 家整体 PE **19.88**（IT 咨询 19.15、互联网 27.54）；Q3 表观净利 **+39.28%** 加回税后精确一次性后 **+15.05%**、税前 EBT 可比 **+5.51%**；IBM 占 IT 咨询 60.9% 市值，剔 IBM 后 14.52；3 家 PB 为负不可用 |
+| 30 | [60108050 数据中心 REIT](sectors/60-real-estate/60108050-data-center-reits.md) | 房地产 | 真 P/FFO EQIX 34.32 / DLR 21.82（合并 28.08）的假裂口，在正常化 P/AFFO（**24.90 / 26.57**，合并 **25.52**）与 EV/Adj EBITDA（25.04 / 23.79，合并 **24.52**）下基本收敛；DLR 26Q2 promote 1.88 亿与 EQIX 非地产折旧口径是主因；A 股公募 IDC REIT 为 90% 强制分红载体 |
+| 31 | [452030 电子元件与仪器](sectors/45-information-technology/452030-electronic-equipment-components.md) | 信息技术 | 11 家整体 PE **29.66**（元件 37.23 / 仪器 24.99 / EMS 23.55 / 分销 21.36）；ROP **17.29** 系 10.587 亿美元投资收益假便宜，正常化 **25.53–26.62**；COHR 核心 OI **+124.37%** 被上年 1.15 亿处置收益掩盖，普通股可享净利 +99.45%，NVIDIA 20 亿入股；JBL/KEYS 仓库季度标签缺口经 10-K 差分补齐 |
+| 32 | [跨板块综述：现金流确定性](cross-sector-cash-flow-certainty.md) | 全 11 板块 | **121 个子行业检验（第 36 轮）：PE 与净利波动 ρ=−0.133（收入 −0.004、营业利润 −0.173），低/高波动组中位 PE 25.27/20.30（差约 24.5%），"确定性溢价"跨板块不成立；五条手工挑层链全部成立**。附五步决策树 + `synthesis_volatility.py` |
 
 ## 3. 数据与脚本
 
 | 类别 | 位置 | 数量 |
 | --- | --- | ---: |
-| 原始数据 | `data/raw/`（含 `sec/`、`frames/`、`dei/`、`cfo/` 等缓存） | 7 类 |
-| 衍生表 | `data/`（`company-panel`、`sector-snapshot`、`sector-quarterly`、`company-quarterly`、`subindustry-snapshot`、`sector-contribution`、`sector-pe-history`、`sector-pe-percentile`、`reit-valuation`、`utilities-quarterly`） | 10 张 |
-| 采集与构建脚本 | `data/scripts/*.py` | 20 个（新增 `pull_10q_inline.py`、`build_oneoffs.py`、`build_ebitda.py`、`patch_cfo_from_10q.py`、`build_index_cohorts.py`、`build_staple_retail.py`） |
-| **逐篇对账脚本** | `data/scripts/verify/*.py` | 31 个（含综述；新增 `verify_comm.py` 27 项断言） |
+| 原始数据 | `data/raw/`（含 `sec/`、`frames/`、`dei/`、`cfo/`、`reit_8k/`、`filings_html/`、`midstream_8k/` 等缓存） | 10 类 |
+| 衍生表 | `data/`（`company-panel`、`sector-snapshot`、`sector-quarterly`、`company-quarterly`、`subindustry-snapshot`、`sector-contribution`、`sector-pe-history`、`sector-pe-percentile`、`reit-ffo`、`reit-valuation`、`company-ev`、`utilities-quarterly`） | 12 张（列示主表） |
+| 采集与构建脚本 | `data/scripts/*.py` | 30 个（第 40 轮 `build_dc_reits.py`，第 41 轮新增 `build_elec_452030.py`） |
+| **逐篇/专项对账脚本** | `data/scripts/verify/*.py` | 39 个（第 41 轮新增 `verify_elec_452030.py`） |
 | **断链检查** | `data/scripts/check_links.py` | 1 个 |
 
 ## 3.5 第 26 轮：数据缺口修复与全仓库对齐（2026-12-29）
@@ -182,63 +241,95 @@
 
 **未解决（下一轮第一优先）**：`sec_quarterly.csv` 里还有 **811 行来自委托书、涉及 184 家公司**，其中既有真值也有假值，**不能一刀切删**（会凭空产生 323 个季度缺口）。正确做法是给 `pull_sec.py` 加 `form` 白名单后重拉，再用「年报 − 前 9 个月」回补 Q4。这条已写进 `data/README.md` 与 [研究口径](methodology.md) §7.8。
 
-## 4. 复现与校验（下次开工先跑这两条）
+## 3.14 第 35 轮：根治 DEF 14A 委托书污染 + 10-K/10-Q 主文档净利补缺（2026-12-29）
+
+**起点**：第 34 轮留的第一优先待办——`sec_quarterly.csv` 里 811 行委托书（184 家），原方案只是「加白名单重拉再回补 Q4」。实际做下来发现远没那么简单，连锁挖出三层数据源问题。
+
+**第一步：`pull_sec.py` 白名单（离线缓存重算，零联网重拉）**
+- 新增 `ALLOWED_FORMS = {10-Q, 10-K, 10-Q/A, 10-K/A, 10-KT, 10-KT/A, 8-K, 8-K/A}`，在 `facts()` 入口过滤；本地 `raw/sec/*.json.gz` 每条 fact 自带 `form`，直接离线重算，零 DEF 行残留。
+- 顺带修了 `pull_sec.py` 一个隐患：重跑它会直接覆盖 `sec_quarterly.csv`，把后来补的 `inline_10q`（197 行）和手工 8-K 补丁（LITE 2026Q2 营收 10.10 亿）冲掉。现改为「保留 form 在白名单内、且新结果未覆盖该 (cik, concept, quarter) 的旧行」。
+
+**第二步：清理暴露出的真问题（比假值本身更大）**
+1. **假亏损规模远超 Arista**：SCHW 2025Q4 净利 −63.84 亿（真值 **+24.59 亿**，10-K），使 SCHW TTM 只有 18.01 亿、自算 PE **91.6 倍**（真实 TTM **106.44 亿**、自算 PE **15.49 倍**）；MDT 2026Q1 −35.57 亿（真值 **+12.44 亿**）、ED 2025Q4 −17.24 亿（真值 **+2.97 亿**）。
+2. **删假值后 Q4 大片缺失，TTM 退化成「跨 5 季求和」**：`build_tables.py` 的 TTM 是「最近 4 个非空季之和」，缺 2025Q4 时会把 2025Q3 抓进来凑成 4 个非空季（`ttm_gap=4`）。清理后 **44 家大公司（XOM、MA、CAT、PEP、OXY 等）落进这个陷阱**。根因是 SEC `companyfacts`/`companyconcept` **对部分公司只返回最近两三份 10-Q**（XOM 只剩 2026-08/11 两份），加上 10-K 归母常用 `NetIncomeLossAvailableToCommonStockholdersBasic`（FCX/EL）或 `ProfitLoss`（VRSN/MA），`pull_sec.py` 只拉 `NetIncomeLoss`。
+3. **控股重组新旧 CIK 坑**：XOM 官方 ticker 对应 CIK **2115436（ExxonMobil Holdings Corp）**，2026 年中才申报，只有两份 10-Q；历史季报在旧壳 **34088（Exxon Mobil Corp）**。不能凭印象改 CIK（先用 SEC 官方 `company_tickers.json` 核实 503 行，仅 XOM 重组与 SYY 有新旧主体差）。
+4. **标签混用坑**：IBKR 的 `NetIncomeLoss` 是 IBG 合伙企业合并净利（11–13 亿/季，也是 `wide` 历史在用的），而 `...Basic` 是归上市主体份额（2.84 亿）；选标签必须贴近该公司 `wide` 已知邻居，不能机械按标签优先级降级。
+
+**第三步：新增 `fill_ni_from_filings.py`（从 10-K/10-Q 主文档原文补真值，不插补）**
+- 下载对应 10-K 与财年相关 10-Q（submissions 合并分页 shard、按 accession 去重；gzip 缓存于 `data/raw/filings_html/`），支持前身 CIK 映射（`PREDECESSOR_CIK = {2115436: [34088]}`）。
+- 同 tag 内取 10-Q 3M 或 `FY − 9M`（起点差 ≤4 天，能找到三季链时用三季和核 9M），按「与 `wide` 已知邻居重叠中位误差最小（2pp 内按 `NetIncomeLoss` > Basic > `ProfitLoss`）」选标签；只填 `wide` 中为 NaN 的季度，重跑前先剥离旧 fill 行（幂等）。
+- **加 `_html_ok` 完整性校验**：SEC/Akamai 曾返回 HTTP 200 但在第 33 页截断并带反爬脚本的 HTML（CLX 10-K 只剩封面枚举标签），现要求含 ≥30 种 `us-gaap:` 标签且以 `</html>` 闭合才写缓存。
+- 共回填 **100 个净利单元格**（`derived=filing_3m_fill / filing_q4_fill`），`pull_sec.py` 重跑也会保留。
+
+**第四步：全仓级联同步（4 个子代理并行按板块改报告/板块页/各自 verify，主代理改总览/口径/交叉综述/索引）**
+- **板块快照新值**：能源 PE **13.49**（+149.8%）、原材料 **25.21**（+44.3%）、工业 **26.87**（+7.0%）、可选 **28.98**（+8.9%，覆盖率 100%）、必需 **30.55**（+16.6%，剔后 **+19.0%**）、医疗 **34.96**（+29.8%，剔后 **+19.8%**，覆盖率 100%）、金融 **15.76**（−7.1%）、IT **25.12**（+84.8%）、通信 **17.39**（+14.1%）、公用 **18.53**（+33.8%）、房地产 **36.31**（+3.3%）。8 个板块 Q3 净利同比覆盖率达 100%（金融/IT 各 1 家缺，98.7%）。
+- **关键子行业与报告结论变化**：投行 PE 14.88→**12.78**（SCHW 修复 + 主文档补缺）、资管 20.52→**21.23**、银行 11.24→**11.08**、交易所 29.32→**29.37**；医疗器械 37.93→**32.17**（MDT）；中游储运 20.36→**22.19**、一体化石油 14.89→**15.76**（XOM TTM 445.68→**406.22** 亿连续四季）；半导体 15 家 PE 19.77→**19.24**（AVGO 真 TTM 454.66 亿，IT Q3 合计 2,632 亿、26Q3 环比 +20.7%）。
+- **两篇核心结论改写**：①251020 汽车：福特补回 2025Q4 真实亏损 **−110.64 亿**（公告 −111 亿，EV 减值）→ F TTM **−77.86 亿**，子行业合计 TTM **−6.11 亿（整体 PE 不可用）**，原「129 倍是特斯拉一个人的」改为「整体 PE 失真，特斯拉自算约 483 倍 vs 传统整车分化」；②253010 酒店邮轮：Booking TTM 从 2012Q4 的 14.2 亿修复为 **71.78 亿**（自算 PE 15.85），OTA PE 37.12→**20.03**，子行业 PE 29.08→**22.44**，三种模式「2.7 倍差」的倍数结构改写。
+- **分位表变化（重建口径）**：医疗 96.7%（不变）、必需 87.5%、金融 73.3→**76.7%**、工业 62.1→**72.4%**、房地产 54.5→**58.3%**（24 季）、原材料 64.3→**57.1%**、能源 50.0→**33.3%**（24 季）、IT 33.3→**26.7%**（重建与快照偏差由 +9.3% 收窄到 +4.9%）、可选全样本 10.0→**20.0%**（2019 批次仍 10.0%）、公用 18.2→**16.7%**（24 季）、通信 13.3→**10.0%**。
+- **能源门槛 bug 顺手修掉**：补缺使能源覆盖率 2025Q3 后由 0.70 升至 1.00，旧规则「std>0.03 抬回 0.85」把老季度踢光只剩 6 季；改为 `MIN_COV` 板块按 `min(weight_covered) >= 0.65` 校验，恢复 24 个有效季度。
+- **2019 批次对照口径变化**：两口径分位差由 0–9pp 扩大为 **−10.0pp（可选）~ +12.9pp（公用）**，可选方向反转（全样本 20% vs 批次 10%），`verify_cohort.py` 阈值相应更新；可选全样本 vs 批次重建 PE 差仍约 **−22.1%**（TSLA）。
+- **波动率综述结论不变**：净利 CV Spearman −0.114→**−0.094**（收入 +0.027、营业利润 −0.131），低/高波动组中位 PE 25.47 / 21.27（差约 20%）；手工挑层链全部成立（财险 9.61 vs 经纪 24.24、投行 12.78 vs 交易所 29.37 倍数差扩大到 2.3 倍、中游 22.19 vs 炼化 7.48 到 3.0 倍）。
+
+**剩余残余（诚实记录）**：17/500 家最近四季净利仍未齐（多为 FDXF/HONA/Qnity/SKYD/VYLR 等 2025–2026 新分拆壳，无独立可比历史）；`ttm_gap > 3` 的跨季 TTM 仍在个别残余缺口上存在（已写入 `methodology.md` §7.8 并列为下一轮可做的专项）。
+
+## 4. 复现与校验（下次开工先跑这几条）
 
 ```bash
 cd /Users/admin/qh/aiprogram/ft-skill-hub-learn/gics-us
 
-# 1) 断链与文件数（应为 md 40 个、broken links 0）
+# 1) 断链检查（应为 md files: 53 broken links: 0）
 python3 data/scripts/check_links.py
 
-# 2) 单篇对账（以最新一篇为例）
+# 2) 第 35 轮专项与关键对账（其余 verify_*.py 亦全部通过）
+python3 data/scripts/verify/verify_def14a.py  # 零 DEF 14A、100 补缺行、关键公司真值
 python3 data/scripts/verify/verify_en2.py     # 油服+中游
 python3 data/scripts/verify/verify_cm.py      # 资本市场
+python3 data/scripts/verify/verify_final.py   # 市场全景/子行业一致性（注意：脚本不主动非零退出）
+python3 data/scripts/verify/verify_reit_ffo.py # 第 37 轮真 FFO 专项（FAIL 时非零退出）
+python3 data/scripts/verify/verify_med_eq.py   # 第 37 轮 351010 专项（FAIL 时非零退出）
+python3 data/scripts/verify/verify_midstream_ev.py # 第 38 轮中游 EV/EBITDA 专项（FAIL 时非零退出）
+python3 data/scripts/verify/verify_it_services.py    # 第 39 轮 451020 IT 服务专项（FAIL 时非零退出）
+python3 data/scripts/verify/verify_dc_reits.py        # 第 40 轮数据中心 REIT 专项（FAIL 时非零退出）
+python3 data/scripts/verify/verify_elec_452030.py      # 第 41 轮 452030 电子元件与仪器专项（FAIL 时非零退出）
 ```
 
-⚠️ **注意**：`verify_*.py` 里有几处是**当时的期望值**（脚本内的 `expected`），个别脚本事后修正过报告数值但脚本没同步（如 `verify_en2.py` 的单季期望值仍是旧的 47 亿）。**以报告与 CSV 为准，脚本只是快速回归**；发现 FAIL 先判断是脚本期望值过期还是报告写错。
-
-**第 23 轮盘点的过期期望值（共 8 处，待下一轮逐项判定"改脚本还是改报告"）**：
-
-| 脚本 | 断言 | 实际 | 脚本里的旧期望 |
-| --- | --- | ---: | ---: |
-| `verify_en2.py` | 26Q3 / 25Q3 / 24Q4 / 26Q2 合计（亿） | 55 / 51 / 75 / 85 | 47 / 31 / 40 / 42 |
-| `verify_cm.py` | Q3 同比% / 剔 APO 同比% | 6.1 / 17.0 | 6.7 / 17.7 |
-| `verify_ht.py` | Q3 营收同比% | 6.1 | 8.0 |
-| `verify_sw.py` | NOW Q3 同比% | −45.0 | −44 |
-| `verify_re.py` | SPG P/FFO(年化) | **已修**（缺 `/1e9`，量纲 bug） | 16.6 |
-
-其余 19 个脚本（含本轮新增的 `verify_msh.py`）**全部 0 FAIL**。
+⚠️ **回归注意**：部分 `verify_*.py`（如 `verify_final.py`）在出现 FAIL 明细时退出码仍是 0。批量回归时必须**同时检查 `returncode == 0` 和不存在以 `FAIL ` 开头且非 `FAIL 数: 0` 的明细行**（`verify_ind.py` 为纯打印脚本，无 PASS/FAIL 计数）。截至第 41 轮收尾，39 个脚本已全部对齐新 CSV，独立重跑结果为 **39/39 rc=0、0 条 FAIL 明细、1170 条 OK，53 个 md 0 断链，0 表格列数错位**。
 
 ## 5. 口径要点（每次写新报告都要遵守）
 
 1. 行情基准日 **2026-12-24 收盘**；财务覆盖 2026 年三季报；口径生效日 2026-12-28。
 2. 指数权重用 **SPY 官方日频持仓**代理（2026-12-23），与总市值权重并列披露。
 3. GICS 用维基百科表代理，版本 **v12**（11/25/74/163）。
-4. TTM = 最近四个已披露季度加总，不插补；403/500 走 SEC、97 家走富途兜底。
+4. TTM = **连续 4 个财季**加总（区间链窗口 350–380 天、单季 70–118 天兼容 16 周财季、末端贴最新财季 ≤5 天），不插补、不跨洞：491/500 家走 SEC（`sec_4q` 484 + `sec_4q_16w_chain` 7），9 家 `ttm_src=unavailable` 净利置空且整体法 PE 分子分母同步剔除；**已废除富途 `net_profit` 兜底**。
 5. 同比用**两期都有数据的公司配对**计算（不是全样本加总）。
-6. 历史 PE 用**固定当期权重 + 前复权价回滚**；端点偏差多数 <2.5%，信息技术 +9.3%。
+6. 历史 PE 用**固定当期权重 + 前复权价回滚**；端点偏差多数 <2.5%，信息技术已收窄至约 **+4.9%**。
 7. 一次性项目**只核实披露、不做主观调整**；引用非 GAAP 必须写清调整项。
 8. 缺数据只写覆盖率与方向，**不估算、不插补**；小样本不能代表板块。
-9. REIT 不用 PE（用 P/CFO）；中游重资产应用 EV/EBITDA（未采集，已在报告声明）。
+9. REIT 不用 PE：用**公司披露真 FFO（26/29，按 `ffo_basis` 注明 Nareit/Core/Normalized 口径）与 P/CFO（29/29）双锚**，不披露 FFO 的 3 家只用 P/CFO；中游重资产用**真 EV/Adjusted EBITDA（匹配 NCI，第 38 轮已算 12.95x）**，GAAP EBITDA 对照 14.23x。
 10. **每个子行业都要算"前一大占市值/利润/增量"三个比例**，差别大时必须单列剔除龙头的口径。
 11. **板块/子行业 PE 分位若被某一家的一次性收益抬高，必须给"剔除后"的对照分位**：可选消费 10% 分位（PE 28.23）剔除亚马逊 694 亿税前重估后是 35.9 倍 ≈ 历史中位 35.8，"最便宜"消失。
 12. **GAAP 与非 GAAP 差 2–3 倍的子行业（收单/整合商），PE 必须给两个口径并注明哪个不可用**：GPN GAAP EPS 1.06 vs 调整后 3.58；Fiserv GAAP 为负但调整后为正。**并购导致的总营收同比不能做横向比较**（GPN +63.7% 是买了 Worldpay），要用公司自己披露的 pro forma（FIS 给了 +3.7%，GPN 没给——这个差异本身要写进报告）。
-13. **"收购 IPR&D"必须逐季从公告取，且它是生物科技/制药唯一的一类"可重复的一次性"**：ABBV 2025Q3 26.80 亿 vs 2026Q3 2.16 亿（同一家公司两个季度净利差 40 亿，营收只差 16 亿）；GILD 2026Q2 111.83 亿直接把 TTM 打成负数。**负分母时不给整体法 PE，改给"剔负分母"口径**（352010 63.77 → 37.06）；**也不构造"剔除后同比"**——IPR&D 的税盾无法从 10-Q 精确拆分，构造出来的数会自相矛盾（ABBV 恢复同口径算出 −12%，而其余 8 家是 +51%）。
-14. **SEC 聚合接口缺的季度，用 10-Q 的 inline XBRL 补，不要插补**：`companyfacts`/`companyconcept`/`frames` 对部分申报人（实测 DUK/NEE/AEP/EXC 及多数 REIT）会停在旧季度，即使 10-Q 已提交。`data/scripts/pull_10q_inline.py` 只取"**无维度 + 三个月 + 期末等于季末**"的 fact 写进 `raw/sec_quarterly.csv`（`derived=inline_10q`）。两个必须记住的口径坑：① 部分公司（AEP、Exelon）的合并净利只用 `ProfitLoss` 标记，`NetIncomeLoss` 只出现在分部（带维度）；② **营收要取绝对额最大的候选**——REIT 的 `RevenueFromContractWithCustomerExcludingAssessedTax` 常常只是小额分项（VMRK 实测 1.95M vs 真实 1,195M）。③ 同一份 10-Q 里可能有两套报表（REIT 与其运营合伙），**`sign="-"` 要照抄**，不要按"REIT 不可能亏"去修。
+13. **"收购 IPR&D"必须逐季从公告取，且它是生物科技/制药唯一的一类"可重复的一次性"**：ABBV 2025Q3 26.80 亿 vs 2026Q3 2.16 亿；GILD 2026Q2 111.83 亿直接把 TTM 打成负数。**负分母时不给整体法 PE，改给"剔负分母"口径**（352010 63.77 → 37.06）；**也不构造"剔除后同比"**——IPR&D 的税盾无法从 10-Q 精确拆分，构造出来的数会自相矛盾。
+14. **SEC 聚合接口缺的季度，用 10-Q 的 inline XBRL 补，不要插补**：`pull_10q_inline.py` 只取无维度 3M fact。注意 `NetIncomeLoss` vs `ProfitLoss`、营收取绝对额最大、`sign="-"` 照抄。
+15. **companyconcept 必须加 `form` 白名单，且重跑要保留白名单旧补缺行**：DEF 14A 委托书会因 `filed` 更晚盖过 10-K，差分出「−9M 累计」假亏损（SCHW/MDT/ED 都中过招）；纯人工往 `sec_quarterly.csv` 塞的单行若无保留机制，重跑 `pull_sec.py` 就会丢（LITE 8-K 营收教训）。
+16. **SEC companyfacts/companyconcept 聚合接口会「只返回最近几份 10-Q」**：缺口排查不能只重拉聚合接口，必须回到 10-K/10-Q 主文档 inline XBRL；下载 HTML 必须做完整性校验（≥30 种 us-gaap 标签 + 闭合 `</html>`），防 Akamai 截断页（HTTP 200 但只有前半本）。
+17. **补缺后查 `ttm_gap` 与标签口径一致性**：`build_tables.py` 的 TTM 是「最近 4 个非空季」，缺 Q4 时会跨 5 季凑 4 个非空季；补 Q4 时严格同标签差分，且标签选择要贴该公司 `wide` 邻居口径（勿把 IBKR 的合并 `NetIncomeLoss` 与归股东 Basic 混加）。控股重组公司（XOM 新壳 CIK 2115436 / 老壳 34088）先用 SEC `company_tickers.json` 核实，再回查前身 CIK。
 
 ## 6. 已知的数据缺口（按影响排序）
 
 | 缺口 | 影响 |
 | --- | --- |
-| ~~公用事业 Q2/Q3、房地产 Q2/Q3 缺口~~ | **第 25 轮已修复**：`pull_10q_inline.py` 解析 10-Q 的 inline XBRL，公用事业 30/30、房地产 29/29；板块 PE 与同比已全部改写（55: 20.4→18.53、+36.1%→+33.8%；60: 35.2→35.99、+14.7%→+3.3%） |
-| 未采集 EBITDA | 中游（应用 EV/EBITDA）、REIT 的估值口径只能是代理 |
-| REIT 的 FFO 逐家不可得 | 9 家 CFO 未取到，工业/数据中心 P/CFO 缺失 |
+| ~~公用事业 Q2/Q3、房地产 Q2/Q3、以及两家公司 Q4 单季缺口~~ | **全部修复**：公用 30/30、房地产 29/29 已 8 个季度满覆盖；板块 PE 18.53 / 36.31 |
+| **~~残余跨洞 TTM~~ → 9 家公司 `ttm_src=unavailable`（TTM 置空）** | 第 36 轮已将可重拼的 7 家（COST/PEP/AZO/KR/JBL/DPZ/FDS，含 16 周财季）修好；剩余 9 家（FDX 121 天财年过渡期、HONA/FDXF/VYLR/SKYD 分拆壳、FERG/VTRS/IFF/CLX 季度缺口）显式置空并同步剔除整体法 PE 分子分母。受影响板块 TTM 市值覆盖：工业 96.5%、必需 98.5%、通信 99.4%、原材料 98.2%、医疗 99.7% |
+| 历史 PE 序列中 XOM 等早期历史覆盖仍只有 0.69–0.72（能源固定子集口径） | 能源分位 33% 是子集口径；能源门槛已改为 `min(weight_covered) >= 0.65`（24 个有效季） |
+| ~~未采集中游净债务~~（**第 38 轮已补**） | 中游 EV/Adjusted EBITDA 已 5/5 给出（整体 12.95x）；**油服 3 家（SLB/BKR/HAL）债务与 EV/EBITDA 仍未采集** |
+| ~~REIT 的真 FFO 未扣处置收益~~（**第 37 轮已补**） | 公司披露真 FFO 覆盖 **26/29 家、94.75% 市值**，P/FFO **22.01**（纯 Nareit/Real Estate FFO 24 家 **21.75**）；CBRE/CSGP/WY 不披露 FFO 用 P/CFO；PLD/VMRK 回退口径已标 `ffo_basis` |
 | `subindustry-snapshot.weight_index` 在公用事业偏小 | 已用"市值 ÷ 板块市值 × 板块权重"推算，其他板块该列仍待逐项核 |
 | ~~历史 PE 只有 8 个板块有分位~~ | **第 26 轮已补**：11 个板块全有分位（公用/房地产 22 季；能源用固定子集口径、门槛放宽到 0.65 并把 `min_cov_thr` 写进 CSV） |
 | 幸存者偏差 | 历史序列只用今天的 500 家 |
 | 255030 只有 2 家成分（AMZN/EBAY）；COST/WMT 在 301010，阿里/京东在港股美股 | 该子行业读数≈亚马逊一家；且历史 PE 分位只到板块级，子行业无自建序列 |
 | 未采集 EBITDA 与分部资本开支、非经营性损益逐笔明细 | 亚马逊的估值交叉验证只能用 PE（FCF 为负）；"真实增速"只能给方向 |
-| 美通 2024Q4/2025Q4、Fiserv 的 Q4 与 2026Q1/Q2 营收在 XBRL 缺失 | 40201060 的 Q4 单季列偏低、Fiserv 营收同比只能用公司口径 |
+| 支付子行业 Q4 **净利**已由主文档补缺补齐（9/9 家），部分公司 Q1/Q2 **营收**单季在 XBRL 仍缺 | 40201060 营收同比中 Fiserv 等仍需用公司口径 pro forma 佐证 |
 | 未采集"收购 IPR&D"逐季序列（XBRL 标签不统一） | 352010/352020 的净利同比只能逐家引公告，无法做全样本调整；负分母时只能给"剔负分母"PE |
 | 各篇的原文缺口（默沙东、波音、辉瑞等） | 见各报告末节"数据缺口" |
 
@@ -251,11 +342,18 @@ python3 data/scripts/verify/verify_cm.py      # 资本市场
 | ~~2~~ | ~~补采 EBITDA + 分部资本开支~~ | — | **部分完成（第 28 轮）**：EBITDA 145/500 家，20 个子行业可引用（中游 74%）；capex 只有 16 家，仍缺 |
 | ~~3~~ | ~~REIT 逐家 FFO~~ | — | **部分完成（第 29 轮）**：CFO 已补到 29/29（P/CFO 21.19），工业 23.2 / 数据中心 25.4 两格填上；FFO 近似只到 16/29，真 FFO 仍缺处置收益 |
 | ~~4~~ | ~~按当时成分重建历史 PE 序列~~ | — | **部分完成（第 30 轮）**：入指日台账 + 2019 批次口径；分位差 0–9pp、可选消费 PE 因 TSLA 差 −22.2%。真正"当时成分"仍缺被剔除公司的价格 |
-| ~~5~~ | ~~第二轮下钻~~ | — | **已完成（第 31–32 轮）**：301010 已写；`40201040` **特殊金融在标普 500 是 0 家**（原待办写错，真正的交易所格是 `40203040`，已写）；`40201050` 商业与住宅按揭金融只有 **1 家**（PE 34.04），样本不足不成篇 |
+| 5 | ~~第二轮下钻~~ | — | **已完成（第 31–32 轮）**：301010、40203040（原待办写的 40201040 特殊金融实为 0 家）已写；`40201050` 只有 1 家不成篇 |
+| ~~6~~ | ~~系统性清理 DEF 14A 委托书数据（原第 34 轮留的第一优先）~~ | — | **已完成（第 35 轮）**：白名单零 DEF 行 + `fill_ni_from_filings.py` 主文档补缺 100 格 + 全仓 4 处同步与 32 个 verify 对账 |
+| ~~1~~ | ~~TTM 口径加固 + SYY CIK 核查~~ | — | **已完成（第 36 轮）**：7 家重拼、9 家 `unavailable`、废除富途 `net_profit` 兜底；SYY 新壳 2134688 无 10-K/10-Q，实际申报主体仍为 **96021**，主键保留 |
+| ~~2a~~ | ~~真 FFO（公司披露口径）~~与 351010 医疗设备深化 | — | **已完成（第 37 轮）**：真 FFO 26/29 家、P/FFO 22.01（新增 `reit-ffo.csv` 与 `verify_reit_ffo.py`）；新增 `351010-medical-equipment.md` 与 `verify_med_eq.py` |
+| ~~2b~~ | ~~中游 EV/EBITDA 所需的净债务数据~~ | — | **已完成（第 38 轮）**：整体 EV/Adj EBITDA **12.95x**，`company-ev.csv` + `verify_midstream_ev.py` |
+| ~~3~~ | ~~科技硬件外 IT 子行业深化（451020）~~ | — | **已完成（第 39 轮）**：第 29 篇 `451020-it-services.md`（PE 19.88；可比 EBT +5.51%）+ `itsvc-451020.csv` + `verify_it_services.py` |
+| ~~4~~ | ~~数据中心 REIT 深化~~ | — | **已完成（第 40 轮）**：第 30 篇 `60108050-data-center-reits.md`（正常化 P/AFFO 25.52、EV/Adj EBITDA 24.52）+ `dc-reits.csv` + `verify_dc_reits.py` |
+| ~~5~~ | ~~电子元件、仪器与制造服务 `452030` 组~~ | — | **已完成（第 41 轮）**：第 31 篇 `452030-electronic-equipment-components.md`（整体 PE 29.66、ROP 正常化 25.53–26.62）+ `elec-452030.csv` + `verify_elec_452030.py`（151 项断言） |
+| 1（下一轮第一优先） | **季度标签序列错配与重复全仓扫描治理**（备选：油服 3 家 SLB/BKR/HAL EV/EBITDA） | 500 家 `company-quarterly.csv` | 第 41 轮实证 JBL `2025Q3` 与 `2025Q4` 重复装入 `2025-09-01~11-30`（FY26 Q1）值且真上年 Q4 缺失、KEYS Q4 营收为 NaN；TTM 由区间链拼对但单季标签序列存在非日历起点错贴，需全仓扫描 `start/end` 区间与相邻季同值重复并治理根因。油服 3 家 EV/EBITDA 为第 38 轮遗留缺口 |
 
 ## 8. 仓库状态提醒
 
-- **已全部提交并推送**：`ft-skill-hub-learn` 仓库 `main` 分支，最新提交 `64018f1`（第 26 轮）。
-- `data/raw/` 按 `.gitignore` 排除（约 87MB 缓存：`sec/`、`frames/` 等）——**缺口数据可由 `pull_10q_inline.py` 重新拉取复现**，不是丢失。
-- 验证基线：`check_links.py` **49 个 md / 0 断链**；`verify_*.py` **31 个脚本、706 项断言、0 FAIL**。
-- `data/sources.md`：81 条登记来源。根 `README.md`：27 篇行业 + 1 篇综述、核心发现 30 条、20 个采集脚本。
+- **第 34 轮及以前已提交**：最新提交 `bb754a8`（452010 通信设备）。**第 35–41 轮的代码、数据重建（CSV）与全仓文档修订均在工作区完成、尚未 commit/push**（留给用户 review 后再决定是否提交；`data/raw/` 按 `.gitignore` 排除，新增 `reit_8k/`、`filings_html/` 与 `midstream_8k/` 同样在忽略范围内）。
+- **最新全量实测验收（第 41 轮收尾独立复跑）**：`check_links.py` **53 个 md / 0 断链**；全部 **39 个 `verify_*.py`（含 `verify_it_services.py`、`verify_dc_reits.py`、`verify_elec_452030.py`）退出码均为 0 且无 FAIL 明细行**（累计 **1170** 条 OK）；全仓 53 个 md **0 处表格列数不一致**。第 35 轮子代理只改期望值不改断言逻辑的约束已验收；第 36 轮整体法自算 PE 分子统一限 TTM 覆盖样本，派生相关系数与 PE 均由 CSV 复算核对。
+- `data/sources.md` 已新增第七节（第 35 轮来源）、第八节（第 36 轮 TTM 与 SYY CIK 核查来源）、第九节（第 37 轮真 FFO 与 351010 医疗设备 10-Q 原文来源）、第十节（第 38 轮中游 10-Q 与 15 份 8-K EX-99 原文来源）、第十一节（第 39 轮 451020 各公司 10-Q/10-K 原文 URL 与 A 股对照来源）、第十二节（第 40 轮数据中心 REIT 8-K/10-Q 原文 URL 与 A 股 IDC 公募 REIT 来源）与第十三节（第 41 轮 452030 十份 10-Q 与四份 10-K 共 14 份 SEC 原文 URL、JBL XBRL 区间证据及 A 股申万元件对照来源）。

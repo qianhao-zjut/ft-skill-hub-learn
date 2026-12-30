@@ -48,9 +48,9 @@ checks = {
     "AMZN 占市值%": (round(amzn.mcap / mcap_bn * 100, 1), 98.6),
     "AMZN 占净利%": (round(amzn.net_income_ttm / g.net_income_ttm.sum() * 100, 1), 98.5),
     "255030 占板块市值%": (round(mcap_bn / sector_mcap * 100, 1), 42.4),
-    "255030 占板块净利%": (round(g.net_income_ttm.sum() / sector_ni * 100, 1), 54.2),
-    "板块 PE": (round(sector_mcap / sector_ni, 2), 28.08),
-    "板块 TTM净利(亿)": (round(sector_ni / 1e8, 1), 2526.6),
+    "255030 占板块净利%": (round(g.net_income_ttm.sum() / sector_ni * 100, 1), 55.9),
+    "板块 PE": (round(sector_mcap / sector_ni, 2), 28.93),
+    "板块 TTM净利(亿)": (round(sector_ni / 1e8, 1), 2451.8),
     # 单季同比
     "子行业 Q3 净利同比%": (round((ni["2026Q3"].sum() / ni["2025Q3"].sum() - 1) * 100, 1), -2.9),
     "子行业 Q3 营业利润同比%": (round((oi["2026Q3"].sum() / oi["2025Q3"].sum() - 1) * 100, 1), 59.5),
@@ -68,18 +68,18 @@ checks = {
     "剔重估 PE(税25%)": (round(amzn.mcap / 1e8 / (ttm_ni - GAIN_PRETAX * 0.75), 2), 35.83),
     "OI×79% 折净利 PE": (round(amzn.mcap / 1e8 / (ttm_oi * 0.79), 2), 35.96),
     "AMZN 剔上年重估后 Q3 同比%": (round((ni.loc["AMZN", "2026Q3"] / (ni.loc["AMZN", "2025Q3"] - 95 * 0.79) - 1) * 100, 0), 51),
-    "板块剔重估后 PE": (round((sector_mcap / 1e8) / (sector_ni / 1e8 - GAIN_PRETAX * 0.79), 1), 35.9),
-    "板块 Q2 净利(亿)": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].net_income_bn.iloc[0] * 10, 0), 920),
+    "板块剔重估后 PE": (round((sector_mcap / 1e8) / (sector_ni / 1e8 - GAIN_PRETAX * 0.79), 1), 37.3),
+    "板块 Q2 净利(亿)": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].net_income_bn.iloc[0] * 10, 0), 939),
     "板块 Q2 净利同比%": (round(sq[(sq.sector_code == "25") & (sq.quarter == "2026Q2")].ni_yoy.iloc[0] * 100, 0), 105),
     # 可比组
     "其余16家零售 市值(亿)": (round(retail_others.mcap.sum() / 1e8, 0), 10507),
-    "其余16家零售 PE": (round(retail_others.mcap.sum() / retail_others.net_income_ttm.sum(), 2), 20.94),
+    "其余16家零售 PE": (round(retail_others[retail_others.net_income_ttm.notna()].mcap.sum() / retail_others.net_income_ttm.sum(), 2), 20.94),
     "其余16家零售 TTM净利(亿)": (round(retail_others.net_income_ttm.sum() / 1e8, 1), 501.7),
     "301010 市值(亿)": (round(csm.mcap.sum() / 1e8, 0), 15836),
-    "301010 PE": (round(csm.mcap.sum() / csm.net_income_ttm.sum(), 2), 41.84),
-    "301010 TTM净利(亿)": (round(csm.net_income_ttm.sum() / 1e8, 1), 378.5),
+    "301010 PE": (round(csm[csm.net_income_ttm.notna()].mcap.sum() / csm.net_income_ttm.sum(), 2), 40.73),
+    "301010 TTM净利(亿)": (round(csm.net_income_ttm.sum() / 1e8, 1), 388.8),
     "WMT+COST 占301010市值%": (round(wmc.mcap.sum() / csm.mcap.sum() * 100, 1), 91.8),
-    "WMT+COST 占301010净利%": (round(wmc.net_income_ttm.sum() / csm.net_income_ttm.sum() * 100, 1), 78.2),
+    "WMT+COST 占301010净利%": (round(wmc.net_income_ttm.sum() / csm.net_income_ttm.sum() * 100, 1), 78.7),
     "301010 剔WMT+COST PE": (round((csm.mcap.sum() - wmc.mcap.sum()) / (csm.net_income_ttm.sum() - wmc.net_income_ttm.sum()), 2), 15.65),
     "AMZN PB": (round(amzn.pb_ratio, 2), 4.83),
     "EBAY PB": (round(ebay.pb_ratio, 2), 9.80),
@@ -110,4 +110,4 @@ print("单季营收序列(亿):", [round(rev[c].sum(), 0) for c in QS])
 print("板块单季净利(亿):", [round(r.net_income_bn * 10, 0) for r in sq[sq.sector_code == "25"].itertuples()])
 print("AMZN 单季净利(亿):", [round(ni.loc['AMZN', c], 1) for c in QS])
 print("AMZN 单季营业利润(亿):", [round(oi.loc['AMZN', c], 1) for c in QS])
-print("\nFAIL 数:", bad)
+print("\n未通过项数:", bad)

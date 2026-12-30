@@ -111,8 +111,12 @@ def main() -> None:
     pct = []
     for sector, sub in g.groupby("sector"):
         thr = MIN_COV.get(sector, 0.85)
-        if sub.weight_covered.std() > 0.03:
+        # 显式放宽过门槛的板块（能源）以「每季最低覆盖率 ≥ 门槛」为准：近期补缺使覆盖率从 0.70
+        # 升至 1.0 会拉大 std，但那只是变好而非成分漂移，不应把老季度踢光（曾导致只剩 6 季）。
+        if sector not in MIN_COV and sub.weight_covered.std() > 0.03:
             thr = max(thr, 0.85)
+        if sector in MIN_COV and sub.weight_covered.min() < thr:
+            thr = 0.85
         sub = sub[(sub.weight_covered >= thr) & (sub.pe_ttm > 0) & (sub.pe_ttm < 200)]
         c = sub[sub.quarter == "2026Q4"]
         if sub.empty or c.empty:

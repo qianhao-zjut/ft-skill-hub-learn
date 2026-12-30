@@ -30,16 +30,16 @@ odd = sub[(sub.companies >= 3) & (sub.ebitda_margin > 1.5)]
 
 checks = {
     "公司数": (len(co), 500),
-    "有 D&A TTM": (int(co.da_ttm.notna().sum()), 179),
-    "有 EBITDA": (int(co.ebitda_ttm.notna().sum()), 145),
+    "有 D&A TTM": (int(co.da_ttm.notna().sum()), 180),
+    "有 EBITDA": (int(co.ebitda_ttm.notna().sum()), 146),
     "有 capex TTM": (int(co.capex_ttm.notna().sum()), 16),
     "TTM 来源=q4差分": (int((co.da_ttm_src == "q4_diff+3q").sum()), 179),
     "负 D&A 家数": (int((co.da_ttm < 0).sum()), 0),
-    "能源覆盖率": (round(secrow("10", "coverage_mcap"), 3), 0.301),
+    "能源覆盖率": (round(secrow("10", "coverage_mcap"), 3), 0.341),
     "可选消费覆盖率": (round(secrow("25", "coverage_mcap"), 3), 0.619),
-    "中游覆盖率": (round(subrow("Oil & Gas Storage & Transportation", "coverage_mcap"), 3), 0.741),
-    "中游 EBITDA 利润率": (round(subrow("Oil & Gas Storage & Transportation", "ebitda_margin"), 3), 0.288),
-    "中游 D&A/EBITDA": (round(subrow("Oil & Gas Storage & Transportation", "da_to_ebitda"), 3), 0.248),
+    "中游覆盖率": (round(subrow("Oil & Gas Storage & Transportation", "coverage_mcap"), 3), 1.0),
+    "中游 EBITDA 利润率": (round(subrow("Oil & Gas Storage & Transportation", "ebitda_margin"), 3), 0.309),
+    "中游 D&A/EBITDA": (round(subrow("Oil & Gas Storage & Transportation", "da_to_ebitda"), 3), 0.265),
     "可用子行业数(≥50%市值)": (len(usable), 20),
 }
 fails = 0
