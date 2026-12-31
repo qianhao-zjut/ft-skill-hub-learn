@@ -20,6 +20,9 @@
 | `elec-452030.csv` | 11（第 41 轮） | `452030` 电子元件与仪器组专表：官方四级代码（`45203015` 电子元件等）、真实财季期末日与窗口说明、10-K 减 9M 精确差分补全的单季营收/营业利润/税前/税额/归母净利（`FY−9M` 补 JBL FY26 Q4 并纠正其重复错贴的 `2025Q3`，补 KEYS Q4 营收）、核心营业利润同比（JBL 加回重组与剥离损失）、ROP Indicor 10.587 亿美元投资收益正常化 PE 区间、COHR 优先股股息与普通股可享净利、KEYS 税率敏感性 PE、仓库标签原值对照列 |
 | `itsvc-451020.csv` | 7（第 39 轮） | `451020` IT 服务专表：子行业官方代码 `45102010`/`45102030`、市值与自算/正常化 PE、PB、Q3 营收/净利/税前 EBT（含 ACN FY Q4 精确差分）、纯税后一次性加回基数项、税前优化成本与当期重组/处置收益、调整前后同比（`ni_yoy_q3_at_base_adj`、`ebt_yoy_q3_pre_tax_adj`） |
 | `company-ev.csv` | 5（第 38 轮） | 中游（10102040）EV/EBITDA 专表：2026-09-30 资产负债表 `total_debt_usd`、`cash_usd`、`net_debt_usd`、`preferred_claim_usd`、`nci_claim_usd`、`ev_ex_nci_usd`、`ev_incl_nci_usd`；`nci_basis_of_ebitda` 指定配对的 `ev_matched_usd`；公司披露 `adj_ebitda_ttm_usd`（三路径互验 `adj_ttm_max_diff` 全 0）与 `ev_adj_ebitda`（整体 **12.95x**）；并列 `gaap_ebitda_ttm_usd`、`ev_gaap_ebitda`（整体 **14.23x**）与 `pe_self`（整体 **22.19**） |
+| `oilfield-ev.csv` | 3（第 43 轮） | 油服（101010，SLB/BKR/HAL）EV/EBITDA 专表（与中游隔离）：2026-09-30 `total_debt_usd`/`cash_usd`/`short_term_invest_usd`/`net_debt_usd`/`nci_claim_usd`（三家 `incl_nci` 配 `ev_incl_nci_usd`）；`adj_ebitda_ttm_usd`（三路径互验，整体 EV/Adj EBITDA **10.17x**：HAL 7.78 / SLB 10.01 / BKR 12.27）、`base_ebitda_ttm_usd`（合并净利+税+净息+D&A，EV/base 整体 **10.82x**）、SLB 官方净债 92.49 亿与短投敏感性列、BKR Chart 并购对价与 Note 2 备考营收/净利 TTM 推算列（金额列全部美元原值） |
+| `elec-201040.csv` | 8（第 44 轮） | 电气设备（`20104010`/`20104020`）专表：市值、自算/富途 PE、PB、TTM 净利与 TTM 营收、Q3 营收/归母与配对同比（BE 负基期 `q3_ni_yoy` 置 NaN）、调整后 EPS 两期与同比（GEV 用 Adjusted EBITDA 替代），以及 GEV 正常化专列 `gev_tax_val_allow_exact_usd`（26.00 亿 10-K 税率调节行）/`gev_tax_benefit_headline_usd`（29 亿头条宽口径）/`gev_prolec_nontaxable_gain_usd`（39.92 亿免税重估）/`gev_ttm_business_gains_pre_usd`（46.31 亿税前业务权益收益合计）/`gev_etr_q3`（27.7%）与算好的 `gev_norm_ni_min_usd`/`gev_norm_ni_max_usd`/`gev_norm_pe_min`/`gev_norm_pe_max`，另有 ROK 基期减值/石棉与 Adjusted Income 同比列；主表与全局 `one-off-items.csv` 未改动 |
+| `mach-201060.csv` | 19（第 45 轮） | 机械（`20106010`/`20106015`/`20106020`）专表（53 列）：仓库与归母对齐 TTM/PE 双列（修 CMI `ProfitLoss` NCI 混算）、持续经营 Q3/TTM 与同比（FTV/DOV/PNR）、公司 Adj NI/EPS 两期（仅纵向对照不加总）、最小干预闭集 TTM 与 Q3 调整上下限及规范化闭集同比区间、正常化 PE 区间、离散税敏感列、DE 分部关税分摊说明。sha256 `89e68e36…` |
 | `utilities-quarterly.csv` | 150 | 公用事业 30 家 × 5 季（2025Q3–2026Q3）的 `revenue`、`net_income` 与 `ni_src`/`rev_src`；用 YTD 差分补单季，2026Q1 达 30/30 覆盖 |
 
 ## 二、原始数据（`raw/`）
@@ -36,6 +39,9 @@
 | `sec_quarterly.csv` | companyconcept 抽取的逐公司季度值（含 `derived` 说明来源） |
 | `frames/` · `sec/` | 原始 JSON 缓存（gzip），可离线复算 |
 | `midstream_8k/` | 第 38 轮中游 5 家 Q3'26/FY25/Q2'26 三次业绩 8-K EX-99（含 `manifest.csv` 15 个文件；OKE Q2 财报附在并购 Item 2.01/7.01 8-K 内，脚本已按正文含 Q2 关键词筛选） |
+| `oilfield_8k/` | 第 43 轮油服 3 家业绩 8-K EX-99 缓存（`manifest.csv` 11 条记录：SLB/BKR/HAL 的 Q4'25、Q2'26、Q3'26 窗口加 BKR/SLB 的 Q1'26 交叉锚；HAL Q4'25 与 Q2'26 原文件本身无 EBITDA 字样，仅作未披露证据留存）。注意 manifest 的 `path` 已统一规范为绝对路径并去重 |
+| `elec_eq_8k/` | 第 44 轮电气设备 8 家的业绩 8-K EX-99（`manifest.csv` 25 份，每 `(symbol, win)` 取解压后最大 HTML；`FYQ4_2025` 窗口仅限 9/30 财年止的 EMR/ROK，避免把日历年公司 Q3'25 误标为 FY Q4）与定期报告清单 `periodic_manifest.csv`（16 份：8 份最新定期报告含 EMR/ROK 的 FY26 10-K，加 8 份 FY2025 10-K） |
+| `mach_201060_8k/` | 第 45 轮机械 19 家的业绩 8-K 与定期报告缓存：`manifest.csv` 95 行（19 家 × 5 槽位 `2025Q3`–`2026Q3` 全覆盖）、全量候选 `candidates.csv`（非 GAAP 解析首选，避免单文件优选漏表）、`periodic_manifest.csv` 57 行（含 reportDate 为 2026-01-03 的 SWK/SNA FY25 10-K）、`companyconcept/` 三种净利标签缓存 |
 | `reit_8k/` · `filings_html/` | 第 37 轮 REIT 业绩 8-K EX-99 附件（含 `manifest.csv`）与 29 家 10-K/10-Q 主文档缓存（gzip HTML），解析离线复跑 |
 | `hyperscaler_capex.csv` | 五家云厂商季度资本开支（XBRL 累计数差分） |
 
@@ -61,8 +67,14 @@ python3 build_reit_valuation.py  # REIT 的 P/CFO + 合入真 FFO → reit-valua
 python3 pull_midstream_ev.py     # 第 38 轮：拉中游净债务相关 XBRL 缓存与 Q3/Q4/Q2 8-K（增量走缓存）
 python3 build_ebitda.py          # 生成 EBITDA（仅对中游原缺口做同标签 YTD 差分，本轮补 WMB）
 python3 build_midstream_ev.py    # 生成 company-ev.csv（NCI 匹配 EV + 三路径互验 Adj EBITDA）
+python3 pull_oilfield_ev.py      # 第 43 轮：拉油服 3 家 10-Q 与 8-K EX-99（增量缓存、独立 manifest 绝对路径去重，自动缓存 HAL 2025 10-K）
+python3 build_oilfield_ev.py     # 第 43 轮：纯离线生成 oilfield-ev.csv（含 SLB 官方净债/10-K 原行/跨公告重叠季断言）
 python3 build_itsvc_451020.py    # 第 39 轮：离线生成 itsvc-451020.csv（含本地 10-Q/10-K 原文断言，防跨期错取）
 python3 build_elec_452030.py      # 第 41 轮：离线生成 elec-452030.csv（10-K 与 10-Q 同标签差分、破折号/括号解析、与主表既有值交叉断言）
+python3 pull_201040_filings.py     # 第 44 轮：拉 201040 八家定期报告（含 EMR/ROK 10-K）与三季业绩 8-K（幂等合并、同 symbol+win 选最大 HTML）
+python3 build_elec_201040.py       # 第 44 轮：纯离线生成 elec-201040.csv（GEV 税项/免税重估正常化、分部有机与收购拆解、非 GAAP EPS 逐表列序断言）
+python3 pull_201060_filings.py     # 第 45 轮：按真实季末+2~+55天拉 19 家五槽位 8-K 与精确 reportDate 定期报告（幂等合并，缓存 companyconcept 净利标签）
+python3 build_mach_201060.py       # 第 45 轮：纯离线生成 mach-201060.csv（19 行；归母/持续经营对齐、最小干预闭集区间与 DE 分部关税重算）
 python3 build_dc_reits.py        # 第 40 轮：离线解析本地 8-K/10-Q 生成 dc-reits.csv（与 reit-ffo/reit-valuation 交叉断言）
 python3 build_utilities_quarterly.py # 公用事业单季（YTD 差分）
 ```

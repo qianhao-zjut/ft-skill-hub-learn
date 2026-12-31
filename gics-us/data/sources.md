@@ -229,3 +229,160 @@ GICS 子行业代码以 MSCI 2026 GICS Methodology 官方结构核实：`1010203
 | SEC Frames 季度表 | `data/raw/sec_frames_quarterly.csv`（514,260 行，含 `FY2024`/`FY2025` 年度行） | 其 `CYyyyyQn` 标签与上述窗口规则 100% 一致；证实 2/15–16、8/16、10/31 等截止日落入 SEC 不留 frame 的间隙带。`build_tables.py` 合并时已过滤非 `YYYYQn` 行防止年度值混入季度宽表。 |
 | 10-K/10-Q 与历史补缺记录 | 本地 HTML 补缺缓存与旧 `sec_quarterly.csv` 中的 `inline_10q`（10-Q inline XBRL）/`filing_q4_fill`/`filing_3m_fill` 及手工 8-K 3M 行 | `relabel_sec_quarterly.py` 全量离线重建时保留全部未被 `companyconcept` 标准格点覆盖的历史手工/补缺行，并保留 `form` 白名单过滤；幂等验证连续两次 sha256 相同。 |
 | 第 36 轮区间链产物与历史 PE 分位文件 | `clean_sec_ttm_chain`（`build_tables.py` 内）与 `sector-pe-percentile*.csv`、`sector-pe-history*.csv` | 主表重算后 16 周区间链由 7 家减至 5 家（COST/PEP/AZO/KR/DPZ），JBL/FDS 归位 `sec_4q`；因覆盖率标准差 0.03 门槛在直接重跑时会把必需消费分位从 87.5% 人为跳至 100%，本轮冻结已发布历史分位/历史序列 4 张 CSV，仅修复 `build_pe_history.py` 代码防未来错位。 |
+
+## 十五、第 43 轮油服（SLB/BKR/HAL）净债务与 EV/Adjusted EBITDA 来源（2026-12-31）
+
+所有 10-Q/10-K/8-K EX-99 原文均已 gzip 缓存于 `data/raw/filings_html/` 与 `data/raw/oilfield_8k/`，离线复跑：`build_oilfield_ev.py` → `verify/verify_oilfield_ev.py`。
+
+### 定期报告主文档（统一资产负债表日 2026-09-30；HAL 另用 FY2025 10-K）
+
+- SLB 2026Q3 10-Q（期末 2026-09-30）：`Cash` 2,621M、`Short-term investments` 930M、短期借款及一年内到期长债 1,653M、`Long-term Debt` 11,147M、`Noncontrolling interests` 1,162M；`Components of Liquidity` 表自报净债务 `(9,249)`（现金+短投减债务口径）：https://www.sec.gov/Archives/edgar/data/87347/000119312526435577/slb-20260930.htm
+- BKR 2026Q3 10-Q（期末 2026-09-30）：现金 4,068M、`Short-term debt` 788M、`Long-term debt` 17,476M（债务附注 `Total debt` 18,264M 与年初 6,087M 对照）、`Noncontrolling interests` 428M；Note 2 Business Acquisitions（Chart 于 2026-07-16 交割、$210/股、总对价 $14.8B、净现金 $14.2B、商誉增量 $8,330M、备考营收与归母净利表）、Note 10 债务（两笔合计 $2.0B Term Loans 与新发 Senior Notes）：https://www.sec.gov/Archives/edgar/data/1701605/000170160526000035/bkr-20260930.htm
+- HAL 2026Q3 10-Q（期末 2026-09-30）：`Cash and equivalents` 1,843M、一年内到期长期债 90M、`Long-term debt` 7,072M、`Noncontrolling interest in consolidated subsidiaries` 43M：https://www.sec.gov/Archives/edgar/data/45012/000004501226000074/hal-20260930.htm
+- HAL 2025 10-K（FY2025，用于同公式重建 FY25 Adjusted EBITDA）：合并 Net income 1,292M、净利息费用 352M、所得税 479M、D&A 1,136M、Impairments and other charges 831M；分部附注 (c) 与 MD&A 明确 FY2025 阿根廷投资减值 $23M（在 `Other, net` 内）：https://www.sec.gov/Archives/edgar/data/45012/000004501226000015/hal-20251231.htm
+
+### 业绩 8-K EX-99 附件（Adjusted EBITDA 与三路径互验来源）
+
+- SLB Q3 2026（`Adjusted EBITDA` Q3'26 2,067 / Q2'26 1,899 / Q3'25 2,061；9M26 5,739 / 9M25 6,133）：https://www.sec.gov/Archives/edgar/data/87347/119312526429435/d151271dex99.htm
+- SLB Q2 2026（Q2'26 1,899 / Q1'26 1,773；6M26 3,672）：https://www.sec.gov/Archives/edgar/data/87347/119312526315068/d122193dex99.htm
+- SLB Q4 2025（Q4'25 2,331；FY25 8,463）：https://www.sec.gov/Archives/edgar/data/87347/119312526020133/d59412dex99.htm
+- BKR Q3 2026（Q3'26 Adj EBITDA 1,415、分部 Chart EBITDA 156）：https://www.sec.gov/Archives/edgar/data/1701605/170160526000033/earningsreleaseex991093020.htm
+- BKR Q2 2026（Q2'26 1,231 / Q1'26 1,158）：https://www.sec.gov/Archives/edgar/data/1701605/170160526000021/earningsreleaseex991063020.htm
+- BKR Q4 2025（Q4'25 1,337 / FY25 4,825，五列布局 `[Q4'25, Q3'25, Q4'24, FY25, FY24]`）：https://www.sec.gov/Archives/edgar/data/1701605/170160526000003/earningsreleaseex991123120.htm
+- BKR Q1 2026（交叉锚：直披 Q1'25 Adjusted EBITDA **1,037** 百万，区别于用全年减累计倒推的 1,038 百万）：https://www.sec.gov/Archives/edgar/data/1701605/170160526000012/earningsreleaseex991033120.htm
+- HAL Q3 2026（首次披露公司整体 Adjusted EBITDA 与 EBITDA 调节表，五列 1,000/1,007/948/2,894/3,019 百万）：https://www.sec.gov/Archives/edgar/data/45012/4501226000070/livemastererdocument.htm
+- HAL Q4 2025 与 Q2 2026 附件亦已下载缓存（下方 URL），但正文无 `EBITDA` 字样（该指标 2026Q3 才引入），仅作“历史季报未披露”证据、不作数值来源：https://www.sec.gov/Archives/edgar/data/45012/4501226000008/livemastererdocument.htm 、https://www.sec.gov/Archives/edgar/data/45012/4501226000057/livemastererdocument.htm
+- GICS 官方层级核实（`201040` Electrical Equipment 下辖 `20104010` 与 `20104020`，用于下一轮排期）：MSCI GICS Methodology https://www.msci.com/index/methodology/latest/GICS
+
+## 十六、第 44 轮电气设备（201040）正常化 PE、分部与需求链来源（2026-12-31）
+
+定期报告 HTML 缓存于 `data/raw/filings_html/`（`{cik}_{acc}.html.gz`），业绩 8-K EX-99 缓存于 `data/raw/elec_eq_8k/`（`manifest.csv` 25 份与 `periodic_manifest.csv` 16 份）。离线复跑：`python3 data/scripts/build_elec_201040.py` → `python3 data/scripts/verify/verify_elec_201040.py`；在线重拉 `python3 data/scripts/pull_201040_filings.py`（已验证重拉+重建后 `data/elec-201040.csv` sha256 不变：`dbb464286c33e41fe1aa156d0c1c07f82941fc7dd867cdf7f7906fdd16a0dda7`）。
+
+### 定期报告（各公司截至 2026-09-30 的最新季报/财年报与 2025 年度 10-K）
+
+- GEV 2026Q3 10-Q（期末 2026-09-30；Note 8 Prolec GE 收购 52.54 亿美元现金对价、Note 16 `nontaxable gain` 3,992M）：https://www.sec.gov/Archives/edgar/data/1996810/000199681026000163/gev-20260930.htm
+- GEV FY2025 10-K（税率调节表 `Changes in valuation allowance` 行 −2,600M / −91.9pp、FY25 所得税 −2,051M 净收益）：https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm
+- ETN 2026Q3 10-Q：https://www.sec.gov/Archives/edgar/data/1551182/000155118226000040/etn-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1551182/000155118226000007/etn-20251231.htm
+- EMR **FY2026 10-K**（9/30 财年止，仓库 `2026Q3` 槽位）：https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/32604/000003260425000087/emr-20250930.htm
+- VRT 2026Q3 10-Q：https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm
+- BE 2026Q3 10-Q：https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm
+- AME 2026Q3 10-Q：https://www.sec.gov/Archives/edgar/data/1037868/000103786826000196/ame-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1037868/000103786826000016/ame-20251231.htm
+- ROK **FY2026 10-K**（9/30 财年止，仓库 `2026Q3` 槽位）：https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/rok-20260930.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1024478/000102447825000116/rok-20250930.htm
+- GNRC 2026Q3 10-Q：https://www.sec.gov/Archives/edgar/data/1474735/000143774926034665/gnrc20260930_10q.htm ；FY2025 10-K：https://www.sec.gov/Archives/edgar/data/1474735/000143774926004568/gnrc20251231_10k.htm
+
+### 业绩 8-K EX-99（非 GAAP EPS 调节表、GEV 分部与 Adjusted EBITDA、订单与指引）
+
+`Q3_2026` 槽位 8 家全部用于 Q3 单季同比与调整后 EPS（EMR/ROK 此处即其各自 FY26 Q4 财报，含 ROK 上年减值 224M、石棉环保 141M 与 Adjusted Income 377→432M 对照列）：
+
+- GEV Q3'26（订单 $29.3B、积压 $197B、分部有机与收购拆解、Adjusted EBITDA 1,943M vs 811M）：https://www.sec.gov/Archives/edgar/data/1996810/000199681026000162/gevpressrelease3q26.htm
+- ETN Q3'26（Adj EPS 3.68 vs 3.07、Electrical 订单与积压、分部利润率 25.3%）：https://www.sec.gov/Archives/edgar/data/1551182/000155118226000037/etn09302026exhibit99.htm
+- EMR FY26 Q4（Adj EPS 1.86 vs 1.62、基础订单 +9%、全年展望）：https://www.sec.gov/Archives/edgar/data/32604/000003260426000049/a2026q4release_ex991.htm
+- VRT Q3'26（Non-GAAP 稀释 EPS 2.21 vs 1.24、调整后净利 867.6M vs 485.3M、有机订单 >100%）：https://www.sec.gov/Archives/edgar/data/1674101/000162828026067707/q32026exhibit991vrt10282026.htm
+- BE Q3'26（营收 1,235.837M vs 519.048M、GAAP EPS 0.78、Non-GAAP EPS 0.94 vs 0.15、全年营收指引 44–46 亿美元）：https://www.sec.gov/Archives/edgar/data/1664703/000162828026066890/ex991_q326financialresults.htm
+- AME Q3'26（Adj EPS 2.21 vs 1.89）：https://www.sec.gov/Archives/edgar/data/1037868/000103786826000194/ametek8kexhibit99111032026.htm
+- ROK FY26 Q4（GAAP EPS 3.11 vs 1.23、Adj EPS 3.88 vs 3.34、Adjusted Income 432M vs 377M、减值与石棉调节行）：https://www.sec.gov/Archives/edgar/data/1024478/000102447826000045/fy2026ex99.htm
+- GNRC Q3'26（Adj 摊薄 EPS 2.54 vs 1.83、C&I 外部营收 +28%、数据中心积压约 45 亿美元、亚马逊 24 亿美元协议）：https://www.sec.gov/Archives/edgar/data/1474735/000143774926033685/ex_1032565.htm
+
+TTM Adjusted EBITDA 与一次性收益归属窗口补充用的 GEV 历史窗口 8-K 及 EMR/ROK 2025 年秋季 8-K：
+
+- GEV Q4'25（Q4 Adjusted EBITDA 1,158M 及头条“约 $2.9B”税备抵释放口径、FY25 Adjusted EBITDA 3,196M）：https://www.sec.gov/Archives/edgar/data/1996810/000199681026000012/gevpressrelease4q25.htm
+- GEV Q1'26（Q1 Adjusted EBITDA 调节与 44.94 亿美元业务权益买卖收益净额）：https://www.sec.gov/Archives/edgar/data/1996810/000199681026000063/gevpressrelease1q26.htm
+- EMR FY25 Q4 业绩（`FYQ4_2025` 槽位，背景留存，构建未引用）：https://www.sec.gov/Archives/edgar/data/32604/000003260425000079/a2025q4release_ex991.htm ；ROK FY25 Q4 业绩（`FYQ4_2025` 槽位 `fy2025ex99.htm`，用于核对基期减值数字亦可在 ROK Q3_2026 对照列直接取得）：https://www.sec.gov/Archives/edgar/data/1024478/000102447825000112/fy2025ex99.htm
+
+### 需求与外部行业数据
+
+- 四大云厂资本开支：仓库 `data/raw/hyperscaler_capex.csv`（单位十亿美元/季），本轮用 SEC companyconcept 原值核实 AMZN 单季资本开支标签 `PaymentsToAcquireProductiveAssets`（2026-07-01～2026-09-30 为 77.259B 美元）：https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json
+- IEA《Energy and AI》（2025-04，2024 年 415 TWh / 2030 Base Case 945 TWh）：https://www.iea.org/reports/energy-and-ai 与 https://www.iea.org/reports/energy-and-ai/executive-summary
+- IEA《Key Questions on Energy and AI》（2026-04-16，2025 年 485 TWh → 2030 执行摘要约数 950 TWh / 附表精确 945 TWh，AI 数据中心用电三倍增长，价值链瓶颈限制激进近期情景）：https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary （全文 PDF：https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf ）
+- National Laboratory of the Rockies（NLR，DOE 下属）技术报告 NLR/TP-5700-96742（2026 年 5 月）：典型 LPT 采购周期由早年 12–18 个月拉长至 30–36 个月，H1 2025 平均交期约 30 个月（2010 年为 5–16 个月），EHV 最长约 60 个月；美国约 80% 大型变压器与高牌号取向硅钢进口依赖：https://www.nlr.gov/docs/fy26osti/96742.pdf （镜像可访问域：https://docs.nlr.gov/docs/fy26osti/96742.pdf ）
+- 工业板块官方四级码核实：MSCI GICS Methodology https://www.msci.com/index/methodology/latest/GICS
+- 中美同代码对照：`/Users/admin/qh/aiprogram/ft-skill-hub-learn/gics-china/sectors/20-industrials/201040-electrical-equipment.md`（A 股 356 家：东财映射电池 109 家 9M 净利 +53.4%、电网设备 142 家 −5.5%、宁德时代 PE 10.9 倍；注意其东财行业归并与官方 GICS 个股映射存在口径差）。
+
+## 十七、第 45 轮机械（201060）三子行业 19 家深化来源（2026-12-31）
+
+- 专表文件：`data/mach-201060.csv`（**19 行 × 53 列**，sha256 = `89e68e36445484e1fe5902c88d55ae9ab8dff61aff7a043309f49ea91388a520`）。
+- 采集与离线构建：`data/scripts/pull_201060_filings.py`（增量幂等；19 家 × 5 个仓库槽位 `2025Q3`–`2026Q3` 共 95 个 8-K 窗口、按真实 `(start,end)` 期末日 +2～+55 天定窗口；`periodic_manifest.csv` 57 行 = 19 家 × 最新定期报告、2025Q3 定期报告、FY2025 10-K；`companyconcept/` 缓存 `NetIncomeLoss`、`ProfitLoss`、`NetIncomeLossAvailableToCommonStockholdersBasic`）→ `data/scripts/build_mach_201060.py`（纯离线）→ `data/scripts/verify/verify_mach_201060.py`。
+- 官方四级码核实：MSCI GICS Methodology（2026 年 4 月版）`20106010` Construction Machinery & Heavy Transportation Equipment、`20106015` Agricultural & Farm Machinery（尾号 **15**，A 股报告文首写的 `20106030` 为笔误）、`20106020` Industrial Machinery & Supplies & Components：https://www.msci.com/index/methodology/latest/GICS
+
+### 19 家 Q3（仓库 `2026Q3` 槽位）业绩 8-K 附件（非 GAAP 调节表与公司指引一手出处）
+
+- CAT：`https://www.sec.gov/Archives/edgar/data/18230/000001823026000052/ex991toformcat3q2026earnin.htm`
+- CMI：`https://www.sec.gov/Archives/edgar/data/26172/000002617226000035/cmi2026q38-kex99.htm`
+- PCAR：`https://www.sec.gov/Archives/edgar/data/75362/000119312526432729/pcar-ex99_1.htm`
+- WAB：`https://www.sec.gov/Archives/edgar/data/943452/000094345226000017/a3q26pressreleaseword.htm`
+- DE：`https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm`
+- PH：`https://www.sec.gov/Archives/edgar/data/76334/000007633426000170/exhibit991q1fy27.htm`
+- ITW：`https://www.sec.gov/Archives/edgar/data/49826/000004982626000057/a20260930-3q26ex991pressre.htm`
+- GWW：`https://www.sec.gov/Archives/edgar/data/277135/000027713526000088/gww8kex991q32026.htm`
+- IR：`https://www.sec.gov/Archives/edgar/data/1699150/000162828026068260/ir2026q3ex991.htm`
+- OTIS：`https://www.sec.gov/Archives/edgar/data/1781335/000178133526000124/a2026-09x308xkerexhibit99.htm`
+- DOV：`https://www.sec.gov/Archives/edgar/data/29905/000002990526000032/a202610228-kexhibit991pr.htm`
+- HUBB：`https://www.sec.gov/Archives/edgar/data/48898/000162828026067421/exhibit991_10272026.htm`
+- XYL：`https://www.sec.gov/Archives/edgar/data/1524472/000152447226000146/xyl10272026ex991.htm`
+- FTV：`https://www.sec.gov/Archives/edgar/data/1659166/000165916626000039/ftv-q3x2026xearningsxpress.htm`
+- SNA：`https://www.sec.gov/Archives/edgar/data/91440/000009144026000169/q32026pressreleaseforpress.htm`
+- NDSN：`https://www.sec.gov/Archives/edgar/data/72331/000007233126000085/ndsn-20261213xex991.htm`
+- IEX：`https://www.sec.gov/Archives/edgar/data/832101/000083210126000026/iex-20260930xex991.htm`
+- SWK：`https://www.sec.gov/Archives/edgar/data/93556/000009355626000036/exhibit992financialsq32026.htm`
+- PNR：`https://www.sec.gov/Archives/edgar/data/77360/000007736026000055/q32026pressrelease.htm`
+- DE FY27 展望与分部利润率演示稿（2026-11-25，`de-ex99d2.htm`）：https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d2.htm
+- SWK Q3 新闻稿附件 EX-99.1（关税退款 $0.67 EPS 脚注）：https://www.sec.gov/Archives/edgar/data/93556/000009355626000036/ex991q32026.htm
+
+### 历史槽位补充附件（TTM 内特殊项、离散税与基期核对）
+
+- CMI Q4/全年 2025 8-K（Q4 Special items：Accelera actions 218M；离散税 +69M；Atmus 收益在 FY2024 列而非 Q4'25）：`https://www.sec.gov/Archives/edgar/data/26172/000002617226000004/cmi2025q48-kex99.htm`
+- CMI Q1'26 8-K（1.99 亿美元燃料电池损失 `no tax benefit was recognized`；其他离散税 +7M）：`https://www.sec.gov/Archives/edgar/data/26172/000002617226000013/cmi2026q18-kex99.htm`
+- CMI Q2'26 8-K（Q2 净不利离散税 29M）：`https://www.sec.gov/Archives/edgar/data/26172/000002617226000026/cmi2026q28-kex99.htm`
+- SWK Q4'25 财务附表（Q4 出售业务行为 0；资产减值 20.4M）：`https://www.sec.gov/Archives/edgar/data/93556/000009355626000004/exhibit992financialsq42025.htm`
+- GWW Q4'25 8-K（FY25 全年英国退出调整仍为 196M，Q4 尾差为 0）：`https://www.sec.gov/Archives/edgar/data/277135/000027713526000004/gww8kex991q42025.htm`
+- FTV Q4'25 8-K（Q4'25 持续经营净利直披 191.5M）：`https://www.sec.gov/Archives/edgar/data/1659166/000165916626000003/q42025-ex991.htm`
+- PH FY26 Q4（仓库 2026Q2 槽位）业绩 8-K（关税退款税前 84M 行）：`https://www.sec.gov/Archives/edgar/data/76334/000007633426000082/exhibit991q4fy26.htm`
+
+### 定期报告（10-Q / 10-K，SEC EDGAR 原文，来自 `periodic_manifest.csv`）
+
+- CAT `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-13）：https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm
+- CAT `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-11-04）：https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm
+- CMI `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-10）：https://www.sec.gov/Archives/edgar/data/26172/000002617226000009/cmi-20251231.htm
+- CMI `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-11-05）：https://www.sec.gov/Archives/edgar/data/26172/000002617226000037/cmi-20260930.htm
+- DE `fy2025_10k`（10-K，期末 2025-11-02，申报 2025-12-18）：https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm
+- DE `period_2026Q3`（10-K，期末 2026-11-01，申报 2026-12-17）：https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/de-20261101x10k.htm
+- DOV `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-13）：https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm
+- DOV `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-22）：https://www.sec.gov/Archives/edgar/data/29905/000002990526000033/dov-20260930.htm
+- FTV `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-25）：https://www.sec.gov/Archives/edgar/data/1659166/000165916626000007/ftv-20251231.htm
+- FTV `period_2026Q3`（10-Q，期末 2026-10-02，申报 2026-10-28）：https://www.sec.gov/Archives/edgar/data/1659166/000165916626000040/ftv-20261002.htm
+- GWW `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-19）：https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/gww-20251231.htm
+- GWW `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-11-04）：https://www.sec.gov/Archives/edgar/data/277135/000027713526000090/gww-20260930.htm
+- HUBB `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-12）：https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm
+- HUBB `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-28）：https://www.sec.gov/Archives/edgar/data/48898/000162828026067729/hubb-20260930.htm
+- IEX `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-19）：https://www.sec.gov/Archives/edgar/data/832101/000083210126000003/iex-20251231.htm
+- IEX `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-28）：https://www.sec.gov/Archives/edgar/data/832101/000083210126000029/iex-20260930.htm
+- IR `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-17）：https://www.sec.gov/Archives/edgar/data/1699150/000162828026008617/iri-20251231.htm
+- IR `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-30）：https://www.sec.gov/Archives/edgar/data/1699150/000162828026068577/iri-20260930.htm
+- ITW `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-13）：https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/itw-20251231.htm
+- ITW `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-28）：https://www.sec.gov/Archives/edgar/data/49826/000004982626000060/itw-20260930.htm
+- NDSN `fy2025_10k`（10-K，期末 2025-10-31，申报 2025-12-17）：https://www.sec.gov/Archives/edgar/data/72331/000007233125000144/ndsn-20251031.htm
+- NDSN `period_2026Q3`（10-K，期末 2026-10-31，申报 2026-12-16）：https://www.sec.gov/Archives/edgar/data/72331/000007233126000087/ndsn-20261031.htm
+- OTIS `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-05）：https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm
+- OTIS `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-29）：https://www.sec.gov/Archives/edgar/data/1781335/000178133526000127/otis-20260930.htm
+- PCAR `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-18）：https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm
+- PCAR `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-28）：https://www.sec.gov/Archives/edgar/data/75362/000119312526436124/pcar-20260930.htm
+- PH `fy2025_10k`（10-K，期末 2025-06-30，申报 2025-08-22）：https://www.sec.gov/Archives/edgar/data/76334/000007633425000035/ph-20250630.htm
+- PH `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-11-05）：https://www.sec.gov/Archives/edgar/data/76334/000007633426000172/ph-20260930.htm
+- PNR `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-24）：https://www.sec.gov/Archives/edgar/data/77360/000007736026000007/pnr-20251231.htm
+- PNR `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-27）：https://www.sec.gov/Archives/edgar/data/77360/000007736026000058/pnr-20260930.htm
+- SNA `fy2025_10k`（10-K，期末 2026-01-03，申报 2026-02-12）：https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/sna-20260103.htm
+- SNA `period_2026Q3`（10-Q，期末 2026-10-03，申报 2026-10-22）：https://www.sec.gov/Archives/edgar/data/91440/000009144026000172/sna-20261003.htm
+- SWK `fy2025_10k`（10-K，期末 2026-01-03，申报 2026-02-24）：https://www.sec.gov/Archives/edgar/data/93556/000009355626000009/swk-20260103.htm
+- SWK `period_2026Q3`（10-Q，期末 2026-10-03，申报 2026-11-04）：https://www.sec.gov/Archives/edgar/data/93556/000009355626000039/swk-20261003.htm
+- WAB `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-13）：https://www.sec.gov/Archives/edgar/data/943452/000162828026008067/wab-20251231.htm
+- WAB `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-21）：https://www.sec.gov/Archives/edgar/data/943452/000162828026066629/wab-20260930.htm
+- XYL `fy2025_10k`（10-K，期末 2025-12-31，申报 2026-02-25）：https://www.sec.gov/Archives/edgar/data/1524472/000152447226000012/xyl-20251231.htm
+- XYL `period_2026Q3`（10-Q，期末 2026-09-30，申报 2026-10-27）：https://www.sec.gov/Archives/edgar/data/1524472/000152447226000148/xyl-20260930.htm
+- PCAR Q3'25 10-Q（含 2025Q1 EC 索赔计提税前 $350.0M / 税后 $264.5M 原句）：https://www.sec.gov/Archives/edgar/data/75362/000119312525258509/pcar-20250930.htm
+
+### 外部需求与宏观行业数据（一手官方发布）
+
+- AEM《United States Ag Tractor and Combine Report, November 2026》（2026-12-09 官方 PDF）：https://www.aem.org/getattachment/e8c732bc-f86f-47ef-8716-9be44fb08b21/November-2026-Farm_Flash_Trade_Press_With_Chart_PreRelease-United-States.pdf （报告汇总页：https://www.aem.org/business-intelligence/us-ag-tractor-and-combine-reports ）
+- USDA ERS《Farm Sector Income & Finances – Farm Sector Income Forecast》（2026-12-02 更新：2026 净农场收入 $143.6B、名义 −11.8%）：https://www.ers.usda.gov/topics/farm-economy/farm-sector-income-finances/farm-sector-income-forecast
+- ISM《November 2026 Manufacturing PMI Report》（2026-12-01 发布：PMI 55.4%、新订单 56.9%、价格 70.2%）：https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november/
+- A 股同码对照报告（只读引用未修改；文首农机四级码 `20106030` 为笔误，官方为 `20106015`）：`/Users/admin/qh/aiprogram/ft-skill-hub-learn/gics-china/sectors/20-industrials/201060-machinery.md`
