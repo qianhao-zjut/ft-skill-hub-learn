@@ -349,6 +349,17 @@
 | 贵阳银行(601997) | 2.94 | +0 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-25/601997_20260825_UK37.pdf |
 | 中信银行(601998) | 1.68 | +6 | https://www.citicbank.com/about/investor/notice/ashare/202608/P020260826679489590957.pdf |
 | 苏农银行(603323) | 1.40 | +7 | https://static.cninfo.com.cn/finalpage/2026-08-26/1225505716.PDF |
+## 全球同业与药明康德 A/H 复核来源（2026-12-31）
+
+- **汇率基准**：中国人民银行/中国外汇交易中心 2026-12-25 人民币汇率中间价公告（USD 6.7004、HKD 0.85483、EUR 7.1619、CHF 7.7482、JPY 4.1342/100、KRW 199.57）：https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026122509003725532/index.html
+- **药明康德（603259）财报与非经常**：2026 年第三季度报告（上交所 PDF，`https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-27/603259_20261027_SZBQ.pdf`）非经常表披露 Q3 非流动资产处置损益 3,101,984,699.48 元（出售联营企业药明合联部分股权收益）、9M 非经常合计 2,921,590,853.83 元（与本地 fin_is 归母−扣非差分分毫不差），并披露 CAS（计入资本公积）与 IFRS（计入当期损益）对被动稀释收益的确认差异。A/H 行情取东财日K接口 `secid=1.603259` 与 `secid=116.02359`（未复权），本地缓存于 `data/raw/global_peers/eastmoney_klines.json`；A 股估值锚 `data/raw/val_20261225.json`（PE_TTM 17.71186、总市值 4688.93 亿元）。
+- **外部独立交叉印证**：智通财经《智通AH统计|12月25日》（药明康德 AH 溢价率 −8.66%，列倒数第二，仅次于宁德时代 −18.56%）`https://news.futunn.com/post/1008295873/zhitong-ah-statistics-december-25`；大波浪数据 AH 溢价页（2026-12-25，药明康德 −10.58%，211 只可比中仅 4 只 A 股折价）`https://www.yyqyx.com/ah-premium`；Gawin Research 估值报告（指出 A 154.50 元 vs H 202.60 港元折人民币 175.97 元及非经常占比问题，汇率口径与本报告央行中间价略有差异，已桥接说明）`https://gawinresearch.com/wuxiapptec-unpacking-the-gap-1227-cn/`。
+- **CXO 补齐两家与非富途来源**：
+  - Lonza（SIX: LONN）：Yahoo Finance `LONN.SW`（2026-12-30）市值 503.44 亿瑞郎、PE TTM 47.74、EPS TTM 15.10 CHF、TTM 营收 68.7 亿瑞郎（+11.2%）：https://finance.yahoo.com/quote/LONN.SW/ ；PB 6.4 取 Argus 12-29 收盘口径：https://argus.cfd/stocks/LONN.SW 。
+  - Samsung Biologics（KRX: 207940）：stockanalysis 主站（2026-12-30）市值 73.57 万亿韩元、PE 38.47、EPS TTM 41,359.04 KRW：https://stockanalysis.com/quote/krx/207940/ ；对齐基准日的 12-24 收盘价 1,426,000 KRW 与 TTM 稀释 EPS 38,871.96 KRW（对应 PE 36.68）取自 Perplexity 引交易所数据 `https://www.perplexity.ai/finance/207940.KS/financials?period=quarter`；Q3 业绩采用公司官网新闻稿（CDMO 营收 1,490.3 十亿韩元 +18.5%、营业利润 640.1 十亿韩元 +1.0%）：https://samsungbiologics.com/media/company-news/samsung-biologics-reports-third-quarter-2026-financial-results 。
+- **美股 REIT 估值补录（富途返回 'None' 的 5 家）**：stockanalysis（S&P Global Market Intelligence 数据）：PLD `https://stockanalysis.com/stocks/pld/statistics/` ；AMT `https://stockanalysis.com/stocks/amt/statistics/` ；EQIX `https://stockanalysis.com/stocks/eqix/` ；SPG `https://stockanalysis.com/stocks/spg/financials/ratios/` ；O `https://stockanalysis.com/stocks/o/statistics/` 。
+- **72 家全球龙头与美股 CXO 估值**：本地富途 OpenD `get_market_snapshot`（缓存 `data/raw/global_peers/futu_snapshot.json`，`update_time` 对齐美东 2026-12-30 收盘）+ 东财美股日K（`105/106/107` 前缀，未复权）回推至 2026-12-24 收盘；NVDA TTM EPS 9.31 美元与 PE 14.69 另经 Yahoo Finance、WSJ、CNBC 三方交叉核验一致。
+
 ## 复现方式
 
 1. 行情与估值：`RPT_VALUEANALYSIS_DET` 按 `TRADE_DATE='2026-12-25'` 分页拉全（每页 500 行、间隔 1 秒），得到 5,585 条。
