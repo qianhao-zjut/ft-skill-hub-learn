@@ -1,0 +1,30 @@
+{
+  "universe_companies": 5618,
+  "screened_candidates": 228,
+  "bucket_counts": {
+    "医药主营突增候选": 20,
+    "扣非结构异常候选": 13,
+    "金融地产口径不适用": 28,
+    "非医药营收突增候选": 167
+  },
+  "med_bucket_by_ind": {
+    "化学制药": 9,
+    "生物制品": 4,
+    "医疗器械": 3,
+    "医疗服务": 2,
+    "中药Ⅱ": 2
+  },
+  "params": {
+    "A_rev_mult": 2.0,
+    "A_excess_rev_yuan": 150000000.0,
+    "A_min_dnp_yuan": 50000000.0,
+    "A_nr_share": 0.15,
+    "B_min_dnp_yuan": 200000000.0,
+    "B_dnp_rev_ratio": 0.55,
+    "B_nr_share": 0.12,
+    "C_min_dnp_yuan": 250000000.0,
+    "C_jump_yuan": 200000000.0,
+    "C_vs_max_mult": 1.35,
+    "C_nr_share": 0.12
+  }
+}

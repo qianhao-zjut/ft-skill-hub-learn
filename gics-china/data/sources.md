@@ -237,6 +237,46 @@
 | 中国机械工业联合会 | 机械工业运行 | 2026H1 机械工业 14 个分行业营收全部增长，电工电器、机器人与智能制造、工程机械、机床工具增速超 10%；3D 打印设备产量 +48.5%、工业机器人 +28.0%、工业自动调节仪表 +25.1% | 2026-08 | http://www.cncma.org/article/22692 |
 | 富途 OpenD（本地快照） | 跨市场同业 | 卡特彼勒（CAT）23.1/12.54/2,694 亿美元；迪尔（DE）35.7/6.12/1,729 亿；派克汉尼汾（PH）32.8/7.55/1,205 亿；艾默生（EMR）34.3/4.35/903 亿；霍尼韦尔（HON）10.6/3.32/744 亿；罗克韦尔（ROK）32.2/12.49/444 亿。**发那科/安川/基恩士/西门子/阿特拉斯 ADR 取不到（US.FANUY/KYCCF/SIEGY/ATLKY 全部失败）** | 2026-12-28 | 本地 API，`futu.get_market_snapshot` |
 
+## 低持续性主营收入专题来源（2026-12-31）
+
+离线数值源：`data/raw/fin_is/{7个报告期}.json`（东财 `RPT_DMSK_FN_INCOME` 利润表，累计口径差分）与 `data/raw/val_20261225.json`（2026-12-25 市值快照），全程离线复现；以下为本专题逐家核实所用公告/财报原文与权威财经报道链接（定量 13 家 + 非闭集核查代表）。
+
+| 公司 | 用途 | 日期 | 链接 |
+| --- | --- | --- | --- |
+| 迪哲医药(688192) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-10-31 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-31/688192_20261031_F6AF.pdf |
+| 迪哲医药(688192) | 补充证据/另一报告期原文 | 2026-10-31 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-11-28/688192_20261128_14WN.pdf |
+| 荣昌生物(688331) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-08-24 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401993_c.pdf |
+| 荣昌生物(688331) | 补充证据/另一报告期原文 | 2026-08-24 | https://static.cninfo.com.cn/finalpage/2026-08-25/1225499197.PDF |
+| 三生国健(688336) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-03-31 | https://static.cninfo.com.cn/finalpage/2026-03-31/1225062013.PDF |
+| 三生国健(688336) | 补充证据/另一报告期原文 | 2026-03-31 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-23/688336_20261023_NERO.pdf |
+| 石药创新(300765) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-08-18 | https://static.cninfo.com.cn/finalpage/2026-08-18/1225476398.PDF |
+| 石药创新(300765) | 补充证据/另一报告期原文 | 2026-08-18 | http://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-3/2026-03-17/11998112.PDF |
+| 百利天恒(688506) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-10-31 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-31/688506_20261031_H0BW.pdf |
+| 百利天恒(688506) | 补充证据/另一报告期原文 | 2026-10-31 | https://www.163.com/dy/article/LCHNDJCG0556G12W.html |
+| 诺诚健华(688428) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-03-26 | http://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-26/688428_20260326_MJSR.pdf |
+| 诺诚健华(688428) | 补充证据/另一报告期原文 | 2026-03-26 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401972_c.pdf |
+| 泽璟制药(688266) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-04-20 | https://m.cnstock.com/commonDetail/664898 |
+| 海思科(002653) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-04-27 | http://static.cninfo.com.cn/finalpage/2026-04-27/1225176172.PDF |
+| 海思科(002653) | 补充证据/另一报告期原文 | 2026-04-27 | https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-28/d83bf085-6bcc-41a4-a6dc-774bda0cb895.PDF |
+| 智翔金泰(688443) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-10-31 | https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-31/688443_20261031_XWSE.pdf |
+| 前沿生物(688221) | 定量闭集主公告/财报（A1_BD一次性确认(首付/里程碑)） | 2026-04-30 | https://static.cninfo.com.cn/finalpage/2026-04-30/1225260647.PDF |
+| 恒瑞医药(600276) | 定量闭集主公告/财报（A2_按履约进度确认许可(BD)） | 2026-10-28 | https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-28/600276_20261028_4C00.pdf |
+| 恒瑞医药(600276) | 补充证据/另一报告期原文 | 2026-10-28 | https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-26/600276_20260326_RAEC.pdf |
+| 九安医疗(002432) | 定量闭集主公告/财报（B1_指定为经常性的金融资产浮盈） | 2026-10-24 | https://static.cninfo.com.cn/finalpage/2026-10-24/1225619441.PDF |
+| 九安医疗(002432) | 补充证据/另一报告期原文 | 2026-10-24 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401972_c.pdf |
+| 昭衍新药(603127) | 定量闭集主公告/财报（B3_生物资产公允价值重估(税后直扣)） | 2026-11-06 | https://data.eastmoney.com/notices/detail/603127/AN202611061831491570,JUU2JTk4JUFEJUU4JUExJThEJUU2JTk2JUIwJUU4JThEJUFG.html |
+| 昭衍新药(603127) | 补充证据/另一报告期原文 | 2026-11-06 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801697_c.pdf |
+| 金山办公(688111) | 非闭集核查佐证（B2-联营基金收益（另用公司自报经调整口径对照）） | 2026-04-23 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301836_c.pdf |
+| 吉林敖东(000623) | 非闭集核查佐证（B2-联营权益法投资收益（随股市 beta 波动，非一次性）） | 2026-08-29 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225531996.PDF |
+| 川投能源（及藏格矿业/盐湖股份同类）(600674) | 非闭集核查佐证（B2-联营水电/铜矿权益法收益（持续但非并表）） | 离线 fin_is 序列可复现 | https://static.cninfo.com.cn/ |
+| 高德红外(002414) | 非闭集核查佐证（C-军工突发性大单集中交付（定性提示）） | 2026-08-18 | https://finance.sina.com.cn/roll/2026-08-18/doc-inintpzk0697375.shtml |
+| 海正药业(600267) | 非闭集核查佐证（排雷对照：出表收缩 + 非经常正负抵消） | 2026-10-17 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-17/600267_20261017_4P1C.pdf |
+| 中航沈飞(600760) | 非闭集核查佐证（排雷对照：军工 Q4 季节性交付（非一次性新增）） | 2026-03-28 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-03-28/600760_20260328_QK1L.pdf |
+| 济川药业(600566) | 非闭集核查佐证（排雷对照：流感季节性旺季） | 2026Q4季报季 | https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/828416012011/index.phtml |
+| 甘李药业(603087) | 非闭集核查佐证（排雷对照：海外真实供货放量（大额首付在 Q4 才收）） | 2026-10-28 | http://static.cninfo.com.cn/finalpage/2026-10-28/1225550361.PDF |
+| 联讯仪器(688808) | 非闭集核查佐证（排雷对照：AI 测试仪器行业景气逐季放量） | 2026-10-29 | https://data.eastmoney.com/notices/detail/688808/AN202610281830594499.html |
+| 大普微(301666) | 非闭集核查佐证（排雷对照：企业级 SSD 份额提升与存储周期） | 2026-10-28 | https://data.eastmoney.com/notices/detail/301666/AN202610281830594202.html |
+| 英科医疗(300677) | 非闭集核查佐证（排雷对照：手套涨价周期与原材料联动） | 2026-08 | https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12523662&stockid=300677 |
 ## 复现方式
 
 1. 行情与估值：`RPT_VALUEANALYSIS_DET` 按 `TRADE_DATE='2026-12-25'` 分页拉全（每页 500 行、间隔 1 秒），得到 5,585 条。

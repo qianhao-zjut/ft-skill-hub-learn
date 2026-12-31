@@ -77,6 +77,9 @@ python3 drill_452020b_tables.py > ../raw/r452020b_tables.md # 452020 分部报�
 python3 drill_453010b_tables.py > ../raw/r453010b_tables.md # 453010 分部（光伏）
 python3 drill_203030_tables.py > ../raw/r203030_tables.md # 203030 海运
 python3 drill_201060_tables.py > ../raw/r201060_tables.md # 201060 机械制造（599 家）
+# 10) 低持续性主营收入专题（纯标准库、零网络，读本地缓存可离线跑）
+python3 lpr_scan.py && python3 build_low_persistence.py
+python3 verify_low_persistence.py && python3 check_links.py
 ```
 
 ## 已知坑（重跑前必读）
@@ -89,4 +92,13 @@ python3 drill_201060_tables.py > ../raw/r201060_tables.md # 201060 机械制造�
 6. **单季环比最大的坑是一次性损益**：迪哲医药 26Q3 单季 38.5 亿元（BD 授权）、东方精工 26Q2 38.6 亿元（处置收益）、九安医疗 26Q2 27.8 亿元，都能把子行业环比变成相反的符号。写单季结论前必须逐家看有没有非经常性损益，脚本不做自动剔除。
 7. `RPT_LICO_FN_CPD` 的 `BOARD_NAME` 可直接取东财行业，无需先从行情快照取行业；但样本边界仍要用行情快照（5,585 家）对齐，否则财务表里 2–5 家无行情的公司会破坏与累计口径的一致性。
 8. **扣非净利不要用 `RPT_LICO_FN_CPD.DEDUCT_BASIC_EPS`**：该字段只在年报/半年报填充，**三季报为空**，无法差分单季。要用 `RPT_DMSK_FN_INCOME`（利润表，filter 用 `REPORT_DATE` 而非 `REPORTDATE`）的 `DEDUCT_PARENT_NETPROFIT`，按报告期可批量取全市场（5,593 行/期）。
-9. **扣非口径的两个盲区**：① 计入主营的一次性收入（BD 首付款、大额订单）不影响扣非——迪哲医药 26Q3 的 38.5 亿元扣非仍有 38.4 亿元；② 金融/地产的公允价值与投资收益属主营，扣非≈净利，扫描无信息量。别把"非经常性小"读成"可持续"。
+9. **扣非口径的两个盲区**：① 计入主营的一次性收入（BD 首付款、大额订单）不影响扣非——迪哲医药 26Q3 的 38.5 亿元扣非仍有 38.4 亿元；② 金融/地产的公允价值与投资收益属主营，扣非≈净利，扫描无信息量。别把"非经常性小"读成"可持续"。定量清单与还原见 [../low-persistence-revenue.md](../low-persistence-revenue.md)。
+
+### 低持续性专题新增的 3 张 CSV（2026-12-31）
+
+| 文件 | 行数×列数 | 内容 |
+| --- | --- | --- |
+| `2025-2026-low-persistence-screen.csv` | 228 × 13 | 全市场 5,618 家离线三通道初筛候选（互斥 4 桶），含触发季、最大营收倍数、TTM 营收/归母/扣非与扣非 PE |
+| `2025-2026-low-persistence-adjustment-companies.csv` | 13 × 27 | 13 家定量闭集标的各窗口（Q3、9M、TTM）扣非原值、税后扣减区间、正常化区间与扣非 PE、来源 URL |
+| `2025-2026-low-persistence-industry-impact.csv` | 12 × 20 | 11 家 A 类授权对化学制药、生物制品及 GICS 医疗保健映射合计的 26Q3/9M 营收与扣非同比影响 |
+
