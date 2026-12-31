@@ -80,6 +80,9 @@ python3 drill_201060_tables.py > ../raw/r201060_tables.md # 201060 机械制造�
 # 10) 低持续性主营收入专题（纯标准库、零网络，读本地缓存可离线跑）
 python3 lpr_scan.py && python3 build_low_persistence.py
 python3 verify_low_persistence.py && python3 check_links.py
+# 11) 港股中资/港资/外资拆分（纯标准库、零网络）
+python3 build_hk_origin.py && python3 verify_hk_origin.py
+python3 check_links.py
 ```
 
 ## 已知坑（重跑前必读）
@@ -101,4 +104,13 @@ python3 verify_low_persistence.py && python3 check_links.py
 | `2025-2026-low-persistence-screen.csv` | 228 × 13 | 全市场 5,618 家离线三通道初筛候选（互斥 4 桶），含触发季、最大营收倍数、TTM 营收/归母/扣非与扣非 PE |
 | `2025-2026-low-persistence-adjustment-companies.csv` | 13 × 27 | 13 家定量闭集标的各窗口（Q3、9M、TTM）扣非原值、税后扣减区间、正常化区间与扣非 PE、来源 URL |
 | `2025-2026-low-persistence-industry-impact.csv` | 12 × 20 | 11 家 A 类授权对化学制药、生物制品及 GICS 医疗保健映射合计的 26Q3/9M 营收与扣非同比影响 |
+
+### 港股人群拆分新增的 2 张 CSV（2026-12-31）
+
+| 文件 | 行数 × 列数 | 内容 |
+| --- | --- | --- |
+| `2026-12-25-hk-origin-summary.csv` | 60 × 12 | 5 个口径（全港股、狭义中资内部归一化、中资+港资内部归一化、剔5家内部归一化、微盘尾部）× 11 板块及合计 |
+| `2026-12-25-hk-company-origin.csv` | 2,765 × 10 | 逐公司市值/PE/PB、互斥归属桶、人工核实层级与判定依据 |
+
+**港股离线复现两个额外坑**：⑩ `hk_snap.json` 含 10 家 REITs 的 `NaN` 市值，必须用 `math.isfinite` 过滤，只写 `<=0` 会把 NaN 加进总和；⑪ 腾讯 45→50 的人工板块挪动未回写 `hk_state.json`，直接跑 `hk_agg.py` 会跟旧文档对不上，需显式加 `{"HK.00700":"50"}`。
 

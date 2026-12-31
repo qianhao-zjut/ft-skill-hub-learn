@@ -277,6 +277,28 @@
 | 联讯仪器(688808) | 非闭集核查佐证（排雷对照：AI 测试仪器行业景气逐季放量） | 2026-10-29 | https://data.eastmoney.com/notices/detail/688808/AN202610281830594499.html |
 | 大普微(301666) | 非闭集核查佐证（排雷对照：企业级 SSD 份额提升与存储周期） | 2026-10-28 | https://data.eastmoney.com/notices/detail/301666/AN202610281830594202.html |
 | 英科医疗(300677) | 非闭集核查佐证（排雷对照：手套涨价周期与原材料联动） | 2026-08 | https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12523662&stockid=300677 |
+## 港股中资/港资/外资拆分专题来源与核查链接（2026-12-31）
+
+- **本地量化数据缓存（离线复现源）**：`data/raw/hk_state.json`（2,775 代码→板块/名称映射）、`data/raw/hk_snap.json`（富途快照 mcap/pe/pb，2026-12-24/25 收盘最近值）、`data/raw/hk_agg.json`（原 2,765 家对账基准）、`data/2026-12-25-a-share-gics-sectors.csv` 与 `market-overview.md`（A 股板块权重与官方整体 PE 19.4 对照）。富途 OpenD 抓取逻辑见 `data/scripts/hk_pull2.py` 与 `hk_snap.py`（本专题不重拉网络）。
+- **分类口径说明**：以最终实控人/控股股东归属为准（年报“直接及最终控股方”、招股书控股股东披露、控制权变更公告）；无实控人或边界案例在 `data/scripts/hk_origin_data.py` 逐条写明规则。
+
+| 核查标的（代码） | 核查内容 | 来源链接 |
+| --- | --- | --- |
+| 深演智能（HK.02723） | 北京深演智能 H 股，创始人黄晓南/谢鹏一致行动控制约 32.15%，确认为中资 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0925/2026092500416_c.pdf |
+| 自由黄金-DRS（HK.06228） | PT Merdeka Gold Resources Tbk，印尼证交所上市金矿商以预托证券在港第二上市，确认为外资（印尼） | https://www.etnet.com.hk/www/sc/stocks/realtime/quote_ci_detail.php?code=6228 |
+| 森松国际（HK.02155） | 年报附注：直接母公司森松ホールディングス、最终控制方为日本森松グループ株式会社（松久晃基 100% 投票权），确认为外资（日资） | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601094_c.pdf |
+| 德翔海运（HK.02510） | 年报：陈德胜家族控股，台湾德胜航运（TEH Shipping）关联、台湾主要营业总部，确认为外资（台资） | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0408/2026040800798.pdf |
+| 乐舒适（HK.02698） | 招股书：Softcare 卫生用品，沈延昌为主要股东约 53.55%（中国企业家出海非洲），确认为中资 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1031/2025103100021.pdf |
+| 迅策（HK.03317） | 招股书：深圳迅策科技股份有限公司 H 股，刘成曦控制约 26.84%，确认为中资 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1218/2025121800027.pdf |
+| 一微科技（HK.02065） | 上市资料：珠海一微科技股份有限公司，创始人姜新桥单一最大股东集团，武岳峰/小米/格力参股，确认为中资 | https://finance.ifeng.com/c/8y4NOVFquSd |
+| 亮晴控股（HK.03774） | 香港医美公司，2026 年 10 月创始人将 56.93% 股权转予昇展国际（文海源），香港本地业务，确认为港资 | https://big5.ftchinese.com/story/6217b1fd-59c6-4a20-a107-f205e042e8d6 |
+| 国富量子（HK.00290） | 公告：柳志伟博士为单一最大股东（增持后约 26.02%），确认为中资背景资本 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0706/2026070602002_c.pdf |
+| 今海医疗科技（HK.02225） | 年报/公告：陈国宝为最终控股方（Full Fortune），主要经营实体含今海科技（上海），2026-11 转让部分股权予杨富康 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601510.pdf |
+| 应星控股（HK.01440） | 年报：控股股东蔡荣星（BBS、JP），港商背景，确认为港资 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0422/2026042201592.pdf |
+| 春雨医疗（HK.00108） | 中报：原国锐生活有限公司（GR Life Style），2026 年 7 月改名春雨医疗科技，BVI Widewealth 架构 | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083102405.pdf |
+| 中国新零售供应链（HK.03928） | 2026-01 公告：控股股东变更为万疆资本（王凯莉全资），关联方上海米塔集，确认为中资 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0123/2026012300369_c.pdf |
+| 威华达控股（HK.00622） | 年报：主席沈庆祥，港方股东 Seekers Creation / Lo Ki Yan 等，确认为港资 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500864_c.pdf |
+
 ## 复现方式
 
 1. 行情与估值：`RPT_VALUEANALYSIS_DET` 按 `TRADE_DATE='2026-12-25'` 分页拉全（每页 500 行、间隔 1 秒），得到 5,585 条。
