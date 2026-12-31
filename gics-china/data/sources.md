@@ -299,6 +299,56 @@
 | 中国新零售供应链（HK.03928） | 2026-01 公告：控股股东变更为万疆资本（王凯莉全资），关联方上海米塔集，确认为中资 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0123/2026012300369_c.pdf |
 | 威华达控股（HK.00622） | 年报：主席沈庆祥，港方股东 Seekers Creation / Lo Ki Yan 等，确认为港资 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500864_c.pdf |
 
+## 银行资产质量专题来源与缓存说明（2026-12-31）
+
+- **结构化字段接口（东财 HSF10 主要财务指标）**：`https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_F10_FINANCE_MAINFINADATA&source=HSF10&client=PC`，filter 形如 `(SECURITY_CODE in ("601398",...))(REPORT_DATE='2026-09-30')`（日期单引号）；字段 `NONPERLOAN`（不良率）、`BLDKBBL`（拨备覆盖率）、`GROSSLOANS`、`NON_PERFORMING_LOAN`、`OVERDUE_LOANS`、`LOAN_PROVISION_RATIO`、`NET_INTEREST_MARGIN`、`HXYJBCZL`（核心一级资本充足率）等。5 期缓存保存在 `data/raw/bank_quality/f10_*.json`（每期 42 家非空 100%）。
+- **估值快照**：`data/raw/val_20261225.json`（2026-12-25 `PB_MRQ` / `PE_TTM` / `TOTAL_MARKET_CAP`）；银行名单基准 `data/raw/fin_is/2026-09-30.json`（东财行业 `银行Ⅱ`，42 家）。
+- **关注类贷款占比与迁徙率**：季报非全量披露，42 家统一用 2026 半年报（2026-06-30）五级分类表逐家核对，原始证据 JSON 存于 `data/raw/bank_quality/sml_h1_evidence.json`。逐条来源链接如下（部分为巨潮/交易所/银行官网 PDF 直链，部分为公司公告全文转载页或券商中报点评引述原文）：
+
+| 银行（代码） | H1 关注占比(%) | 较2025年末(bp) | 来源链接 |
+| --- | ---: | ---: | --- |
+| 平安银行(000001) | 1.83 | +8 | http://static.cninfo.com.cn/finalpage/2026-08-15/1225475344.PDF |
+| 兰州银行(001227) | 6.09 | +45 | http://static.cninfo.com.cn/finalpage/2026-08-29/1225531410.PDF |
+| 宁波银行(002142) | 1.04 | -10 | https://www.nbcb.com.cn/about_nbcb/information_diclosure/periodic_report/202608/W020260820687054352020.pdf |
+| 江阴银行(002807) | 1.47 | +10 | http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12512570&stockid=002807 |
+| 张家港行(002839) | 1.15 | -15 | https://static.cninfo.com.cn/finalpage/2026-08-28/1225521596.PDF |
+| 郑州银行(002936) | 2.17 | +15 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225531956.PDF |
+| 青岛银行(002948) | 0.56 | +0 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701319_c.pdf |
+| 青农商行(002958) | 4.32 | -122 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225531296.PDF |
+| 苏州银行(002966) | 0.91 | +1 | https://www.suzhoubank.com/suzhoubank/attachDir/2026/08/2026082619223398701.pdf |
+| 浦发银行(600000) | 1.97 | -12 | http://static.cninfo.com.cn/finalpage/2026-08-28/1225521898.PDF |
+| 华夏银行(600015) | 2.64 | -3 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225529191.PDF |
+| 民生银行(600016) | 2.69 | -5 | http://static.cninfo.com.cn/finalpage/2026-08-29/1225530114.PDF |
+| 招商银行(600036) | 1.53 | +10 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225530237.PDF |
+| 无锡银行(600908) | 0.79 | +7 | https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12547627&stockid=600908 |
+| 江苏银行(600919) | 1.15 | -17 | http://static.cninfo.com.cn/finalpage/2026-08-20/1225482188.PDF |
+| 杭州银行(600926) | 0.49 | -3 | http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12554470&stockid=600926 |
+| 西安银行(600928) | 3.96 | +233 | http://static.cninfo.com.cn/finalpage/2026-08-28/1225519966.PDF |
+| 南京银行(601009) | 0.97 | -19 | https://njcb.com.cn/njcb/2026-08/19/3e4676252279495bb383a0a5ec3e6b5b/2026081909044770639.pdf |
+| 渝农商行(601077) | 1.40 | -2 | https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12574334&stockid=601077 |
+| 常熟银行(601128) | 1.58 | -1 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-27/601128_20260827_2DMM.pdf |
+| 兴业银行(601166) | 1.72 | +3 | https://download.cib.com.cn/netbank/download/cn/announcements/20260827_1.pdf |
+| 北京银行(601169) | 1.58 | -3 | https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12573613 |
+| 厦门银行(601187) | 1.89 | +22 | http://www.xmccb.com/upload/ew/20260831175012224.pdf |
+| 上海银行(601229) | 1.77 | -34 | https://wap.stockstar.com/detail/SN2026082800005813 |
+| 农业银行(601288) | 1.38 | -1 | https://www.abchina.com/cn/aboutabc/investor_relations/report/mm/202608/P020260901500377595844.pdf |
+| 交通银行(601328) | 1.77 | +12 | https://www.bankcomm.com/BankCommSite/file/fileDownload.html?fileId=b555e0ae82ca47d884aa2c484b742018 |
+| 工商银行(601398) | 1.97 | +2 | https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announce20260828_6.pdf |
+| 瑞丰银行(601528) | 2.09 | +13 | https://static.cninfo.com.cn/finalpage/2026-08-25/1225497352.PDF |
+| 长沙银行(601577) | 2.89 | -4 | http://static.cninfo.com.cn/finalpage/2026-08-28/1225522449.PDF |
+| 邮储银行(601658) | 1.73 | +16 | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801085_c.pdf |
+| 齐鲁银行(601665) | 0.79 | -7 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225527632.PDF |
+| 光大银行(601818) | 1.69 | -16 | https://static.cninfo.com.cn/finalpage/2026-08-29/1225528526.PDF |
+| 沪农商行(601825) | 1.56 | -23 | https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12561532&stockid=601825 |
+| 成都银行(601838) | 0.42 | +8 | https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12554166&stockid=601838 |
+| 紫金银行(601860) | 1.71 | -4 | http://static.cninfo.com.cn/finalpage/2026-08-29/1225530432.PDF |
+| 浙商银行(601916) | 2.69 | +33 | http://czbank.com/cn/investor/financial_info/reports_3904/2026new/2026new/202608/P020260826743565903640.pdf |
+| 建设银行(601939) | 1.77 | +0 | https://www1.ccb.cn/chn/attachDir/2026/10/2026100815041358131.pdf |
+| 重庆银行(601963) | 1.81 | -13 | https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20260820/12292653-0.PDF |
+| 中国银行(601988) | 1.44 | -3 | https://pic.bankofchina.com/bocappd/report/202608/P020260828605977184329.pdf |
+| 贵阳银行(601997) | 2.94 | +0 | https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-25/601997_20260825_UK37.pdf |
+| 中信银行(601998) | 1.68 | +6 | https://www.citicbank.com/about/investor/notice/ashare/202608/P020260826679489590957.pdf |
+| 苏农银行(603323) | 1.40 | +7 | https://static.cninfo.com.cn/finalpage/2026-08-26/1225505716.PDF |
 ## 复现方式
 
 1. 行情与估值：`RPT_VALUEANALYSIS_DET` 按 `TRADE_DATE='2026-12-25'` 分页拉全（每页 500 行、间隔 1 秒），得到 5,585 条。

@@ -82,6 +82,9 @@ python3 lpr_scan.py && python3 build_low_persistence.py
 python3 verify_low_persistence.py && python3 check_links.py
 # 11) 港股中资/港资/外资拆分（纯标准库、零网络）
 python3 build_hk_origin.py && python3 verify_hk_origin.py
+# 12) 银行资产质量专题（pull 在线拉缓存一次；build/verify 纯离线）
+python3 pull_bank_quality.py
+python3 build_bank_quality.py && python3 verify_bank_quality.py
 python3 check_links.py
 ```
 
@@ -111,6 +114,12 @@ python3 check_links.py
 | --- | --- | --- |
 | `2026-12-25-hk-origin-summary.csv` | 60 × 12 | 5 个口径（全港股、狭义中资内部归一化、中资+港资内部归一化、剔5家内部归一化、微盘尾部）× 11 板块及合计 |
 | `2026-12-25-hk-company-origin.csv` | 2,765 × 10 | 逐公司市值/PE/PB、互斥归属桶、人工核实层级与判定依据 |
+
+### 银行资产质量专题新增 CSV 与缓存（2026-12-31）
+
+- `2025-2026-bank-asset-quality.csv`（42 行 × 36 列）：42 家上市银行不良/拨备 5 期原值与 Q3 同比、H1 关注与逾期、压测 20%/30%/40% 结果、核心一级资本/净息差、四档标签与半年报来源 URL。
+- 缓存 `data/raw/bank_quality/`：`f10_{5个报告期}.json`（东财 HSF10 接口结构化字段）、`sml_h1_evidence.json`（42 家关注类逐家核公告值与 URL）、`bank_codes.json`、`manifest.json`。
+- **坑⑫**：银行关注类贷款占比季报不强制披露（仅半年报/年报统一披露），做 42 家横向对比必须用 H1 同截面、另列 Q3 补充；东财接口日期 filter 必须单引号且 HSF10 主机为 `datacenter.eastmoney.com/securities/api/data/v1/get`（`source=HSF10`）。
 
 **港股离线复现两个额外坑**：⑩ `hk_snap.json` 含 10 家 REITs 的 `NaN` 市值，必须用 `math.isfinite` 过滤，只写 `<=0` 会把 NaN 加进总和；⑪ 腾讯 45→50 的人工板块挪动未回写 `hk_state.json`，直接跑 `hk_agg.py` 会跟旧文档对不上，需显式加 `{"HK.00700":"50"}`。
 

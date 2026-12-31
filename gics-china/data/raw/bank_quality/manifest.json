@@ -1,0 +1,30 @@
+{
+  "periods": [
+    {
+      "report_date": "2025-09-30",
+      "count": 42,
+      "source": "network"
+    },
+    {
+      "report_date": "2025-12-31",
+      "count": 42,
+      "source": "network"
+    },
+    {
+      "report_date": "2026-03-31",
+      "count": 42,
+      "source": "network"
+    },
+    {
+      "report_date": "2026-06-30",
+      "count": 42,
+      "source": "network"
+    },
+    {
+      "report_date": "2026-09-30",
+      "count": 42,
+      "source": "network"
+    }
+  ],
+  "bank_count": 42
+}
